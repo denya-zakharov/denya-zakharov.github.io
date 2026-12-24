@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World of Tanks Rich Articles</title>
+  <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
+  <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="aaa" id="menu-placeholder"></div> <!-- Placeholder for the menu -->
+    <button class="menu-tab-button">
+      <img class="icon" src="https://ucarecdn.com/07a52e24-4675-4eb3-9715-4a5444b541e3/" alt="Menu Icon" />
+    </button>
+    <div class="project-wrapper">
+      <header class="case-head">
+        <p class="year">2025</p>
+        <h1>World of Tanks Rich Articles</h1>
+      </header>
+
+      <div class="project-images" id="project-images">
+        <p>World of Tanks 2.0 was, in effect, a new version of the game, and a release like that needs a lot of articles. The portal had a plain text template and a small number of beautiful pages made by hand. We built a system in between: a set of widgets and rules that lets the publishing team put together a rich article on their own.</p>
+
+        <p>I designed the UX of that system: the widgets, their layouts and behavior, the rules for art, and the text editor. The Bundles widget was made by <a href="https://www.linkedin.com/in/anton-shagin-79215716a/" target="_blank">Anton Shagin</a>, a designer I hired to my team. The rest of the team was a Producer, a PM, a System Analyst, Frontend and Backend devs, and QA.</p>
+
+        <figure data-lock="results">
+          <form class="unlock">
+            <label for="unlock-password"><a href="mailto:mr.d.zaharov@gmail.com">Ask me</a> for a password to see results</label>
+            <div class="unlock-row">
+              <input id="unlock-password" type="password" autocomplete="off" required>
+              <button>Show</button>
+            </div>
+            <p class="unlock-status" role="status"></p>
+          </form>
+        </figure>
+
+        <figure>
+          <a class="shot-link" href="https://worldoftanks.eu/en/news/general-news/holiday-ops-2026-winter-raid/" target="_blank"><img class="project-image" src="images/rich-live-winter-raid.webp" width="1440" height="1500" alt="Winter Raid article: a first screen with a play button, then four cards with event rules">Winter Raid, the New Year event</a>
+        </figure>
+
+        <figure>
+          <div class="page-grid">
+            <a href="https://worldoftanks.eu/en/news/general-news/arcade-neon-dash-2026/" target="_blank"><img src="images/rich-live-neon.webp" width="720" height="1200" alt="" loading="lazy">Neon Dash, an event</a>
+            <a href="https://worldoftanks.eu/en/news/specials/toro-vz-58-medved-E-77-june-2026/" target="_blank"><img src="images/rich-live-toro.webp" width="720" height="1200" alt="" loading="lazy">Tier IX Trio, an offer</a>
+            <a href="https://worldoftanks.eu/en/news/specials/kv-2-r-warhammer-customizations-october-2025/" target="_blank"><img src="images/rich-live-kv2.webp" width="720" height="1200" alt="" loading="lazy">Warhammer 40,000 bundles</a>
+            <a href="https://worldoftanks.eu/en/news/general-news/update-2-0-gift/" target="_blank"><img src="images/rich-live-gift.webp" width="720" height="1200" alt="" loading="lazy">The 2.0 gift</a>
+            <a href="https://worldoftanks.eu/en/news/general-news/advent-calendar-2025/" target="_blank"><img src="images/rich-live-advent.webp" width="720" height="1200" alt="" loading="lazy">Advent Calendar</a>
+            <a href="https://worldoftanks.eu/en/news/general-news/steel-hunter-green-festival-2026/" target="_blank"><img src="images/rich-live-steel.webp" width="720" height="1200" alt="" loading="lazy">Steel Hunter, a mode</a>
+          </div>
+          <figcaption>Live pages on the portal, put together from the widgets. Click any of them to open it.</figcaption>
+        </figure>
+
+        <h2>Plain text or a custom page</h2>
+
+        <p>Most news looked the same: <a href="https://worldoftanks.eu/en/news/general-news/crew-update-april-2024/" target="_blank">a text template</a> with pictures in between. For the biggest events there were "rich articles", <a href="https://worldoftanks.eu/en/battle-pass-season-13/" target="_blank">custom pages</a> with fullscreen art, one screen after another. This layout had already proven itself better, but every page was designed and coded separately by another design team. One article could take anything from two days of work to about a month.</p>
+
+        <p data-lock="goal">The content team also had some old widgets, but they were outdated, so in practice people pasted custom code into a text field. The goal we agreed on was to cover most of the news with rich articles, with as little custom code and outside help as possible. The rest could stay custom.</p>
+
+        <h2>What an article is made of</h2>
+
+        <p>We had a long dialogue with publishing about which widgets an article really needs, and I flew to Vilnius for it. One of the ideas was a set of fixed templates, one for each type of release. Publishing themselves doubted it, because it would limit flexibility. So we chose independent widgets that have to look good together in any order.</p>
+
+        <p>This is what the system consists of:</p>
+
+        <ul class="project-list">
+          <li class="project-list-item">Intro: the first screen, with a title, dates, buttons and a video or an image.</li>
+          <li class="project-list-item">Regular: every screen after it, including the last one.</li>
+          <li class="project-list-item">Collections: slides and cards for characters, galleries, missions and rewards.</li>
+          <li class="project-list-item">Tank Stats: characteristics of one tank or several.</li>
+          <li class="project-list-item">Bundles: a table that compares two to four offers.</li>
+          <li class="project-list-item">WYSIWYG: a text editor in two versions. The full one is for regular news, the limited one works inside all of these widgets.</li>
+          <li class="project-list-item">Typography and page settings: text sizes, the page background and transitions between sections.</li>
+        </ul>
+
+        <p>Custom and standard widgets can be mixed on one page.</p>
+
+        <h2>Intro and Regular</h2>
+
+        <p>Intro and Regular have the same set of heights and alignments. They look very much alike, and some people still think it was a mistake to make two of them. I think it was the right decision, and we insisted on it.</p>
+
+        <p>The two screens have different typography, and their headings need the right tags in HTML. If one widget could be both, people would use it everywhere with whatever heading they like, and the structure of the page would break. Also, an article has one first screen, but it can have as many regular ones as it needs.</p>
+
+        <p>From the outside it looks like paying twice for almost the same thing, and it did cost us extra development time. We had many difficult conversations about it, and it was worth every one of them.</p>
+
+        <figure>
+          <div class="shot-grid">
+            <a href="https://worldoftanks.eu/en/news/updates/wot-2-1/" target="_blank"><img src="images/rich-live-layout-1.webp" width="1080" height="540" alt="" loading="lazy">Intro, text only</a>
+            <a href="https://worldoftanks.eu/en/news/general-news/update-2-0-tier-11-overview/" target="_blank"><img src="images/rich-live-layout-2.webp" width="1080" height="540" alt="" loading="lazy">Intro with a video</a>
+            <a href="https://worldoftanks.eu/en/news/general-news/steel-hunter-green-festival-2026/" target="_blank"><img src="images/rich-live-layout-3.webp" width="1080" height="540" alt="" loading="lazy">Intro with a lot of text</a>
+            <a href="https://worldoftanks.eu/en/news/updates/wot-2-3/" target="_blank"><img src="images/rich-live-layout-4.webp" width="1080" height="540" alt="" loading="lazy">Regular, text only</a>
+            <a href="https://worldoftanks.eu/en/news/updates/wot-2-1/" target="_blank"><img src="images/rich-live-layout-5.webp" width="1080" height="624" alt="" loading="lazy">Regular with an image below</a>
+            <a href="https://worldoftanks.eu/en/news/general-news/update-2-0-tier-11-overview/" target="_blank"><img src="images/rich-live-layout-6.webp" width="1080" height="624" alt="" loading="lazy">Regular with an image on the right</a>
+          </div>
+          <figcaption>Intro and Regular on live pages. Every picture opens the article it comes from.</figcaption>
+        </figure>
+
+        <h2>Collections</h2>
+
+        <p>After Intro and Regular we were asked not to do that again. We got scared and put everything into one widget. At first we had planned separate ones for sliders, cards, missions and rewards, and in the end they all became Collections.</p>
+
+        <p>It shows slides or cards, with tabs or a stepper. New features of a mode, for example, get a tab each:</p>
+
+        <figure>
+          <video aria-label="Screen recording of a section with four tabs, each with its own video and text about a new feature of the mode" class="project-image" src="video/rich-last-stand.mp4" poster="video/rich-last-stand.jpg" width="1916" height="1076" muted loop playsinline controls preload="none"></video>
+          <figcaption>New features of a mode in tabs, each with its own video: <a href="https://worldoftanks.eu/en/news/general-news/last-stand-nord-summer-2026/" target="_blank">the summer Last Stand</a>.</figcaption>
+        </figure>
+
+        <p>Offers from the shop are shown with the same tabs: one tank, several versions of the offer.</p>
+
+        <figure>
+          <video aria-label="Screen recording of three tabs with offers for the Toro tank: a different video, contents and button in each" class="project-image" src="video/rich-offers.mp4" poster="video/rich-offers.jpg" width="1914" height="1152" muted loop playsinline controls preload="none"></video>
+          <figcaption>Three offers for one tank in tabs: <a href="https://worldoftanks.eu/en/news/specials/toro-vz-58-medved-E-77-june-2026/" target="_blank">Tier IX Trio</a>.</figcaption>
+        </figure>
+
+        <p>Everything visual goes into a media slot. For the admin panel it is always the same thing, whatever you upload: a static image, a GIF or a WebM, a video with controls or without them. Sound can be turned on or off, which is useful when a commander has something to say. A small image can be opened in fullscreen.</p>
+
+        <figure>
+          <img class="project-image" src="images/rich-media-slot.webp" width="2160" height="813" alt="Four small media slots, each with an arrow to its fullscreen version: an image, two videos with a play button and a tank that can be turned around" loading="lazy">
+          <figcaption>One media slot: an image, two kinds of video and a tank you can turn around, small and in fullscreen.</figcaption>
+        </figure>
+
+        <p>The tank you can turn around with the mouse is hardly used: on most pages the video simply goes around the tank in a loop.</p>
+
+        <p>There is also a separate view for rewards. They can take the place of all the content in a card, and they wrap to the next row when there are many of them.</p>
+
+        <figure>
+          <a class="shot-link" href="https://worldoftanks.eu/en/news/general-news/arcade-neon-dash-2026/" target="_blank"><img class="project-image" src="images/rich-live-rewards.webp" width="1440" height="860" alt="Rewards and Progression section with three tabs and eight reward icons in two rows" loading="lazy">Rewards in Neon Dash</a>
+        </figure>
+
+        <p>For the design it all came together: the widget is clear, everything in it works, and it covers very different sections.</p>
+
+        <figure>
+          <div class="shot-grid">
+            <a href="https://worldoftanks.eu/en/news/general-news/arcade-neon-dash-2026/" target="_blank"><img src="images/rich-live-uses-1.webp" width="1080" height="720" alt="" loading="lazy">Features</a>
+            <a href="https://worldoftanks.eu/en/news/specials/kv-2-r-warhammer-customizations-october-2025/" target="_blank"><img src="images/rich-live-uses-2.webp" width="1080" height="720" alt="" loading="lazy">Tanks in tabs</a>
+            <a href="https://worldoftanks.eu/en/news/general-news/holiday-ops-2026-winter-raid/" target="_blank"><img src="images/rich-live-uses-3.webp" width="1080" height="720" alt="" loading="lazy">Maps</a>
+            <a href="https://worldoftanks.eu/en/news/general-news/holiday-ops-2026-winter-raid/" target="_blank"><img src="images/rich-live-uses-4.webp" width="1080" height="720" alt="" loading="lazy">Vehicles</a>
+            <a href="https://worldoftanks.eu/en/news/general-news/holiday-ops-2026-winter-raid/" target="_blank"><img src="images/rich-live-uses-5.webp" width="1080" height="720" alt="" loading="lazy">Progression</a>
+            <a href="https://worldoftanks.eu/en/news/specials/kv-2-r-warhammer-customizations-october-2025/" target="_blank"><img src="images/rich-live-uses-6.webp" width="1080" height="720" alt="" loading="lazy">Bundles</a>
+          </div>
+          <figcaption>One widget, six uses, all from live pages.</figcaption>
+        </figure>
+
+        <p>As a piece of engineering it is a monster. It should have been three widgets with three different approaches, and we built one huge one from scratch.</p>
+
+        <h2>Tank Stats</h2>
+
+        <p>Tanks got their own widget, so that characteristics always look the same and nobody has to lay them out by hand. It shows one tank or a whole line, with characteristics in tabs, and it can highlight what changes when upgrades are on. The numbers are uploaded as a table.</p>
+
+        <figure>
+          <video aria-label="Screen recording of Tank Stats: the Gorilla tank in a hangar, the Upgrades switch, tabs with characteristics and a pop-up with a video of its special ability" class="project-image" src="video/rich-tank-stats.mp4" poster="video/rich-tank-stats.jpg" width="1916" height="1078" muted loop playsinline controls preload="none"></video>
+          <figcaption>Tank Stats on a live page: the Upgrades switch, the tabs and a video of the special ability. From <a href="https://worldoftanks.com/en/news/general-news/2-2-1-new-tier-11-tanks/" target="_blank">New Tier XI Vehicles</a>.</figcaption>
+        </figure>
+
+        <h2>Bundles</h2>
+
+        <p>The last widget was Bundles, and it was Anton's first project with us. Before it, tables with offers were put together separately each time. Now the offers stand side by side, the contents are grouped in rows that open and close, and on a phone the table scrolls sideways.</p>
+
+        <figure>
+          <img class="project-image" src="images/rich-bundles.webp" width="1920" height="1213" alt="Table comparing three T-832 bundles with prices, discounts and contents" loading="lazy">
+          <figcaption>Bundles, designed by Anton: three versions of one offer side by side.</figcaption>
+        </figure>
+
+        <h2>No visible seams</h2>
+
+        <p>Publishing didn't want to see where one section ends and the next one begins. And in our system any widget can stand next to any other, with any art inside.</p>
+
+        <p>So every section fades out at the top and at the bottom, and the color of that fade is chosen once for the whole article. There are six dark colors to pick from. Bright ones didn't work: instead of hiding the seam, they drew it.</p>
+
+        <figure>
+          <img class="project-image" src="images/rich-edges.webp" width="2260" height="1114" alt="Rambo artwork with a dark edge marked yeah and two pink edges marked nah, then six pairs of sections joined with dark colors" loading="lazy">
+          <figcaption>Choosing the edge colors. Bright edges turn into stripes, dark ones join two sections together.</figcaption>
+        </figure>
+
+        <figure>
+          <img class="project-image" src="images/rich-live-seams.webp" width="1440" height="1915" alt="Update 2.2 article: four sections with very different art that fade into each other" loading="lazy">
+          <figcaption>Four sections with very different art on a live page: <a href="https://worldoftanks.eu/en/news/updates/wot-2-2/" target="_blank">Update 2.2</a>.</figcaption>
+        </figure>
+
+        <p>The page also has its own background that repeats under all the sections, and it can break the effect too. For that we made simple examples of what to do and what not to do.</p>
+
+        <figure>
+          <img class="project-image" src="images/rich-backgrounds.webp" width="2512" height="943" alt="Four page backgrounds marked do, do, act with caution and dont, each with a preview of the whole page" loading="lazy">
+          <figcaption>Page backgrounds: even patterns repeat well, bright spots near the top and bottom edges get cut.</figcaption>
+        </figure>
+
+        <h2>Art that works on every screen</h2>
+
+        <p>Every section needs its own art. It has to work on narrow and very wide screens, and the text sits in a different place in each layout. So each layout has a guide with safe areas, and an artist can see in advance where to put a face or a tank.</p>
+
+        <figure>
+          <img class="project-image" src="images/rich-safe-areas.webp" width="2512" height="1002" alt="Artwork divided into red, blue and green zones, next to the same layout at four screen widths" loading="lazy">
+          <figcaption>Green is safe for characters and tanks, blue gets cropped on some screens, red is covered by text.</figcaption>
+        </figure>
+
+        <p>There were technical limits as well. Articles also open inside the Wargaming launcher, and one holiday page with thirteen 2K videos was too much for it. That is why the system has strict limits on file sizes, and on phones a video background is replaced with an image.</p>
+
+        <h2>Full and Limited WYSIWYG</h2>
+
+        <p>Text goes through all the widgets, so we started with the editor. It was an old TinyMCE with our own plugins. We made two versions of it: the same functionality with two different sets of limits.</p>
+
+        <p>The limited one can be put into separate fields where we don't want to give people new freedom to customize things. It lives inside the widgets and has no alignment, tables or images, because the widget itself is responsible for the layout. The full one stays for regular news and content pages, and there you can build whatever you want.</p>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/4c4c8db6-ed67-4b2c-a8c4-6c75efb34e8d/-/format/auto/-/quality/smart/" width="3840" height="1918" alt="Two TinyMCE editor windows with different sets of tools" loading="lazy">
+          <figcaption>The editor in the admin panel: the full version (left) and the limited one (right).</figcaption>
+        </figure>
+
+        <figure>
+          <div class="data-table tools-table" tabindex="0" role="region" aria-label="Tools in the full and the limited editor">
+            <table>
+              <thead>
+                <tr><th scope="col">Tool</th><th scope="col">Full</th><th scope="col">Limited</th><th scope="col">Why</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">H1, H2, H3</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">–</span></td><td>Set on the widget level</td></tr>
+                <tr><th scope="row">H4</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td>For rare cases with several paragraphs</td></tr>
+                <tr><th scope="row">H5, H6</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">–</span></td><td>Not used in rich articles</td></tr>
+                <tr><th scope="row">Paragraph, highlight, note, text colors</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td></td></tr>
+                <tr><th scope="row">Align left, right and center</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">–</span></td><td>Set on the widget level</td></tr>
+                <tr><th scope="row">Justify, decrease and increase indent</th><td><span class="no" role="img" aria-label="No">–</span></td><td><span class="no" role="img" aria-label="No">–</span></td><td>Deprecated</td></tr>
+                <tr><th scope="row">Quote</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">–</span></td><td>Used only in long-read articles</td></tr>
+                <tr><th scope="row">Unordered and ordered lists</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td></td></tr>
+                <tr><th scope="row">Bold, italic, underline, strikethrough</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td></td></tr>
+                <tr><th scope="row">Link in text, anchor</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td></td></tr>
+                <tr><th scope="row">Image</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">–</span></td><td>Set on the widget level</td></tr>
+                <tr><th scope="row">Special character, line, non-breaking space</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td></td></tr>
+                <tr><th scope="row">Source code</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">–</span></td><td>For custom pages only</td></tr>
+                <tr><th scope="row">Table</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">–</span></td><td></td></tr>
+                <tr><th scope="row">Currencies, Tankopedia link, discount</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td></td></tr>
+                <tr><th scope="row">Infoblock</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">–</span></td><td>Used only in long-read articles</td></tr>
+                <tr><th scope="row">CTA</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">–</span></td><td>Set on the widget level</td></tr>
+                <tr><th scope="row">External link</th><td><span class="yes" role="img" aria-label="Yes">✓</span></td><td><span class="no" role="img" aria-label="No">–</span></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>What is inside each version of the editor.</figcaption>
+        </figure>
+
+        <p>I did a big research of what the editor could do, because there was no other way to introduce the changes. For a long time we worked out what should change in it, and what exactly each old element should turn into. All of it was documented.</p>
+
+        <figure>
+          <div class="data-table changes-table" tabindex="0" role="region" aria-label="Changes in the editor, element by element">
+            <table>
+              <thead>
+                <tr><th scope="col">Element</th><th scope="col">320</th><th scope="col">600</th><th scope="col">1100</th><th scope="col">1440</th><th scope="col">1920</th><th scope="col">2440</th><th scope="col">Affects old articles</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">H1</th><td>36 → 32</td><td>36 → 48</td><td>44 → 48</td><td>44 → 56</td><td>44 → 64</td><td>44 → 64</td><td>Yes</td></tr>
+                <tr><th scope="row">H2</th><td>28 → 24</td><td>28 → 32</td><td>28 → 40</td><td>28 → 40</td><td>28 → 56</td><td>32 → 56</td><td>Yes</td></tr>
+                <tr><th scope="row">H3</th><td>20 → 18</td><td>20 → 24</td><td>24 → 32</td><td>24 → 32</td><td>24 → 40</td><td>24 → 40</td><td>Yes</td></tr>
+                <tr><th scope="row">H4</th><td>18</td><td>18</td><td>18 → 24</td><td>18 → 24</td><td>18 → 24</td><td>18 → 24</td><td>Yes</td></tr>
+                <tr><th scope="row">Paragraph</th><td colspan="6"><span class="swatch" style="background: #B8B8A2"></span>#B8B8A2 → <span class="swatch" style="background: #F9F5E1"></span>#F9F5E1</td><td>No</td></tr>
+                <tr><th scope="row">Highlight</th><td colspan="6"><span class="swatch" style="background: #B8B8A2"></span>#B8B8A2 → <span class="swatch" style="background: #F9F5E1"></span>#F9F5E1, font weight 400 → 900</td><td>Yes</td></tr>
+                <tr><th scope="row">Note</th><td colspan="6">The marker moves next to the text, 4px of space</td><td>Yes</td></tr>
+                <tr><th scope="row">Text colors</th><td colspan="6"><span class="swatch" style="background: #F9F5E1"></span>#F9F5E1 <span class="swatch" style="background: #474747"></span>#474747 <span class="swatch" style="background: #FAB81B"></span>#FAB81B <span class="swatch" style="background: #ED253F"></span>#ED253F <span class="swatch" style="background: #67AF4C"></span>#67AF4C <span class="swatch" style="background: #B8B8A2"></span>#B8B8A2</td><td>No</td></tr>
+                <tr><th scope="row">Lists</th><td colspan="6">The marker moves next to the text, 4px of space</td><td>Yes</td></tr>
+                <tr><th scope="row">Quote, infoblock, external link</th><td colspan="6">New design</td><td>Yes</td></tr>
+                <tr><th scope="row">CTA</th><td colspan="6">New states and types</td><td>Yes</td></tr>
+                <tr><th scope="row">Discount</th><td colspan="6">Changed</td><td>No</td></tr>
+                <tr><th scope="row">Justify, indents</th><td colspan="6">Deprecated</td><td>No</td></tr>
+                <tr><th scope="row">Everything else</th><td colspan="6">No changes</td><td>No</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>The working table from before the release: old and new values at each screen width.</figcaption>
+        </figure>
+
+        <p>The editor is used by the whole portal, including years of old articles, so we had to be careful. In the end, new headings and paragraphs work only in rich articles. In regular news only two text styles changed.</p>
+
+        <p>Some of the elements were made anew. Info blocks got seven types, text got a set of six colors, and there are separate tools for discounts and in-game currencies. A quote always needs an author, and the editor doesn't add quotation marks by itself, because they are different in every language.</p>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/8d2b99a7-4198-49f4-ab19-cd850682ec94/-/format/auto/-/quality/smart/" width="3840" height="4184" alt="Component sheet with buttons, colored info blocks, quotes and discount tags" loading="lazy">
+          <figcaption>Elements inside an article: buttons, info blocks, quotes and discount tags.</figcaption>
+        </figure>
+
+        <h2>Typography</h2>
+
+        <p>We made one system of headings, from H1 to H4, with sizes for every screen width. Now it is used not only in our widgets: the design team that makes the custom pages works with it too.</p>
+
+        <figure>
+          <div class="data-table" tabindex="0" role="region" aria-label="Current text sizes at six screen widths">
+            <table>
+              <thead>
+                <tr><th scope="col">Style</th><th scope="col">320</th><th scope="col">600</th><th scope="col">1100</th><th scope="col">1440</th><th scope="col">1920</th><th scope="col">2440</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">H1</th><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>64</td></tr>
+                <tr><th scope="row">H2</th><td>24</td><td>32</td><td>40</td><td>40</td><td>56</td><td>56</td></tr>
+                <tr><th scope="row">H3</th><td>20</td><td>24</td><td>32</td><td>32</td><td>40</td><td>40</td></tr>
+                <tr><th scope="row">H4</th><td>18</td><td>18</td><td>24</td><td>24</td><td>24</td><td>24</td></tr>
+                <tr><th scope="row">Paragraph</th><td>16</td><td>16</td><td>16</td><td>16</td><td>16</td><td>16</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Current text sizes in rich articles, in pixels, at each screen width.</figcaption>
+        </figure>
+
+        <p>That took a separate round of negotiations, because we had to agree with them on the heading sizes and keep them in sync.</p>
+
+        <p>After the first release, they sent us a list of changes to the typography. We went through it point by point and answered each one with a reason.</p>
+
+        <p>Two things we agreed with. Headings needed more line height, because languages with a lot of diacritics, like Polish, didn't fit into the old one. And on small screens the main heading was too big next to the others, so we changed the sizes.</p>
+
+        <p>Other things we turned down. They asked for a condensed font in paragraphs, because regular Roboto takes about 15% more space. But a condensed font is harder to read, especially over a video, and the text in rich articles would no longer match regular news. They also wanted more space under headings. We kept it tight, because a heading and its paragraph belong together, and the same styles are used on the homepage.</p>
+
+        <h2>Teaching people to use it</h2>
+
+        <p>A tool like this doesn't make a good page by itself. We worked a lot with the people who assemble the pages: reviewed published articles, collected good and bad examples, and explained how to use the system with taste.</p>
+
+        <p>Not everything was accepted. We suggested alternating a section full of art with a calm text section, because information is easier to take in that way. We showed examples and arguments, and the platform fully supports it, but pages are still not built like that.</p>
+
+        <h2>On the portal right now</h2>
+
+        <p>All of this is live, and you can open it. There are 31 pages made only of widgets, without a single custom block, and many more where widgets stand next to a short text or something custom.</p>
+
+        <p>Five of the ten most viewed articles of the last year have our widgets in them, mostly together with custom blocks:</p>
+
+        <ul class="project-list">
+          <li class="project-list-item"><a href="https://worldoftanks.eu/en/news/general-news/wot-monthly-december-2025/" target="_blank">WoT Monthly: December</a></li>
+          <li class="project-list-item"><a href="https://worldoftanks.eu/en/news/general-news/holiday-ops-2026-large-boxes/" target="_blank">Holiday Ops 2026: Large Boxes</a></li>
+          <li class="project-list-item"><a href="https://worldoftanks.eu/en/news/general-news/road-to-glory-2026/" target="_blank">Road to Glory 2026</a></li>
+          <li class="project-list-item"><a href="https://worldoftanks.eu/en/news/specials/summer-festival-2026/" target="_blank">Summer Festival</a></li>
+          <li class="project-list-item"><a href="https://worldoftanks.eu/en/news/general-news/2-4-german-heavy-tanks/" target="_blank">New Line of German Heavies</a></li>
+        </ul>
+
+        <p>One of the most beautiful pages is <a href="https://worldoftanks.eu/en/news/general-news/last-stand-nord-summer-2026/" target="_blank">the summer Last Stand</a>. There is <a href="https://worldoftanks.eu/en/news/general-news/last-stand-spring-2026/" target="_blank">a spring one</a> too.</p>
+
+        <p>And these are made almost entirely of widgets, for very different kinds of news:</p>
+
+        <ul class="project-list">
+          <li class="project-list-item">Game updates: <a href="https://worldoftanks.eu/en/news/updates/wot-2-1/" target="_blank">2.1</a>, <a href="https://worldoftanks.eu/en/news/updates/wot-2-2/" target="_blank">2.2</a> and <a href="https://worldoftanks.eu/en/news/updates/wot-2-3/" target="_blank">2.3</a>.</li>
+          <li class="project-list-item">The 2.0 release: <a href="https://worldoftanks.eu/en/news/general-news/update-2-0-matchmaker/" target="_blank">the new matchmaker</a>, <a href="https://worldoftanks.eu/en/news/general-news/update-2-0-tier-11-overview/" target="_blank">Tier XI</a> and <a href="https://worldoftanks.eu/en/news/general-news/update-2-0-gift/" target="_blank">the gift</a>.</li>
+          <li class="project-list-item">Events and modes: <a href="https://worldoftanks.eu/en/news/general-news/steel-hunter-green-festival-2026/" target="_blank">Steel Hunter</a>, <a href="https://worldoftanks.eu/en/news/general-news/arcade-neon-dash-2026/" target="_blank">Neon Dash</a> and <a href="https://worldoftanks.eu/en/news/general-news/advent-calendar-2025/" target="_blank">Advent Calendar</a>.</li>
+          <li class="project-list-item">Offers: <a href="https://worldoftanks.eu/en/news/specials/toro-vz-58-medved-E-77-june-2026/" target="_blank">Tier IX Trio</a>, <a href="https://worldoftanks.eu/en/news/specials/kv-2-r-warhammer-customizations-october-2025/" target="_blank">Warhammer 40,000</a> and <a href="https://worldoftanks.eu/en/news/specials/rambo-offers-october-2025/" target="_blank">Rambo</a>.</li>
+        </ul>
+
+        <h2>After the release</h2>
+
+        <p>The widgets came out one by one during 2025. Intro, Regular and the new editor were released in April, Collections in July, Tank Stats in September and Bundles in November.</p>
+
+        <p>What went well: publishing moved to this tool globally, and rich pages became their default format. Since October 2025 more rich articles have come out every month than regular ones, except for one month. Some widgets and whole pages are still ordered as custom, but they follow our patterns too: typography, alignment, effects and buttons.</p>
+
+        <p>What didn't: the timing. Tank Stats and Bundles were planned for 2.0 and came out after it, and the tools that were ready arrived so late that people had to learn them in the middle of the biggest release. Our character limits got in the way of translations, and the way Collections crops images was hard to predict. The first months were bumpy too: there were bugs on the live site, and one release had to be rolled back.</p>
+
+        <p>We don't have a clean comparison of rich and plain articles by clicks or scrolling, and I have no measurement of how long one article takes to build now. So I can say that there are many more rich articles and that publishing makes them on its own, but not how much better they are read.</p>
+
+        <h2>Looking back</h2>
+
+        <p>The results vary: some pages are good, some are not, and some are too custom. But overall it looks very presentable, and the pages stay consistent even though many different people make them, designers and non-designers.</p>
+
+        <p>The topic was really handed over. Publishing orders art by the guides and puts pages together with as much or as little effort as they want, and the number of pages the product needs is covered.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="menu.js"></script>
+  <script src="video.js"></script>
+  <script src="numbers.js"></script>
+  <script src="locked.js"></script>
+  <script src="unlock.js"></script>
+</body>
+</html>

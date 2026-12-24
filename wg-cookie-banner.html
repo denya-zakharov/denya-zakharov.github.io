@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World of Tanks Cookie Banner</title>
+  <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
+  <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="aaa" id="menu-placeholder"></div> <!-- Placeholder for the menu -->
+    <button class="menu-tab-button">
+      <img class="icon" src="https://ucarecdn.com/07a52e24-4675-4eb3-9715-4a5444b541e3/" alt="Menu Icon" />
+    </button>
+    <div class="project-wrapper">
+      <header class="case-head">
+        <p class="year">2024</p>
+        <h1>World of Tanks OneTrust Cookie Banner</h1>
+      </header>
+
+      <div class="project-images" id="project-images">
+        <p>The cookie banner was our first small step towards the new portal design. Nobody comes to a website to look at it, but legally it has to be there, so we tried to make it as unobtrusive as we could.</p>
+
+        <figure>
+          <video aria-label="Screen recording of opening the cookie banner and its settings on a World of Tanks page" class="project-image" src="video/cookie-banner.mp4" poster="video/cookie-banner.jpg" width="1920" height="1080" muted loop playsinline controls preload="none"></video>
+          <figcaption>The banner in action: from the first message to the detailed settings.</figcaption>
+        </figure>
+
+        <h2>Reskinning OneTrust</h2>
+
+        <p>Under the hood it's a standard OneTrust template with its own backend, and there wasn't much we could change in it. So this was mostly work with colors: we gave the template a new skin, updated its themes and wrote a bit of custom code to make it use the colors and styles of the portal. The UX stayed almost the same, we only tuned the animations a little.</p>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/176432dc-cc36-49a7-8f75-4e4d7e459a1a/-/format/auto/-/quality/smart/" width="3840" height="1204" alt="Component sheet with buttons, toggles and cookie category rows" loading="lazy">
+          <figcaption>Controls in the World of Tanks style: buttons, toggles and an expandable cookie category.</figcaption>
+        </figure>
+
+        <h2>The standard version</h2>
+
+        <p>The banner opens the preference center, where you can choose which cookies to allow, and the list of all the cookies.</p>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/74d1664a-4020-4d76-b176-c15af915210c/-/format/auto/-/quality/smart/" width="3840" height="3910" alt="Screens of the cookie banner, preference center and cookie list in several sizes" loading="lazy">
+          <figcaption>The standard version: banner, preference center and cookie list, on desktop and mobile.</figcaption>
+        </figure>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/f2652b00-b97c-4062-9b68-042a63a5bbf6/-/format/auto/-/quality/smart/" width="3840" height="3546" alt="The cookie banner and the preference center over the World of Tanks homepage, desktop and mobile" loading="lazy">
+          <figcaption>The same version on the homepage.</figcaption>
+        </figure>
+
+        <h2>The US version</h2>
+
+        <p>Players from the US see a different text and can opt out of data sale, sharing and targeted advertising.</p>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/afe0db27-d103-4e53-9abb-3a3671d21cc4/-/format/auto/-/quality/smart/" width="3840" height="3986" alt="Screens of the privacy banner, opt-out settings and cookie list in several sizes" loading="lazy">
+          <figcaption>The version for US residents, with an opt-out of data sale, sharing and targeted advertising.</figcaption>
+        </figure>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/15fd9383-48ac-48ce-a87f-98d6b61f4311/-/format/auto/-/quality/smart/" width="3840" height="3546" alt="The privacy banner and the opt-out window over the World of Tanks homepage, desktop and mobile" loading="lazy">
+          <figcaption>The US version on the homepage.</figcaption>
+        </figure>
+
+        <h2>The short version</h2>
+
+        <p>And the smallest one is a notice in the corner that only informs.</p>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/2135da92-93a1-4ed8-9ecf-ec5892e390e8/-/format/auto/-/quality/smart/" width="3840" height="2462" alt="A small cookie notice in the corner of the homepage, desktop and mobile" loading="lazy">
+          <figcaption>The short version: a small notice that only informs.</figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="menu.js"></script>
+  <script src="video.js"></script>
+</body>
+</html>

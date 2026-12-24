@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World of Tanks Registration Flow</title>
+  <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
+  <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="aaa" id="menu-placeholder"></div> <!-- Placeholder for the menu -->
+    <button class="menu-tab-button">
+      <img class="icon" src="https://ucarecdn.com/07a52e24-4675-4eb3-9715-4a5444b541e3/" alt="Menu Icon" />
+    </button>
+    <div class="project-wrapper">
+      <header class="case-head">
+        <p class="year">2024</p>
+        <h1>World of Tanks Registration Flow</h1>
+      </header>
+
+      <div class="project-images" id="project-images">
+        <p>The registration form is the first step in every new player's journey: you can't download the World of Tanks client without an account. For quite some time the form had stayed the same, and at the beginning of 2024 our team was asked to rework it.</p>
+
+        <figure data-lock="results">
+          <form class="unlock">
+            <label for="unlock-password"><a href="mailto:mr.d.zaharov@gmail.com">Ask me</a> for a password to see results</label>
+            <div class="unlock-row">
+              <input id="unlock-password" type="password" autocomplete="off" required>
+              <button>Show</button>
+            </div>
+            <p class="unlock-status" role="status"></p>
+          </form>
+        </figure>
+
+        <figure>
+          <video aria-label="Screen recording of creating an account in the new registration form" class="project-image" src="video/registration-flow.mp4" poster="video/registration-flow.jpg" width="1822" height="932" muted loop playsinline controls preload="none"></video>
+          <figcaption>The new form, step by step.</figcaption>
+        </figure>
+
+        <h2>From one screen to steps</h2>
+
+        <p>There were two main requirements: keep the fields and their backend logic mostly the same, and turn the form into a step-by-step process instead of showing everything on a single screen. Other multiplayer games were moving in the same direction, and we believed it would make registration easier and more inviting for new players.</p>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/8ab79a1e-3b1f-4b67-836a-f755b888b27b/-/format/auto/-/quality/smart/" width="3840" height="2160" alt="The old single-screen registration form next to the first screens of the new one" loading="lazy">
+          <figcaption>Before: everything on one screen (left). After: one step at a time (right).</figcaption>
+        </figure>
+
+        <h2>The email flow</h2>
+
+        <p>There were two ways to create an account: with an email or through social media (Google, Facebook, Twitch and others). We focused on the email flow. It collected the most data, gave us the most control over the design, and was the most cumbersome of the two. Both flows have been reworked since then.</p>
+
+        <p>The idea was pretty straightforward: break the form into steps and keep them to a minimum, while still collecting all the necessary data.</p>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/7bec7173-c4d3-4d53-90bc-4883b59fb1b1/-/format/auto/-/quality/smart/" width="3840" height="2332" alt="Two flow diagrams of registration, from the landing page to downloading the game" loading="lazy">
+          <figcaption>The email flow before (top) and after (bottom): one long form became four short steps.</figcaption>
+        </figure>
+
+        <h2>Components</h2>
+
+        <p>The components are based on the existing World of Tanks styles. We took a classic approach to the fields: the label always stays at the top, so you can always see what is required from you.</p>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/2f73171f-a7fa-4705-a9a4-8be1e1e2e8e2/-/format/auto/-/quality/smart/" width="3840" height="2064" alt="Component sheet of the registration form" loading="lazy">
+          <figcaption>Form components: fields in every state, buttons, progress bar, hints and the dog tags.</figcaption>
+        </figure>
+
+        <h2>Every possible path</h2>
+
+        <p>A lot of time and effort went into covering all the possible flows. They depend on the player's location and age, and on the validation issues that can come up on both the front end and the back end. And since the form is now split into steps, it was crucial to let people go back and change what they had already entered.</p>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/2302a7ab-a27c-490a-aaf4-3bb16c39404a/-/format/auto/-/quality/smart/" width="3840" height="5870" alt="Six rows of registration screens, each ending with an Account Created screen with dog tags" loading="lazy">
+          <figcaption>Six scenarios: from the default one to captcha, a taken nickname and countries with laws for minors.</figcaption>
+        </figure>
+
+        <h2>Dog tags</h2>
+
+        <p>As a fun touch, I wanted to add a small reward at the final step, so we made an animation of dog tags. They are the first achievement a player gets after entering the game, and later the tag in the game client shows the number of battles played.</p>
+
+        <h2>Errors</h2>
+
+        <p>Every step is validated on both the front end and the back end, so the form can show right away whether everything is going well. Something can go wrong at any stage, and this is where the components and field states we had prepared earlier came in handy.</p>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/7f7645ba-ddee-4680-b017-859c87213220/-/format/auto/-/quality/smart/" width="3840" height="2946" alt="Eight registration screens with highlighted errors and system messages" loading="lazy">
+          <figcaption>Errors at each step, plus captcha and switching to your region.</figcaption>
+        </figure>
+
+        <h2>The A/B test</h2>
+
+        <p>We tested the new flow against the old one on players who came from ads in Europe, North America and Asia. The results cover about four weeks, with players split 50/50. The key metric was the conversion rate: the number of registrations divided by the total number of clicks on the ads.</p>
+        <p>Registrations grew in all three regions, and all of that growth came from the email flow, the part we had redesigned.</p>
+
+        <template data-lock="results-2"></template>
+
+        <p data-lock="relative">The social flow was the same in both groups, and its result didn't change in a statistically significant way.</p>
+        <p data-lock="first-battle">The new accounts were not empty ones either: the share of people who got to their first battle grew too.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="menu.js"></script>
+  <script src="video.js"></script>
+  <script src="numbers.js"></script>
+  <script src="locked.js"></script>
+  <script src="unlock.js"></script>
+</body>
+</html>
