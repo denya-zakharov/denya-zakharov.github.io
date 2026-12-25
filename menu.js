@@ -1,5 +1,13 @@
 const projects = {
-  2025: [['WoT Rich Articles', 'wg-wysiwyg.html']],
+  2026: [
+    ['Black Signal', 'wg-black-signal.html'],
+    ['Neon Dash', 'wg-neon-dash.html']
+  ],
+  2025: [
+    ['Equalize!', 'wg-equalize.html'],
+    ["Jade Emperor's Challenge", 'wg-jade-emperor.html'],
+    ['WoT Rich Articles', 'wg-wysiwyg.html'],
+  ],
   2024: [
     ['WoT Homepage Redesign', 'wg-home-page_redesign.html'],
     ['WoT Registration Flow', 'wg-multistep-regform.html'],
@@ -28,23 +36,33 @@ const link = item => {
   return `<li><a href="${item[1]}"${external ? ' target="_blank"' : ''}${isCurrent(item) ? ' aria-current="page"' : ''}>${item[0]}${external ? externalIcon : ''}</a></li>`;
 };
 
+// Pages outside the timeline show only the latest year open
+const inTimeline = Object.values(projects).flat().some(isCurrent);
+const isOpen = year => inTimeline ? projects[year].some(isCurrent) : year === years[0];
+
 const section = year => `
   <li class="collapsible-wrapper">
-    <button class="collapsible" aria-expanded="${projects[year].some(isCurrent)}">
+    <button class="collapsible" aria-expanded="${isOpen(year)}">
       ${year}
-      <img class="arrow icon" src="https://ucarecdn.com/c864670c-4d8c-4055-9b34-3d88cf93d8b9/" alt="">
+      <img class="arrow icon" src="images/icons/arrow.svg" alt="">
     </button>
     <div class="drop"><ul class="nested">${projects[year].map(link).join('')}</ul></div>
   </li>`;
 
 // The same list in the side menu and in the menu on small screens
+const years = ['2026', '2025', '2024', '2023', 'Earlier'];
 const siteList = `
-  <ul class="menu-inside">
-    <li><a href="index.html" class="home-button">Home</a></li>
-    ${['2025', '2024', '2023', 'Earlier'].map(section).join('')}
-  </ul>`;
+  <nav class="site-nav" aria-label="Projects">
+    <ul class="menu-inside">
+      ${years.map(section).join('')}
+    </ul>
+  </nav>`;
 
-const themeToggle = '<button class="theme-toggle" role="switch" aria-label="Dark theme"><span class="knob"></span></button>';
+const themeToggle = `
+  <button class="theme-toggle" role="switch" aria-label="Dark theme">
+    <svg class="sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4"/></svg>
+    <svg class="moon" viewBox="0 0 20 20"><path d="M17 11.5A7.3 7.3 0 0 1 8.5 3 7.3 7.3 0 1 0 17 11.5z"/></svg>
+  </button>`;
 
 document.getElementById('menu-placeholder').innerHTML = `
   <div class="menu">
@@ -58,13 +76,14 @@ document.getElementById('menu-placeholder').innerHTML = `
 // Small screens: the site menu and the chapters open separately, both from the bottom of the screen
 const closeButton = `
   <button class="sheet-close" aria-label="Close">
-    <img class="icon" src="https://ucarecdn.com/457e79ce-da48-4fce-a7f4-8d8b876af0a2/" alt="">
+    <img class="icon" src="images/icons/close.svg" alt="">
   </button>`;
 
 document.body.insertAdjacentHTML('beforeend', `
   <dialog class="sheet site-sheet" aria-label="Menu">
     ${siteList}
-    <div class="sheet-bar">${themeToggle}${closeButton}</div>
+    ${closeButton}
+    <div class="sheet-bar">${themeToggle}</div>
   </dialog>
   <dialog class="sheet chapter-sheet" aria-label="On this page">
     <div class="sheet-bar"><span>On this page</span>${closeButton}</div>
@@ -124,7 +143,8 @@ if (headings.length > 1) {
   const chapterButton = document.querySelector('.chapter-button');
   chapterButton.addEventListener('click', () => {
     chapterSheet.showModal();
-    nav.querySelector('[aria-current]')?.focus();
+    links[current].focus({ preventScroll: true });
+    reveal('instant');
   });
 
   // One list of chapters: in the side menu on a wide screen, in its own sheet on a small one
@@ -133,13 +153,25 @@ if (headings.length > 1) {
   small.addEventListener('change', place);
   place();
 
+  // The list follows the reading: the current chapter stays in the middle, the start shows the years again
+  let current = -1;
+  const reveal = behavior => {
+    const box = nav.parentElement === side ? side : nav;
+    const a = links[current].getBoundingClientRect();
+    const top = current ? box.scrollTop + a.top - box.getBoundingClientRect().top - (box.clientHeight - a.height) / 2 : 0;
+    box.scrollTo({ top, behavior });
+  };
+
   const mark = () => {
     // A short last chapter never reaches the top, so the end of the page counts as it
     const atEnd = [document.querySelector('.project-wrapper'), document.scrollingElement]
       .some(e => e.scrollTop > 0 && e.scrollTop + e.clientHeight >= e.scrollHeight - 2);
-    const current = atEnd ? headings.length - 1 : headings.findLastIndex(h => h.getBoundingClientRect().top < innerHeight / 3);
+    const now = atEnd ? headings.length - 1 : Math.max(0, headings.findLastIndex(h => h.getBoundingClientRect().top < innerHeight / 3));
+    if (now === current) return;
+    current = now;
     links.forEach((a, i) => i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    chapterButton.querySelector('.chapter-name').textContent = links[current]?.textContent ?? 'Intro';
+    chapterButton.querySelector('.chapter-name').textContent = links[current].textContent;
+    reveal(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
   };
   addEventListener('scroll', mark, { passive: true, capture: true });
   addEventListener('resize', mark);
@@ -150,3 +182,253 @@ if (headings.length > 1) {
 document.querySelectorAll('.content-wrapper > *, .project-wrapper > *').forEach((el, i) => {
   el.classList.add('fade-in', `fade-in-delay-${i}`);
 });
+
+// The way back from a case stays in view while reading
+document.querySelector('.project-wrapper')?.insertAdjacentHTML('afterbegin', `
+  <a href="index.html" class="home-button" aria-label="Home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>
+  </a>`);
+
+// Site shapes: around the photo on the home page and one at the end of every case
+const shapes = [
+  '<circle r="26" fill="#f0493d"/>',
+  '<path d="M-12-25a25 25 0 0 1 0 50z" fill="#4d7cff"/>',
+  '<rect x="-29" y="-9" width="58" height="18" rx="9" fill="#ffc53d"/>',
+  '<path d="M0-14V14M-12.1-7 12.1 7M-12.1 7 12.1-7" stroke="var(--ink)" stroke-width="5"/>',
+  '<path d="M-26 0H26" fill="none" stroke="#4d7cff" stroke-width="2.5"/><rect x="-6" y="-6" width="12" height="12" fill="var(--bg)" stroke="#4d7cff" stroke-width="2.5"/><circle cx="-26" r="4.5" fill="#4d7cff"/><circle cx="26" r="4.5" fill="#4d7cff"/>',
+];
+// Every visit gets a random shape in the browser tab; the black icon from the page stays if this fails.
+// Left, top and size of the picture, then the turn; the handle is redrawn thicker, or it vanishes at 16px
+const tabIcons = [
+  [-28, -28, 56, 0, shapes[0]],
+  [-27, -27, 54, 34, shapes[1]],
+  [-31, -31, 62, -45, shapes[2]],
+  [-18, -18, 36, 15, shapes[3]],
+  [-31, -31, 62, -42, '<path d="M-26 0H26" stroke="#4d7cff" stroke-width="6"/><rect x="-9" y="-9" width="18" height="18" fill="#4d7cff"/><circle cx="-24" r="8" fill="#4d7cff"/><circle cx="24" r="8" fill="#4d7cff"/>'],
+];
+const [iconX, iconY, iconSize, iconTurn, iconShape] = tabIcons[Math.floor(Math.random() * tabIcons.length)];
+const tabIcon = document.querySelector('link[rel="icon"]');
+if (tabIcon) tabIcon.type = 'image/svg+xml';
+if (tabIcon) tabIcon.href = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${iconX} ${iconY} ${iconSize} ${iconSize}">
+  <style>:root { --ink: #161412 } @media (prefers-color-scheme: dark) { :root { --ink: #f7f4ef } }</style>
+  <g transform="rotate(${iconTurn})">${iconShape}</g></svg>`);
+
+// Position, turn and delay of the entrance; then how far, how much and how slowly the shape drifts
+const shape = (i, x, y, r, delay, dx, dy, turn, time) => `
+  <g class="play" data-shape="${i}">
+    <g class="shape" style="--x: ${x}px; --y: ${y}px; --r: ${r}deg; --delay: ${delay}s">
+      <g class="drift" style="--dx: ${dx}px; --dy: ${dy}px; --turn: ${turn}deg; --time: ${time}s">
+        <g class="touch"><circle r="${i === 3 ? 22 : 30}" fill="transparent"/><g class="body">${shapes[i]}</g></g>
+      </g>
+    </g>
+  </g>`;
+
+document.querySelector('.avatar')?.insertAdjacentHTML('afterbegin', `
+  <svg viewBox="-100 -100 200 200" aria-hidden="true">
+    ${shape(0, 50, -50, 0, 0, 5, 4, 0, 4.5)}
+    ${shape(1, 66, 42, 34, 0.06, 0, 0, 24, 5.5)}
+    ${shape(2, -44, 54, 128, 0.14, -4, 0, 16, 5)}
+    ${shape(3, 84, -5, 15, 0.22, 0, 0, 180, 9)}
+    ${shape(4, -56, -62, -42, 0.28, 0, -3, -16, 6)}
+  </svg>`);
+
+// A case ends with the next one from the menu; after the last comes the first
+const cases = years.flatMap(year => projects[year]).filter(([, url]) => !url.startsWith('http'));
+const [nextName, nextUrl] = cases[(cases.findIndex(isCurrent) + 1) % cases.length];
+document.querySelector('.project-wrapper')?.insertAdjacentHTML('beforeend', `
+  <div class="end-mark" aria-hidden="true">
+    <svg viewBox="-34 -34 68 68">${shape(Math.max(cases.findIndex(isCurrent), 0) % shapes.length, 0, 0, -20, 0, 0, -5, 40, 5)}</svg>
+  </div>
+  <nav class="next-case" aria-label="Next case">
+    <a href="${nextUrl}">
+      <span>Next case</span> ${nextName}
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3l5 5-5 5M14 8H2"/></svg>
+    </a>
+  </nav>`);
+
+// The rights line closes every page
+document.querySelector('.project-wrapper, .content-wrapper')?.insertAdjacentHTML('beforeend',
+  '<footer class="copyright">© 2026 Denis Zakharov. A personal website. World of Tanks and its images belong to Wargaming, other names and videos to their owners.</footer>');
+
+// The end mark springs out when the reader gets to it
+const endMark = document.querySelector('.end-mark');
+if (endMark) new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return;
+  endMark.classList.add('open');
+  observer.disconnect();
+}, { threshold: 1 }).observe(endMark);
+
+// Shapes are toys: drag one and it springs back, click it and it does its own trick
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const spring = 'linear(0, 0.45 8%, 0.85 17%, 1.05 26%, 1.08 34%, 1.06 43%, 0.99 60%, 0.985 68%, 1)';
+
+  function addTo(parent, markup) {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.innerHTML = markup;
+    parent.append(g);
+    return g;
+  }
+
+  // Pieces fly out in a circle and vanish
+  function burst(touch, piece, count, distance) {
+    return Promise.all(Array.from({ length: count }, (_, i) => {
+      const g = addTo(touch, piece);
+      const angle = i / count * 360;
+      return g.animate([
+        { transform: `rotate(${angle}deg) translate(8px, 0) scale(1)` },
+        { transform: `rotate(${angle + 40}deg) translate(${distance}px, 0) scale(0)` },
+      ], { duration: 700, easing: 'cubic-bezier(0.1, 0.7, 0.3, 1)', fill: 'forwards' }).finished.then(() => g.remove());
+    }));
+  }
+
+  const tricks = [
+    // The circle pops and grows back
+    (body, touch) => Promise.all([
+      burst(touch, '<circle r="6" fill="#f0493d"/>', 9, 62),
+      body.animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.2)', offset: 0.1 },
+        { transform: 'scale(0)', offset: 0.18 },
+        { transform: 'scale(0)', offset: 0.45, easing: spring },
+        { transform: 'scale(1)' },
+      ], 1300).finished,
+    ]),
+    // The half opens into a full circle, like a fan, and closes
+    body => {
+      const half = addTo(body, shapes[1]);
+      const turn = degrees => ({ transform: `translate(-12px, 0) rotate(${degrees}deg) translate(12px, 0)` });
+      return half.animate([
+        { ...turn(0), easing: spring },
+        { ...turn(180), offset: 0.45 },
+        { ...turn(180), offset: 0.65, easing: 'ease-in-out' },
+        turn(360),
+      ], 1700).finished.then(() => half.remove());
+    },
+    // The pill turns out to be alive: peeks out, looks around, blinks and hides
+    body => {
+      const eyes = addTo(body, [-4.5, 4.5].map(y => `<g transform="translate(18 ${y})"><g class="eye"><circle r="4.2" fill="#fff"/><circle class="pupil" r="2.1" fill="#161412"/></g></g>`).join(''));
+      const all = (selector, frames, options) => eyes.querySelectorAll(selector).forEach(el => el.animate(frames, options));
+      all('.eye', [
+        { transform: 'scale(0)' },
+        { transform: 'scale(0)', offset: 0.1 },
+        { transform: 'scale(1.25)', offset: 0.16 },
+        { transform: 'scale(1)', offset: 0.62 },
+        { transform: 'scale(0.1, 1)', offset: 0.65 },
+        { transform: 'scale(1)', offset: 0.68 },
+        { transform: 'scale(0.1, 1)', offset: 0.71 },
+        { transform: 'scale(1.3)', offset: 0.75 },
+        { transform: 'scale(1.3)', offset: 0.86 },
+        { transform: 'scale(0)', offset: 0.94 },
+        { transform: 'scale(0)' },
+      ], 2400);
+      all('.pupil', [
+        { transform: 'translate(0, 0)' },
+        { transform: 'translate(0, 0)', offset: 0.2 },
+        { transform: 'translate(0.6px, -1.8px)', offset: 0.26 },
+        { transform: 'translate(0.6px, -1.8px)', offset: 0.4 },
+        { transform: 'translate(0.6px, 1.8px)', offset: 0.46 },
+        { transform: 'translate(0.6px, 1.8px)', offset: 0.6 },
+        { transform: 'translate(0, 0)', offset: 0.66 },
+        { transform: 'translate(0, 0)' },
+      ], 2400);
+      return body.animate([
+        { transform: 'translate(0, 0) rotate(0)', easing: spring },
+        { transform: 'translate(16px, 0) rotate(0)', offset: 0.2 },
+        { transform: 'translate(16px, 0) rotate(-14deg)', offset: 0.28 },
+        { transform: 'translate(16px, 0) rotate(-14deg)', offset: 0.4 },
+        { transform: 'translate(16px, 0) rotate(14deg)', offset: 0.48 },
+        { transform: 'translate(16px, 0) rotate(14deg)', offset: 0.6 },
+        { transform: 'translate(16px, 0) rotate(0)', offset: 0.66 },
+        { transform: 'translate(20px, 0) rotate(0)', offset: 0.75 },
+        { transform: 'translate(20px, 0) rotate(0)', offset: 0.86, easing: 'cubic-bezier(0.5, 0, 0.9, 0.4)' },
+        { transform: 'translate(-6px, 0) rotate(0)', offset: 0.93 },
+        { transform: 'translate(0, 0) rotate(0)' },
+      ], 2400).finished.then(() => eyes.remove());
+    },
+    // The asterisk spins up and throws off small ones
+    (body, touch) => Promise.all([
+      burst(touch, `<g transform="scale(0.5)">${shapes[3]}</g>`, 7, 58),
+      body.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(720deg)' }], { duration: 1200, easing: 'cubic-bezier(0.1, 0.7, 0.2, 1)' }).finished,
+    ]),
+    // The Bezier handle is plucked like a string
+    body => new Promise(done => {
+      const line = body.querySelector('path');
+      const straight = line.getAttribute('d');
+      const start = performance.now();
+      requestAnimationFrame(function wave(now) {
+        const t = Math.max(0, now - start) / 1000;
+        if (t > 1.6) {
+          line.setAttribute('d', straight);
+          return done();
+        }
+        const bend = 60 * Math.sin(t * 22) * Math.exp(-t * 3);
+        line.setAttribute('d', `M-26 0C-10 ${bend} 10 ${-bend} 26 0`);
+        requestAnimationFrame(wave);
+      });
+    }),
+  ];
+
+  document.querySelectorAll('.play').forEach(play => {
+    const svg = play.ownerSVGElement;
+    const touch = play.querySelector('.touch');
+    const body = play.querySelector('.body');
+    const index = +play.dataset.shape;
+    let x = 0, y = 0, vx = 0, vy = 0, last = 0, frame = 0, busy = false, grab = null;
+    const place = () => play.setAttribute('transform', `translate(${x} ${y})`);
+
+    function settle(now) {
+      const dt = Math.min((now - last) / 1000, 0.03);
+      last = now;
+      vx += (-190 * x - 11 * vx) * dt;
+      vy += (-190 * y - 11 * vy) * dt;
+      x += vx * dt;
+      y += vy * dt;
+      if (Math.hypot(x, y) < 0.1 && Math.hypot(vx, vy) < 1) x = y = vx = vy = frame = 0;
+      else frame = requestAnimationFrame(settle);
+      place();
+    }
+
+    touch.addEventListener('pointerdown', e => {
+      if (e.button || grab) return;
+      e.preventDefault();
+      cancelAnimationFrame(frame);
+      touch.setPointerCapture(e.pointerId);
+      grab = { x: e.clientX, y: e.clientY, fromX: x, fromY: y, moved: false };
+      play.classList.add('held');
+    });
+    touch.addEventListener('pointermove', e => {
+      if (!grab) return;
+      const dx = e.clientX - grab.x, dy = e.clientY - grab.y;
+      if (!grab.moved && Math.hypot(dx, dy) < 5) return;
+      grab.moved = true;
+      // It stretches less the further it goes, so it never leaves its place for good
+      const zoom = svg.getScreenCTM().a;
+      const far = Math.hypot(dx, dy) / zoom;
+      const reach = 130 * (1 - Math.exp(-far / 130)) / far / zoom;
+      x = grab.fromX + dx * reach;
+      y = grab.fromY + dy * reach;
+      place();
+    });
+    const release = async e => {
+      if (!grab) return;
+      const clicked = !grab.moved && e.type === 'pointerup';
+      grab = null;
+      play.classList.remove('held');
+      if (calm.matches) {
+        x = y = 0;
+        place();
+          return;
+      }
+      last = performance.now();
+      vx = vy = 0;
+      frame = requestAnimationFrame(settle);
+      if (!clicked || busy) return;
+      busy = true;
+      await tricks[index](body, touch);
+      busy = false;
+    };
+    touch.addEventListener('pointerup', release);
+    touch.addEventListener('pointercancel', release);
+  });
+})();

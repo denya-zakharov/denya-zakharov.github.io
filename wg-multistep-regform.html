@@ -4,39 +4,73 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>World of Tanks Registration Flow</title>
+  <meta name="description" content="Turning the World of Tanks registration form into steps. In an A/B test, registrations grew in all three regions.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Zakharov, UX Design Lead">
+  <meta property="og:title" content="World of Tanks Registration Flow">
+  <meta property="og:description" content="Turning the World of Tanks registration form into steps. In an A/B test, registrations grew in all three regions.">
+  <meta property="og:url" content="https://denya-zakharov.github.io/wg-multistep-regform.html">
+  <meta property="og:image" content="https://denya-zakharov.github.io/images/social/registration.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
   <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="container">
     <div class="aaa" id="menu-placeholder"></div> <!-- Placeholder for the menu -->
     <button class="menu-tab-button">
-      <img class="icon" src="https://ucarecdn.com/07a52e24-4675-4eb3-9715-4a5444b541e3/" alt="Menu Icon" />
+      <img class="icon" src="images/icons/menu.svg" alt="Menu Icon" />
     </button>
-    <div class="project-wrapper">
+    <main class="project-wrapper" id="main" tabindex="-1">
       <header class="case-head">
         <p class="year">2024</p>
         <h1>World of Tanks Registration Flow</h1>
       </header>
 
       <div class="project-images" id="project-images">
-        <p>The registration form is the first step in every new player's journey: you can't download the World of Tanks client without an account. For quite some time the form had stayed the same, and at the beginning of 2024 our team was asked to rework it.</p>
+        <p>The <a href="https://join.worldoftanks.eu/1722259982/en_eu/" target="_blank">registration form</a> is the first step in every new player's journey: you can't download the World of Tanks client without an account. For quite some time the form had stayed the same, and at the beginning of 2024 our team was asked to rework it.</p>
+
+        <p>I did the whole design of the form: the UX, the screens, the components and their states.</p>
+
+        <h2>Results</h2>
+
+        <p>Registrations grew in all three regions of the A/B test. All of that growth came from the email flow, the part we redesigned.</p>
 
         <figure data-lock="results">
-          <form class="unlock">
-            <label for="unlock-password"><a href="mailto:mr.d.zaharov@gmail.com">Ask me</a> for a password to see results</label>
-            <div class="unlock-row">
-              <input id="unlock-password" type="password" autocomplete="off" required>
-              <button>Show</button>
-            </div>
-            <p class="unlock-status" role="status"></p>
-          </form>
+          <div class="numbers">
+            <dl class="numbers-row">
+              <div>
+                <dt>more registrations in Europe</dt>
+                <dd class="secret" data-about="the number" data-length="3">[Hidden]</dd>
+              </div>
+              <div>
+                <dt>more registrations in Asia</dt>
+                <dd class="secret" data-about="the number" data-length="3">[Hidden]</dd>
+              </div>
+              <div>
+                <dt>more registrations in North America</dt>
+                <dd class="secret" data-about="the number" data-length="3">[Hidden]</dd>
+              </div>
+            </dl>
+          </div>
+          <figcaption>The new form against the old one, A/B test.</figcaption>
         </figure>
+
+        <p>We tested the new flow against the old one in Europe, North America and Asia, with players split 50/50. The key metric was the conversion rate.</p>
+
+        <template data-lock="results-2"></template>
+
+        <p data-lock="relative">The social flow was the same in both groups, and its result didn't change in a statistically significant way.</p>
+
+        <p data-lock="first-battle">The new accounts were not empty ones either: the share of people who got to their first battle grew too.</p>
 
         <figure>
           <video aria-label="Screen recording of creating an account in the new registration form" class="project-image" src="video/registration-flow.mp4" poster="video/registration-flow.jpg" width="1822" height="932" muted loop playsinline controls preload="none"></video>
-          <figcaption>The new form, step by step.</figcaption>
+          <figcaption>The new form, step by step. Try it live: <a href="https://join.worldoftanks.eu/1722259982/en_eu/" target="_blank">the new one</a>, <a href="https://join.worldoftanks.eu/1701683315/en_eu/" target="_blank">the old one</a>.</figcaption>
         </figure>
 
         <h2>From one screen to steps</h2>
@@ -48,9 +82,16 @@
           <figcaption>Before: everything on one screen (left). After: one step at a time (right).</figcaption>
         </figure>
 
+        <p>Both forms are still live, so you can open them and click through. Press "Play Now on PC" to get to the form:</p>
+
+        <ul class="project-list">
+          <li class="project-list-item">The new one, step by step: <a href="https://join.worldoftanks.eu/1722259982/en_eu/" target="_blank">Europe</a>, <a href="https://join.worldoftanks.com/1722259982/" target="_blank">North America</a> and <a href="https://join.worldoftanks.asia/1722259982/" target="_blank">Asia</a>.</li>
+          <li class="project-list-item">The old one, on a single screen: <a href="https://join.worldoftanks.eu/1701683315/en_eu/" target="_blank">Europe</a>.</li>
+        </ul>
+
         <h2>The email flow</h2>
 
-        <p>There were two ways to create an account: with an email or through social media (Google, Facebook, Twitch and others). We focused on the email flow. It collected the most data, gave us the most control over the design, and was the most cumbersome of the two. Both flows have been reworked since then.</p>
+        <p>There were two ways to create an account: with an email or through social media (Google, Facebook, Twitch and others). We focused on the email flow. It collected the most data, gave us the most control over the design, and was the most cumbersome of the two.</p>
 
         <p>The idea was pretty straightforward: break the form into steps and keep them to a minimum, while still collecting all the necessary data.</p>
 
@@ -79,7 +120,7 @@
 
         <h2>Dog tags</h2>
 
-        <p>As a fun touch, I wanted to add a small reward at the final step, so we made an animation of dog tags. They are the first achievement a player gets after entering the game, and later the tag in the game client shows the number of battles played.</p>
+        <p>As a fun touch, there is a small reward at the final step, an animation of dog tags. They are the first achievement a player gets after entering the game, and later the tag in the game client shows the number of battles played.</p>
 
         <h2>Errors</h2>
 
@@ -90,23 +131,18 @@
           <figcaption>Errors at each step, plus captcha and switching to your region.</figcaption>
         </figure>
 
-        <h2>The A/B test</h2>
+        <h2>What we left for later</h2>
 
-        <p>We tested the new flow against the old one on players who came from ads in Europe, North America and Asia. The results cover about four weeks, with players split 50/50. The key metric was the conversion rate: the number of registrations divided by the total number of clicks on the ads.</p>
-        <p>Registrations grew in all three regions, and all of that growth came from the email flow, the part we had redesigned.</p>
+        <p>The social flow stayed as it was in this release. Both flows have been reworked since then.</p>
 
-        <template data-lock="results-2"></template>
-
-        <p data-lock="relative">The social flow was the same in both groups, and its result didn't change in a statistically significant way.</p>
-        <p data-lock="first-battle">The new accounts were not empty ones either: the share of people who got to their first battle grew too.</p>
+        <p>The artwork on these pages had to fit the budget. We chose the current picture because it shows a Tier XI tank nicely, and with more resources I would order bigger art made for the form.</p>
       </div>
-    </div>
+    </main>
   </div>
 
   <script src="menu.js"></script>
   <script src="video.js"></script>
   <script src="numbers.js"></script>
-  <script src="locked.js"></script>
   <script src="unlock.js"></script>
 </body>
 </html>

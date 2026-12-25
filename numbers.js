@@ -1,7 +1,7 @@
 // Big numbers roll into place when they appear on the screen
 function rollNumbers() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const numbers = document.querySelectorAll('.numbers dd');
+  const numbers = document.querySelectorAll('.numbers dd:not(.secret)');
 
   numbers.forEach(dd => {
     dd.innerHTML = [...dd.textContent].map(c => {

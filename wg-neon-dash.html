@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World of Tanks Neon Dash</title>
+  <meta name="description" content="A race of 30 tanks put together from ready parts, and a new ability for players who get stuck: Return to Checkpoint.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Zakharov, UX Design Lead">
+  <meta property="og:title" content="World of Tanks Neon Dash">
+  <meta property="og:description" content="A race of 30 tanks put together from ready parts, and a new ability for players who get stuck: Return to Checkpoint.">
+  <meta property="og:url" content="https://denya-zakharov.github.io/wg-neon-dash.html">
+  <meta property="og:image" content="https://denya-zakharov.github.io/images/social/neon-dash.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
+  <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="container">
+    <div class="aaa" id="menu-placeholder"></div> <!-- Placeholder for the menu -->
+    <button class="menu-tab-button">
+      <img class="icon" src="images/icons/menu.svg" alt="Menu Icon" />
+    </button>
+    <main class="project-wrapper" id="main" tabindex="-1">
+      <header class="case-head">
+        <p class="year">2026</p>
+        <h1>World of Tanks Neon Dash</h1>
+      </header>
+
+      <div class="project-images" id="project-images">
+        <p>Neon Dash is a race of 30 tanks. Players ram each other, jump over gaps and shoot impulse shells on the way to the finish, and there is nothing to earn or lose in battle. After Equalize! it was our second full relaunch on the Fun Event Platform (FEP), and it <a href="https://worldoftanks.eu/en/news/general-news/arcade-neon-dash-october-2026/" target="_blank">ran in October 2026</a>.</p>
+
+        <p>I prepared the texts and the images, ordered the art and checked the result in the game. <a href="https://www.linkedin.com/in/anton-shagin-79215716a/" target="_blank">Anton Shagin</a> and I put the screens together. I also worked on a battle interface for the first time.</p>
+
+        <p>Both of us used the design system we had made in Figma for <a href="wg-equalize.html">Equalize!</a> as much as we could. With it we easily put together all the design outside the battle and kept it in sync between the documentation, the screens and Figma.</p>
+
+        <h2>Results</h2>
+
+        <h3>What went great</h3>
+
+        <p data-lock="reception">Overall, players like this event: the easy gameplay, no pressure, the jumps. Return to Checkpoint, our new ability, was received very well.</p>
+
+        <p>We prepared the designs of the screens outside the battle quickly, because the system in Figma was already there. We had put a lot of time and effort into it in Equalize!, and here it saved us a lot of time in pre-production and left more of it for the new ability.</p>
+
+        <figure data-lock="results">
+          <div class="numbers">
+            <dl class="numbers-row">
+              <div>
+                <dt>less work than in the plan</dt>
+                <dd class="secret" data-about="the number" data-length="3">[Hidden]</dd>
+              </div>
+              <div>
+                <dt>technical problems during the two weekends</dt>
+                <dd class="secret" data-about="the number" data-length="3">[Hidden]</dd>
+              </div>
+              <div>
+                <dt>supertest players tried the new version and rated Return to Checkpoint as excellent</dt>
+                <dd class="secret" data-about="the number" data-length="3">[Hidden]</dd>
+              </div>
+            </dl>
+          </div>
+          <figcaption>The work is an estimate of the team, without art and content.</figcaption>
+        </figure>
+
+        <figure>
+          <a class="clip" href="https://www.youtube.com/watch?v=_m97O2Iy7Q4&amp;t=25s" target="_blank">
+            <video aria-hidden="true" class="project-image" src="video/neon-dash-emu.mp4" poster="video/neon-dash-emu.jpg" width="1280" height="720" muted loop playsinline preload="none"></video>
+            <span class="clip-card">
+              <img src="images/video-neon-dash-emu.webp" width="640" height="360" alt="">
+              <span><b>1:17.45s - 1st Place in EBR105 on Brawl School Map</b>Emu_ on YouTube</span>
+            </span>
+          </a>
+          <div class="video-marks">
+            <a href="https://www.youtube.com/watch?v=_m97O2Iy7Q4&amp;t=26s" target="_blank"><span>0:26</span> Return to Checkpoint</a>
+          </div>
+          <figcaption>A speedrun from our launch in October 2026. Video by <a href="https://www.youtube.com/@Emu_wot" target="_blank">Emu_</a>.</figcaption>
+        </figure>
+
+        <p>If the video looks confusing, this is how a speedrunner uses our new button. The J key returns a tank to its last checkpoint after a countdown, and we made it for players who get stuck. A speedrunner presses J before the jump, dashes over the next checkpoint while the countdown runs, and the game puts them there, back on the wheels. Going on from that checkpoint is faster than trying to land.</p>
+
+        <p>It is not quite what we designed the button for, but it is an interesting use case. And speedrunners are a big part of the people who play this mode, because it is fun.</p>
+
+        <h3>What could have been better</h3>
+
+        <p>Players didn't like it when others blocked the road and rammed them, or when a tank got stuck in the level. We made a way out for those who are stuck, and the rest of the mode stayed as players know it.</p>
+
+        <h2>Return to Checkpoint</h2>
+
+        <p>The main improvement of this launch was our own idea. Neon Dash runs on custom maps, and with its physics it is easy to get stuck in the scenery or land on the roof. On the previous run we saw that players who got stuck often just left the battle. They could already press J to return to the last checkpoint, but the panel at the bottom of the screen didn't show it, so they most likely didn't know.</p>
+
+        <p>We wanted to fix this, so we turned it into an ability with its own button: Return to Checkpoint.</p>
+
+        <figure class="figure-small">
+          <video aria-label="The ability panel during a race: four buttons with the keys 1, 2, 3 and J. The player presses J, the button turns green and counts down" class="project-image" src="video/neon-dash-panel.mp4" poster="video/neon-dash-panel.jpg" width="560" height="210" muted loop playsinline controls preload="none"></video>
+          <figcaption>The panel in a race: impulse shells, dash, shield and the new Return to Checkpoint on J. From the same video by Emu_.</figcaption>
+        </figure>
+
+        <p>We also added a round timer. It appears over the tank when the player presses J and shows how many seconds are left before the return. Timers like this already existed in the game, but this one is new in Neon Dash.</p>
+
+        <figure class="figure-small">
+          <video aria-label="A round timer over the tank counts down the seconds, with the text Teleporting to checkpoint" class="project-image" src="video/neon-dash-timer.mp4" poster="video/neon-dash-timer.jpg" width="560" height="320" muted loop playsinline controls preload="none"></video>
+          <figcaption>The timer counts down to the return.</figcaption>
+        </figure>
+
+        <p>The return takes seven seconds. There has to be a delay, otherwise you could press the button by accident and lose your progress, and the exact time is a part of the game balance, which is the game designer's area.</p>
+
+        <p>The battle interface is older than the screens outside the battle, so the work started with finding out how the panel works and why: what types of abilities there are, what states each of them has, how the key is shown and which pictures are used in battle. After that came the states of the new button and the pictures for it.</p>
+
+        <p class="secret" data-lock="tech" data-about="what the panel is made with" data-length="150">[Hidden: what the panel is made with]</p>
+
+        <p>The most unusual part was how much performance matters in battle. The panel is made of PNG images that are loaded once, and then only simple things happen to them. So the design has to be thought through in layers: which images there are, and how they move to get the animation we need.</p>
+
+        <p>We did it with very few resources. There was no artist for the icon, so it is a simple white sign next to the painted ones. In the tests players noticed the button and used it.</p>
+
+        <p>The ability also got its own slide in the help screen that opens with F1. It has its own art and text.</p>
+
+        <figure class="figure-small">
+          <img class="project-image" src="images/event-neon-help.webp" width="1024" height="576" alt="Help slide: a tank lies on its roof on a neon track, above it the Return to Checkpoint icon and the J key" loading="lazy">
+          <figcaption>The picture for the new help slide.</figcaption>
+        </figure>
+
+        <h2>Everything was ready</h2>
+
+        <p>We made <a href="wg-jade-emperor.html">Jade Emperor's Challenge</a> by hand, and in <a href="wg-equalize.html">Equalize!</a> we built a design system in Figma for all the events on the Fun Event Platform. In Neon Dash we used all of it, and that is why the designs of all the screens outside the battle were ready so quickly.</p>
+
+        <p>The system is only about design. In the game these screens run on the platform itself, which had been developed before us.</p>
+
+        <p>The images got their own page in the same Figma file: the same folders and names, only with new pictures. For the texts we copied the document with all the strings, wrote new values and exported them to the game and to Figma. The screens were made from the components of the FEP UI Kit, and the scripts replaced the pictures and the texts in them.</p>
+
+        <figure>
+          <img class="project-image" src="images/event-neon-assets.webp" width="2000" height="760" alt="The same four pictures in two events: the mode card, the banner, the reward ticket and the icon, in the field for Equalize! and in neon for Neon Dash" loading="lazy">
+          <figcaption>The same files in two asset packs: Equalize! (left) and Neon Dash (right).</figcaption>
+        </figure>
+
+        <p>The missions widget, which I designed for Equalize!, came here too, with a neon background.</p>
+
+        <figure>
+          <img class="project-image" src="images/event-neon-lobby.webp" width="1920" height="1080" alt="Lobby of Neon Dash: a tank in the hangar, the battle button at the top, the menu on the left, the progression and four missions at the top right" loading="lazy">
+          <figcaption>The lobby of the mode with the missions widget at the top right. From a stream by <a href="https://www.youtube.com/watch?v=Z0fgT2W1nZI" target="_blank">Golden Spirits Klan</a>.</figcaption>
+        </figure>
+
+        <p>The results after the battle were adapted to the race: they show the place, the time, the checkpoints and the respawns.</p>
+
+        <h2>What we learned</h2>
+
+        <p>For us it was proof that the design system from Equalize! works: the asset packs, one document with all the texts and the FEP UI Kit. The designs for a relaunch on the Fun Event Platform are now put together from ready parts. It saves designers time in pre-production and leaves more of it for new things like Return to Checkpoint.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="menu.js"></script>
+  <script src="video.js"></script>
+  <script src="numbers.js"></script>
+  <script src="unlock.js"></script>
+</body>
+</html>

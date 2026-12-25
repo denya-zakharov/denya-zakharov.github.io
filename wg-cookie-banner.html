@@ -4,24 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>World of Tanks Cookie Banner</title>
+  <meta name="description" content="Giving the standard OneTrust cookie banner the look of the World of Tanks portal.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Zakharov, UX Design Lead">
+  <meta property="og:title" content="World of Tanks Cookie Banner">
+  <meta property="og:description" content="Giving the standard OneTrust cookie banner the look of the World of Tanks portal.">
+  <meta property="og:url" content="https://denya-zakharov.github.io/wg-cookie-banner.html">
+  <meta property="og:image" content="https://denya-zakharov.github.io/images/social/cookie-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
   <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="container">
     <div class="aaa" id="menu-placeholder"></div> <!-- Placeholder for the menu -->
     <button class="menu-tab-button">
-      <img class="icon" src="https://ucarecdn.com/07a52e24-4675-4eb3-9715-4a5444b541e3/" alt="Menu Icon" />
+      <img class="icon" src="images/icons/menu.svg" alt="Menu Icon" />
     </button>
-    <div class="project-wrapper">
+    <main class="project-wrapper" id="main" tabindex="-1">
       <header class="case-head">
         <p class="year">2024</p>
         <h1>World of Tanks OneTrust Cookie Banner</h1>
       </header>
 
       <div class="project-images" id="project-images">
-        <p>The cookie banner was our first small step towards the new portal design. Nobody comes to a website to look at it, but legally it has to be there, so we tried to make it as unobtrusive as we could.</p>
+        <p>The cookie banner was our first small step towards the new portal design, made to support the World of Tanks 2.0 update. Let's be honest: cookie banners are annoying, and every website has one. But this one is there to give players a choice, so we wanted it to look like a part of the portal and be easy to read.</p>
+
+        <p>The UX comes from OneTrust, and I designed the new look on top of it.</p>
+
+        <h2>Results</h2>
+
+        <p>The banner now has the colors and styles of the portal. It comes in three versions: the standard one, one for players from the US, and a small notice that only informs.</p>
 
         <figure>
           <video aria-label="Screen recording of opening the cookie banner and its settings on a World of Tanks page" class="project-image" src="video/cookie-banner.mp4" poster="video/cookie-banner.jpg" width="1920" height="1080" muted loop playsinline controls preload="none"></video>
@@ -75,7 +92,7 @@
         </figure>
 
       </div>
-    </div>
+    </main>
   </div>
 
   <script src="menu.js"></script>

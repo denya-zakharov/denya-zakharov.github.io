@@ -4,17 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wrike Blog</title>
+  <meta name="description" content="Bringing the Wrike Blog in line with the refreshed Wrike website: the grid, components, cover art and pages.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Zakharov, UX Design Lead">
+  <meta property="og:title" content="Wrike Blog">
+  <meta property="og:description" content="Bringing the Wrike Blog in line with the refreshed Wrike website: the grid, components, cover art and pages.">
+  <meta property="og:url" content="https://denya-zakharov.github.io/wrike-blog.html">
+  <meta property="og:image" content="https://denya-zakharov.github.io/images/social/wrike-blog.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
   <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="container">
     <div class="aaa" id="menu-placeholder"></div> <!-- Placeholder for the menu -->
     <button class="menu-tab-button">
-      <img class="icon" src="https://ucarecdn.com/07a52e24-4675-4eb3-9715-4a5444b541e3/" alt="Menu Icon" />
+      <img class="icon" src="images/icons/menu.svg" alt="Menu Icon" />
     </button>
-    <div class="project-wrapper">
+    <main class="project-wrapper" id="main" tabindex="-1">
       <header class="case-head">
         <p class="year">2023</p>
         <h1>Wrike Blog</h1>
@@ -22,12 +33,21 @@
 
       <div class="project-images" id="project-images">
 
-        <p>As for some parts of the website, the 2020 Brand Refresh rolled out smoothly, but some sections remained in the old design. This was also the case for <a href="https://www.wrike.com/blog/">Wrike Blog</a> until 2023. The delay was mostly due to the fact that it used an older WordPress stack, requiring significant resources for a gradual update. The difference was quite apparent, so in the beginning of 2023 it was decided to update the blog.</p>
+        <p>The 2020 Brand Refresh rolled out smoothly, but some sections of the Wrike website stayed in the old design. The <a href="https://www.wrike.com/blog/">Wrike Blog</a> was one of them until 2023: it used an older WordPress stack, and even a gradual update needed significant resources. The difference was easy to see, so the update started at the beginning of 2023.</p>
 
-        <p>My job was to align the design of the new website and blog. In addition, a strong focus was placed on organic traffic and the conversions it drives—mainly by incorporating CTAs and eBook promotions.</p>
+        <p>My job was to align the design of the blog with the new website. The other focus was organic traffic and the conversions it drives, mainly through CTAs and eBook promotions. A lot of work went into search: the articles had to be indexed and easy to find, and the pages had to pass Google's performance and UX checks.</p>
         <figure>
           <img class="project-image" src="https://ucarecdn.com/1c28639c-1a58-40dc-bc6e-cbf8d61f15c9/-/format/auto/-/quality/smart/" width="3840" height="1810" alt="The old Wrike Blog next to the refreshed Wrike homepage" loading="lazy">
           <figcaption>Left: the old blog. Right: the homepage after the Brand Refresh.</figcaption>
+        </figure>
+
+        <h2>Results</h2>
+
+        <p>The blog got the design of the new website: the main page, the article page and the author page share one grid and one set of components, so the blog is easier to manage and update. Every category of articles got its own cover template.</p>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/996e4588-3d73-4b1f-b1c9-9771ae7b3268/-/format/auto/-/quality/smart/" width="3840" height="2192" alt="The old and the new blog main page side by side" loading="lazy">
+          <figcaption>The main page before (left) and after (right).</figcaption>
         </figure>
         <h2>The grid</h2>
 
@@ -38,7 +58,7 @@
         </figure>
         <h2>Components</h2>
 
-        <p>A component based system was established to easily manage and update the blog visuals. Some of the things were borrowed from the design system, others created for the task.</p>
+        <p>We built a component-based system. Some components were borrowed from the design system, others were created for the task.</p>
         <ol class="project-list">
           <li class="project-list-item">New elements: Cards, Pagination, Ebook Form, Marketo Form Banner, Breadcrumbs.</li>
           <li class="project-list-item">Adapted elements: Navigation, Footer, Buttons and their states, Typography.</li>
@@ -49,18 +69,15 @@
         </figure>
         <h2>Cover art</h2>
 
-        <p>Another major part of the project was the artwork by the amazing <a href="https://www.behance.net/purejoyinmyheart" target="_blank">Zhanna Stgalina</a>. The goal was to create a default cover template for each blog article category. My role was mostly technical—sharing the image sizes and requirements, while Zhanna focused on the creative direction, metaphors and creating the artwork.</p>
+        <p>Another major part of the project was the artwork by the amazing <a href="https://www.behance.net/purejoyinmyheart" target="_blank">Zhanna Stgalina</a>. The goal was to create a default cover template for each blog article category. My role was mostly technical: I shared the image sizes and requirements, while Zhanna focused on the creative direction, the metaphors and the artwork.</p>
         <figure>
           <img class="project-image" src="https://ucarecdn.com/8f4d6098-c1db-4596-af55-093da82b7916/-/format/auto/-/quality/smart/" width="3841" height="2160" alt="Slides with cover sketches and final covers: 16 templates for articles, 36 sketches with ideas, 23 final templates" loading="lazy">
           <figcaption>Cover templates: from sketches to final artwork.</figcaption>
         </figure>
         <h2>The main page</h2>
 
-        <p>This was the first iteration of the Blog Main Page. The plan was to roll out the main page first, then bulk update the article pages, author pages, and later work on the second iteration of the main page. Things that went out of scope for the first iteration are: "Most Popular" section, category tabs, updated version of search</p>
-        <figure>
-          <img class="project-image" src="https://ucarecdn.com/996e4588-3d73-4b1f-b1c9-9771ae7b3268/-/format/auto/-/quality/smart/" width="3840" height="2192" alt="The old and the new blog main page side by side" loading="lazy">
-          <figcaption>The main page before (left) and after (right).</figcaption>
-        </figure>
+        <p>This was the first iteration of the Blog Main Page. The plan was to roll out the main page first, then bulk update the article pages and author pages.</p>
+
         <figure>
           <img class="project-image" src="https://ucarecdn.com/46e16520-1f1e-4db7-9ddf-d22e959b472c/-/format/auto/-/quality/smart/" width="3841" height="6970" alt="The new blog main page in a narrow and a wide layout" loading="lazy">
           <figcaption>The new main page on mobile and desktop.</figcaption>
@@ -87,16 +104,19 @@
           <img class="project-image" src="https://ucarecdn.com/a0b904ca-9983-4c71-b43c-c649f419387d/-/format/auto/-/quality/smart/" width="3841" height="5844" alt="The new author page in a narrow and a wide layout" loading="lazy">
           <figcaption>The new author page on mobile and desktop.</figcaption>
         </figure>
-        <h2>AI-powered search</h2>
 
-        <p>An AI-powered search was also planned as part of the MVP+. A custom model would suggest topics to read and help users find the information they need. It was successfully tested at <a href="https://www.wrike.com/resources/" target="_blank"> Wrike Resources</a> page.</p>
+        <h2>What we left for later</h2>
+
+        <p>Three things were left for the second iteration of the main page: the "Most Popular" section, category tabs and an updated search.</p>
+
+        <p>An AI-powered search was also planned as part of the MVP+. A custom model would suggest topics to read and help users find the information they need. It was successfully tested on the <a href="https://www.wrike.com/resources/" target="_blank"> Wrike Resources</a> page.</p>
+
         <figure>
           <img class="project-image" src="https://ucarecdn.com/f67202d6-0268-4ecd-9543-35c2dbc78426/-/format/auto/-/quality/smart/" width="3841" height="3566" alt="Search window with the question &quot;How Wrike could help marketing teams?&quot;, suggested articles and an answer" loading="lazy">
           <figcaption>The search answers a question and suggests what to read.</figcaption>
         </figure>
-
       </div>
-    </div>
+    </main>
   </div>
 
   <script src="menu.js"></script>

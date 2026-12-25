@@ -3,26 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Denis Zakharov, UX Designer</title>
+  <title>Denis Zakharov, UX Design Lead</title>
+  <meta name="description" content="UX Design Lead at Wargaming, working on World of Tanks: in-game events, battle interface, the game portal and registration. Before that, the website and blog at Wrike.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Denis Zakharov, UX Design Lead">
+  <meta property="og:title" content="Denis Zakharov, UX Design Lead">
+  <meta property="og:description" content="UX Design Lead at Wargaming, working on World of Tanks: in-game events, battle interface, the game portal and registration. Before that, the website and blog at Wrike.">
+  <meta property="og:url" content="https://denya-zakharov.github.io/">
+  <meta property="og:image" content="https://denya-zakharov.github.io/images/social/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
   <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="container">
     <div class="aaa" id="menu-placeholder"></div> <!-- Placeholder for the menu -->
     <button class="menu-tab-button">
-      <img class="icon" src="https://ucarecdn.com/07a52e24-4675-4eb3-9715-4a5444b541e3/" loading="lazy" alt="Menu Icon" />
+      <img class="icon" src="images/icons/menu.svg" loading="lazy" alt="Menu Icon" />
     </button>
-    <div class="content-wrapper">
+    <main class="content-wrapper" id="main" tabindex="-1">
       <div class="text-section">
-        <img class="avatar" src="https://ucarecdn.com/9e2d8c62-4675-47e9-81df-ed1b0e16aea9/" loading="lazy" alt="Avatar">
+        <header class="who">
+          <div class="avatar">
+            <img src="images/avatar.png" width="150" height="150" alt="" onload="this.closest('.avatar').classList.add('open')">
+          </div>
+          <h1>Denis Zakharov</h1>
+          <span>UX Design Lead</span>
+        </header>
         <p>
-          Currently, I'm a UX Designer at Wargaming, working on World of Tanks. Since 2024, I've delivered over 15 features ranging from everyday improvements like the OneTrust Cookie Banner, Admin Panel adjustments, and design reviews, to comprehensive redesigns of major tools such as the WoT Portal, WoT Registration Flow, and a custom landing pages builder.
+          I'm responsible for design processes and for how we make the UX and UI of in-game events for World of Tanks in Prague. I represent the UX design discipline in my studio, and I hire, lead and grow the UX designers. I also design the interfaces of these events, most recently Black Signal.
         </p>
-        <p>
-          Before joining Wargaming, I was part of Wrike's Design Department. Initially, I focused on creating marketing landing pages and banner campaign combinations. Later, as a member of the Web UX Team, I contributed to design and optimize Wrike’s website, blog and help center.
-        </p>
+        <div class="path">
+          <p>
+            I came to <a href="https://wargaming.com/en/" target="_blank">Wargaming</a> to work on the web: the game's homepage, the registration flow and Rich Articles, a set of widgets the publishing team builds pages with.
+          </p>
+          <p>
+            Before that, I worked at <a href="https://www.wrike.com/" target="_blank">Wrike</a>, first on landing pages and banners, and later on the website, blog and help center.
+          </p>
+        </div>
         <div class="contact" id="contact">
           <ul>
             <li><a href="https://www.linkedin.com/in/denis-zakharov-1b1197190/" target="_blank">LinkedIn</a></li>
@@ -34,16 +56,17 @@
       </div>
       <div class="image-section">
         <div class="globe" aria-hidden="true"><canvas></canvas></div>
+        <div class="loading" aria-hidden="true" hidden>Loading</div>
         <a class="globe-title"></a>
         <div class="globe-controls">
           <button aria-label="Previous"><svg viewBox="0 0 48 48"><path d="M27 17l-7 7 7 7"/></svg></button>
           <button class="globe-pause" aria-label="Pause">
-            <svg viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="22"/><circle class="ring" cx="24" cy="24" r="22" pathLength="1"/><path class="when-playing" d="M20 18v12M28 18v12"/><path class="when-paused" d="M20.5 17.5v13l10-6.5z"/></svg>
+            <svg viewBox="0 0 48 48"><rect class="track" x="1" y="1" width="46" height="46" rx="8"/><rect class="ring" x="1" y="1" width="46" height="46" rx="8" pathLength="1"/><path class="when-playing" d="M20 18v12M28 18v12"/><path class="when-paused" d="M20.5 17.5v13l10-6.5z"/></svg>
           </button>
           <button aria-label="Next"><svg viewBox="0 0 48 48"><path d="M21 17l7 7-7 7"/></svg></button>
         </div>
       </div>
-    </div>
+    </main>
   </div>
   <script>
     // The link opens the mail app; the copied address helps where no mail app is set up

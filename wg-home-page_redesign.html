@@ -4,18 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>World of Tanks Homepage Redesign</title>
+  <meta name="description" content="Redesigning the World of Tanks homepage before version 2.0: news first, simpler player groups and an event calendar.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Zakharov, UX Design Lead">
+  <meta property="og:title" content="World of Tanks Homepage Redesign">
+  <meta property="og:description" content="Redesigning the World of Tanks homepage before version 2.0: news first, simpler player groups and an event calendar.">
+  <meta property="og:url" content="https://denya-zakharov.github.io/wg-home-page_redesign.html">
+  <meta property="og:image" content="https://denya-zakharov.github.io/images/social/homepage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
   <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="container">
     <div class="aaa" id="menu-placeholder"></div> <!-- Placeholder for the menu -->
     <button class="menu-tab-button">
-      <img class="icon" src="https://ucarecdn.com/07a52e24-4675-4eb3-9715-4a5444b541e3/" alt="Menu Icon" />
+      <img class="icon" src="images/icons/menu.svg" alt="Menu Icon" />
     </button>
 
-    <div class="project-wrapper">
+    <main class="project-wrapper" id="main" tabindex="-1">
       <header class="case-head">
         <p class="year">2024</p>
         <h1>World of Tanks Homepage Redesign</h1>
@@ -25,25 +36,54 @@
 
         <p>In 2024 everything we did was heading towards one release: <a href="https://www.youtube.com/watch?v=FTEkzHeiafg" target="_blank">World of Tanks 2.0</a>. The game was getting a new interface, an eleventh tier of vehicles and a lot more, and it all came out in September 2025. The <a href="https://worldoftanks.eu/en/" target="_blank">game's portal</a> couldn't stay behind: news about an update this big needed a good place to live.</p>
 
-        <p>I did the design of the homepage: the UX, the visual system and its logic, the animations, and the approvals with stakeholders. The rest of the team was a System Designer, a Producer, a PM, Frontend and Backend devs, and QA.</p>
+        <p>I did the design of the homepage: the UX, the visual style, the system and its logic, the animations, and the approvals with stakeholders. The rest of the team was a System Designer, a Producer, a PM, Frontend and Backend devs, and QA.</p>
+
+        <h2>Results</h2>
+
+        <h3>What went great</h3>
+
+        <p>The new homepage went live in September 2024, a year before 2.0. It was a good, quiet release: Latest News became the heart of the page, as we wanted, and nothing important broke.</p>
+
+        <p>Players called the page modern and smooth. Those who use the calendar mostly like it and come to check upcoming seasonal events. The offers found their place too, especially on phones.</p>
+
+        <p>We moved the Premium Shop banner down the page, and it did the shop no harm.</p>
 
         <figure data-lock="results">
-          <form class="unlock">
-            <label for="unlock-password"><a href="mailto:mr.d.zaharov@gmail.com">Ask me</a> for a password to see results</label>
-            <div class="unlock-row">
-              <input id="unlock-password" type="password" autocomplete="off" required>
-              <button>Show</button>
-            </div>
-            <p class="unlock-status" role="status"></p>
-          </form>
+          <div class="numbers">
+            <dl class="numbers-row">
+              <div>
+                <dt>of visitors used Latest News, the most popular block on the page</dt>
+                <dd class="secret" data-about="the number" data-length="3">[Hidden]</dd>
+              </div>
+              <div>
+                <dt>of those who used the promo block clicked “Create Account”</dt>
+                <dd class="secret" data-about="the number" data-length="3">[Hidden]</dd>
+              </div>
+              <div>
+                <dt>of mobile visitors used the offers block</dt>
+                <dd class="secret" data-about="the number" data-length="3">[Hidden]</dd>
+              </div>
+            </dl>
+          </div>
+          <figcaption>The new homepage in Europe.</figcaption>
         </figure>
 
-        <p>In short, it was a good, quiet release. Latest News became the most used block, the portal kept its share of registrations, and nothing important broke. Not everything went up, and there was no A/B test. More on that <a href="#after-the-release">at the end</a>.</p>
+        <template data-lock="results-2"></template>
+
+        <p>We looked at how people use the new page and read what players wrote. There was no A/B test, so the conclusion is a modest one: the page does its job.</p>
 
         <figure>
           <video aria-label="Screen recording of scrolling through the new World of Tanks homepage" class="project-image" src="video/homepage-new-player.mp4" poster="video/homepage-new-player.jpg" width="1920" height="1080" muted loop playsinline controls preload="none"></video>
           <figcaption>The new homepage as a new player sees it: promo block first, then news, offers and the week's events.</figcaption>
         </figure>
+
+        <h3>What could have been better</h3>
+
+        <p>At first you had to be logged in to see the event version of the promo block, so the big update reached fewer people than we wanted. We fixed it later: now you see it without logging in.</p>
+
+        <p>Players missed a search for old articles, and the calendar was hard to find: quite a few people didn't know it existed.</p>
+
+        <p>This was our first project of this size, with a lot of eyes on it, so some decisions were made for safety, like the setting for the shop banner. Today I would trust the priorities we had agreed on and build less insurance around them.</p>
 
         <h2>Better, but not worse</h2>
 
@@ -51,9 +91,28 @@
 
         <p>There was also a second audience: our own publishing team, who run the portal every day. It had to be easy for them to bring the news to players and present it in a modern, good-looking way.</p>
 
+        <p data-lock="old-blocks">Before the redesign we checked how people used every block of the old page. The video block and the referral program didn't make it to the new one.</p>
+
+        <h2>What went into the MVP</h2>
+
+        <ul class="project-list">
+          <li class="project-list-item">Menu Update: Fixed mobile behavior and added support for a new content area on desktop. A planned category rework didn't make it into the MVP.</li>
+          <li class="project-list-item">New Players / Returning Players Section (Promo Block): Different content for new and returning players.</li>
+          <li class="project-list-item">News Section Rework: Expanded the number of news items, established clear prioritization, and adapted the layout for varying counts of key news items.</li>
+          <li class="project-list-item">Monetization Section Update: Created a dedicated method to promote in-game items for special promotions. While these were once presented as news items, the redesign turned them into direct links to the Premium Shop. An entry point for the Premium Shop and Merch Store was planned but ultimately moved to a dedicated category on the page.</li>
+          <li class="project-list-item">Event Calendar: Introduced a structured timeline to display in-game activities.</li>
+          <li class="project-list-item">Customization Presets for Special Events: Enabled thematic design updates for occasions like New Year and Anniversary celebrations.</li>
+          <li class="project-list-item">Footer and Language Selector Update: Refined both the footer layout and the language selector.</li>
+        </ul>
+
+        <figure>
+          <video aria-label="Screen recording of the homepage being resized from desktop to mobile width" class="project-image" src="video/homepage-responsive.mp4" poster="video/homepage-responsive.jpg" width="1920" height="844" muted loop playsinline controls preload="none"></video>
+          <figcaption>One page from desktop to mobile: the layout adapts as the window narrows.</figcaption>
+        </figure>
+
         <h2>Guessing the look of 2.0</h2>
 
-        <p>When we were designing the portal, 2.0 didn't exist yet. Its look was still taking shape, and everyone was trying to guess what it would be. We looked into other teams' Figma files and talked to them, and I spent a lot of time with the publishing directors discussing what the portal should look like.</p>
+        <p>The new interface of the game was being made in parallel with the portal, and the portal had to support it. But 2.0 didn't exist yet: its look was still taking shape, and everyone was trying to guess what it would be. We looked into other teams' Figma files and talked to them, and spent a lot of time with the publishing directors discussing what the portal should look like.</p>
 
         <p>We landed somewhere between the old and the new. The page got transparency, lightness and a more modern feel, but stayed in the old colors. In the end the game didn't turn into a different game either, and that's a good thing.</p>
 
@@ -64,22 +123,32 @@
           <figcaption>The homepage before (left) and after (right).</figcaption>
         </figure>
 
-        <h2>Four groups of players, two pages</h2>
+        <h2>New or returning</h2>
 
-        <p>It was always clear that new and returning players need different pages. The portal tells them apart with cookies, but the old logic had four groups: newbies, old-timers who never logged in, old-timers who are logged in, and old-timers who logged out.</p>
+        <p>It was always clear that new and returning players need different pages. The old logic was more complicated than that, with groups in between. We argued for a long time about whether we needed them, and decided against half measures: you are either new or you are not. The logic became much simpler.</p>
+
+        <p class="secret" data-lock="player-groups" data-about="how the portal tells players apart" data-length="420">[Hidden: how the portal tells players apart]</p>
 
         <figure>
-          <img class="project-image" src="https://ucarecdn.com/0f219fb1-94e1-4bb2-a88a-3465faf5fc67/-/format/auto/-/quality/smart/" width="3840" height="2608" alt="Two flow diagrams of player groups: four states in the old flow, three in the new one" loading="lazy">
-          <figcaption>Old logic on top, new logic below. The "never logged in" group is gone, leaving new and returning players.</figcaption>
+          <span class="secret secret-media" data-lock="player-groups-picture" data-about="the old and the new logic" style="aspect-ratio: 3840 / 2608; --blur: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAIAAAD5gJpuAAAB20lEQVR42i3CvWtTURgH4N97zrm3rSFJhSBFk5ZaqVCpJBKrtKJuThkUHBwFi0oRP6EgLrp3cxMH/wHdnESKgwVBTa2CH2gE09a0pfm6N8nNPed9XeR5KJcbA0BKCQB2WikWYRZSpBQJC7NoowCwYxEoACLSbzalEzJ0K7TWwRjNsQSNftS1RBTUo6DeEwEAnUqlSanjt+7sLc4eiqtXL+Xbre63yu7o4eHTpUkL3t0M5y5MjE9nNn82haEgorQu3r03tXA7P7lv/nKxODUStO2R2f33l86dKI1zjPmlueuPzxhPCYsBwM6tPHrYCKL8VvtTeaNaa/sDtP6j8fLFl8rqjvbo7fPfpMU5hgJlc2MExGEgAi+REAACpeCsxH3n+8b4Kuo6YfYHjZAYAkQEIK2VUoqIiEhEmFjYOeeIYWML+U8nkyllvMLCjZGZmdqH9yJChF4nPpjPnL9S6Flbq7RKC0enzx74Vd5xlg1EtOedfLAYd3jt6ROxFtpEHTtRyFy7eSp00efljYuLx5J7Bl89+xp1nU6n0iBEjXZ1+fX2ahlEBIAAwdZ28PHNn/rfju3L2sr693c1EVA2OwogajaJ4KfSAACQorjnumF/KOH7QyaoR8KcGB4A4R9DUgIJ5Gz5FwAAAABJRU5ErkJggg==)">[Hidden: the old and the new logic]</span>
+          <figcaption>How the portal tells players apart: the old logic on top, the new one below.</figcaption>
         </figure>
-
-        <p>The strange one was the second group: they had visited the portal before but never logged in, so they were neither one thing nor the other. We argued for a long time about whether we needed them, and decided against half measures: you are either new or you are not. There are edge cases, like someone who forgot they ever had an account, and we chose not to guess. The logic became much simpler.</p>
 
         <p>The job of the page for a new player is to show the tanks, the explosions and everything cool about the game, and then bring them in step by step. A returning player gets the latest big update.</p>
 
         <figure>
           <img class="project-image" src="https://ucarecdn.com/906ee769-22c0-431a-97b5-61c109ce981a/-/format/auto/-/quality/smart/" width="3840" height="3208" alt="Two promo blocks: &quot;Online tank action&quot; with a Create account button, and an update announcement" loading="lazy">
           <figcaption>Top: the promo block for a new player. Bottom: the one for a returning player.</figcaption>
+        </figure>
+
+        <p>There was also a version with the text on the left. It was good, but the centered one had raised no questions from the very beginning, and the left one needed art with a different composition. The publishing team would have had to order that art separately, remember the difference between the two types and get it right every time. It meant extra work and a risk of bugs on the live site, so this option didn't make it into the scope.</p>
+
+        <figure>
+          <div class="shot-grid">
+            <div><img src="images/homepage-promo-centre.webp" width="1080" height="377" alt="Call to Mars promo block with the title and the button in the center" loading="lazy">Centered</div>
+            <div><img src="images/homepage-promo-left.webp" width="1080" height="377" alt="Holiday Ops promo block with the title on the left and a vehicle on the right" loading="lazy">On the left</div>
+          </div>
+          <figcaption>Two early versions of the promo block. The centered layout is the one we released.</figcaption>
         </figure>
 
         <figure>
@@ -98,19 +167,36 @@
           <figcaption>Three offers that lead to item pages, plus the Premium Shop and Merch Store banners.</figcaption>
         </figure>
 
-        <p>We knew what we were risking. We looked at the data first and saw that the risk was small, and heatmaps later showed that on desktop returning players go to the shop through the link in the header anyway. It was a long conversation, but in the end everyone agreed.</p>
+        <p>One of the first demos already showed roughly the page we released, and after that we discussed the details for a very long time. The offers are a good example. In the early versions they were in a big slider. It looked good: it was different from everything around it and set the section apart.</p>
+
+        <figure>
+          <div class="shot-grid">
+            <div><img src="images/homepage-early-specials-first.webp" width="1080" height="1614" alt="Early homepage layout: a slider with special offers above the news" loading="lazy">Offers above the news</div>
+            <div><img src="images/homepage-early-news-first.webp" width="1080" height="1614" alt="Early homepage layout: the news above the slider with special offers" loading="lazy">News above the offers</div>
+          </div>
+          <figcaption>An early version of the page, with the offers in a slider.</figcaption>
+        </figure>
+
+        <p>But the research we did showed that people use sliders less, and whatever comes last in a slider may never be seen at all. If you are proud of something, you should show it, not hide it. The offers also competed for the first place, although none of them is more important than the others. So we chose a boring solution, three equal cards.</p>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/5573f01a-2c32-4819-9cef-b0985ac5499e/-/format/auto/-/quality/smart/" width="3840" height="2870" alt="Three rows of layout schemes for the offers grid at six screen widths" loading="lazy">
+          <figcaption>The offers grid from 320 to 1920+ with one banner, two banners or none.</figcaption>
+        </figure>
+
+        <p>We knew what we were risking. We checked first and saw that the risk was small: on desktop returning players go to the shop through the link in the header anyway. It was a long conversation, but in the end everyone agreed.</p>
 
         <p>On phones and tablets we made a compromise: the banner stays close to the top, in case someone wants to buy something right from the phone.</p>
 
-        <p>We also made a plan B. Nobody asked for it, we built it ourselves: a setting in the admin panel that puts the banner back into the news grid, like on the old page. If something went wrong, we were ready to return everything. Nothing terrible happened, so the page stayed the way we wanted it, and the setting is still there.</p>
+        <p>We also built a setting in the admin panel that puts the banner back into the news grid, like on the old page. It was insurance for the shop, on top of the priorities everyone had agreed on. It has never been used.</p>
 
         <h2>Two cards for all the news</h2>
 
         <p>Latest News is built from two cards, a vertical one and a horizontal one. Text sizes inside them change at breakpoints through variables, and minimum and maximum sizes take care of the rest.</p>
 
         <figure>
-          <video aria-label="Screen recording of two news cards being resized in Figma" class="project-image" src="video/homepage-cards.mp4" poster="video/homepage-cards.jpg" width="1920" height="1080" muted loop playsinline controls preload="none"></video>
-          <figcaption>The vertical and the horizontal card adapting to width.</figcaption>
+          <img class="project-image" src="https://ucarecdn.com/6a282fc4-0516-4664-ba4b-f06b8f98b899/-/format/auto/-/quality/smart/" width="3840" height="2658" alt="Component sheet with twelve news and offer cards and two image safe area templates" loading="lazy">
+          <figcaption>The two news cards in all their types, sizes and states, with the safe area for images at the bottom.</figcaption>
         </figure>
 
         <p>The publishing team doesn't have to prepare a separate crop for every screen: they upload one image, and it works everywhere. The price is that the edges can get cut off, so there is a safe area, and logos or anything important should stay close to the center. Not every image on the page follows this yet.</p>
@@ -122,29 +208,39 @@
           <figcaption>Latest News: two key stories on top, four regular ones below.</figcaption>
         </figure>
 
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/9100eb2e-2830-4ddf-864c-d6fae6683873/-/format/auto/-/quality/smart/" width="3840" height="5046" alt="Six rows of layout schemes for the news grid at six screen widths" loading="lazy">
+          <figcaption>How the news grid rearranges from 320 to 1920+, with one to three key stories, with and without the Premium Shop banner.</figcaption>
+        </figure>
+
         <h2>The event calendar</h2>
 
-        <p>This is the part I'm most proud of. It shows what is going on in the game this week. Some events last a day, some run much longer, and each one stretches over the days it runs.</p>
+        <p>The calendar is the best part of the page. It shows what is going on in the game this week. Some events last a day, some run much longer, and each one stretches over the days it runs.</p>
 
         <figure>
           <img class="project-image" src="https://ucarecdn.com/318a62e4-3ed8-49d4-982b-e65cdc80c005/-/format/auto/-/quality/smart/" width="3840" height="1728" alt="Highlights of the Week section with events placed on a seven-day timeline" loading="lazy">
           <figcaption>A week in the calendar: every event stretches over the days it runs.</figcaption>
         </figure>
 
-        <p>There are eight category colors, evened out by brightness. If an event is really important, it can be pinned in the admin panel: it moves to the top instead of getting lost in the middle, and the rest of the layout recalculates around it.</p>
+        <p>There are eight category colors, evened out by brightness.</p>
+
+        <figure>
+          <img class="project-image" src="https://ucarecdn.com/1e6b8462-8776-49c5-978b-70a5312fbb18/-/format/auto/-/quality/smart/" width="3840" height="2876" alt="Component sheet of the event calendar" loading="lazy">
+          <figcaption>What the calendar is made of: the week, event bars, color-coded categories, icons, an event card and a fallback message.</figcaption>
+        </figure>
+
+        <p>If an event is really important, it can be pinned in the admin panel: it moves to the top instead of getting lost in the middle, and the rest of the layout recalculates around it.</p>
 
         <figure>
           <img class="project-image" src="https://ucarecdn.com/a04cec58-a2ef-4087-a96a-15f05994467c/-/format/auto/-/quality/smart/" width="3840" height="938" alt="Scheme of colored event bars going from a list to a week grid and then to two packed versions" loading="lazy">
           <figcaption>Events are placed on the week, then packed into fewer rows. Pinned ones stay on top.</figcaption>
         </figure>
 
-        <p>One argument here we lost. In my first designs you could scroll the calendar back and forth. The live one shows seven days: yesterday, in case you missed something, today, and the next five. Technically we could have done anything, but release plans change quickly, and nobody wants to announce a date and then move it. We looked at smarter mechanics and in the end agreed that it's better for players to see fewer dates that don't change.</p>
-
-        <p>I still think the calendar should scroll, at least back: we already have the data. The other thing I would change is the countdown tags. The game client had already chosen this format, and we copied it. I should have pushed for something better.</p>
+        <p>The calendar was a trade-off between freedom and stable dates. In the first designs you could scroll it back and forth. The live one shows seven days: yesterday, in case you missed something, today, and the next five. Technically we could have done anything, but release plans change quickly, and nobody wants to announce a date and then move it. We looked at smarter mechanics and in the end agreed that it's better for players to see fewer dates that don't change.</p>
 
         <h2>Dressing the page up</h2>
 
-        <p>Nobody had decorated the homepage before. The web team came up with the idea, and the page almost asked for it: it's a game, we can afford to be playful.</p>
+        <p>Nobody had decorated the homepage before. The web team came up with the idea, and the page almost asked for it: it's a game, we can afford to be playful. We discussed for a long time whether it was worth it, and decided that New Year is a big enough event to have some fun.</p>
 
         <p>It all works through the admin panel. There are fields for uploading images and rules for how the elements spread across the page. Whoever builds the page can add a background, decorations scattered over the cards and a background animation, tweak the colors a little, and choose what to turn on or off. In theory this covers any event, and a new theme doesn't take a designer.</p>
 
@@ -153,7 +249,7 @@
           <figcaption>Holiday Ops 2027: the same homepage, dressed up through the admin panel.</figcaption>
         </figure>
 
-        <p>My favorite detail is the garland over the calendar: it has a button that switches its modes. More people do visit the portal around the holidays, but hardly because of the garland. We made it purely for fun, and I still think it's one of the coolest things on the site.</p>
+        <p>The best detail is the garland over the calendar: it has a button that switches its modes. More people do visit the portal around the holidays, but hardly because of the garland. It was made purely for fun, and it's one of the coolest things on the site.</p>
 
         <figure>
           <video aria-label="Screen recording of the event calendar with a string of blinking red and yellow lights above it" class="project-image" src="video/homepage-garland.mp4" poster="video/homepage-garland.jpg" width="1916" height="720" muted loop playsinline controls preload="none"></video>
@@ -164,101 +260,43 @@
 
         <p>It sounds boring, but it was a lot of hard work. The portal has many locales, each with its own requirements and age ratings, and all of it had to be matched by hand.</p>
 
-        <p>And then there were the social buttons. The old ones were bright and screamed at you, and for years nobody could decide how to make them the same width, keep the icons and calm them down. Every platform has its own rules for its logo, and not all of them have a white version. So I went and read the guidelines, and put all the icons, in the colors their owners ask for, on the same gray background.</p>
+        <p>And then there were the social buttons. The old ones were bright and screamed at you, and for years nobody could decide how to make them the same width, keep the icons and calm them down. Every platform has its own rules for its logo, and not all of them have a white version. The solution came from the guidelines: all the icons keep the colors their owners ask for and stand on the same gray background.</p>
 
         <figure>
           <img class="project-image" src="images/homepage-footer.webp" width="1920" height="936" alt="Old footer with seven brightly colored social buttons above the new one with gray buttons" loading="lazy">
           <figcaption>The footer before (top) and after (bottom).</figcaption>
         </figure>
 
-        <h2 id="after-the-release">After the release</h2>
+        <h2>What shouldn't have been descoped</h2>
 
-        <p>The new homepage went live in September 2024, a year before 2.0.</p>
-
-        <p data-lock="old-blocks">Before the redesign we checked how people used every block of the old page. The video block and the referral program were barely used, and both are gone.</p>
-
-        <p>After the release we tracked every section of the new page, compared the shop and registrations with the year before, and read what players wrote. There was also a survey about the calendar.</p>
-
-        <template data-lock="results-2"></template>
-
-        <p>What went well: news was the first priority, and Latest News is the block people use most. Players called the page modern and smooth. Those who use the calendar mostly like it and come to check upcoming seasonal events. On phones, where the banner stayed near the top, the offers block is used much more than on desktop.</p>
-
-        <p>What didn't: on desktop fewer people clicked the Premium Shop banner, as you would expect after moving it down, though the analysts saw no sign that the redesign had hurt the shop itself. Players missed a search for old articles. The calendar was hard to find, and quite a few players didn't know it existed.</p>
-
-        <p>One thing we missed: the event version of the promo block was shown only to players who are logged in, and most visitors don't log in. So the big update we wanted everyone to see was seen by few. We fixed it later: now you see it without logging in.</p>
-
-        <p>There was no A/B test, and we didn't compare bounce rate or session length before and after, because the analytics had just moved to a new version. So I can say that the page does its job and we saw no harm from it, but not that the redesign itself raised some metric.</p>
-
-        <h2>What we didn't finish</h2>
-
-        <p>The menu. On mobile it got better: the main navigation is on the right, the Common Menu with all Wargaming products is always visible at the top, and there is a "Create Account" button.</p>
+        <p>The menu is only half done. On mobile it got better: the main navigation is on the right, the Common Menu with all Wargaming products is always visible at the top, and there is a "Create Account" button.</p>
 
         <figure>
           <video aria-label="Screen recording of two phones opening the old and the new mobile menu" class="project-image" src="video/homepage-mobile-menu.mp4" poster="video/homepage-mobile-menu.jpg" width="1922" height="966" muted loop playsinline controls preload="none"></video>
           <figcaption>Mobile menu before (left) and after (right).</figcaption>
         </figure>
 
-        <p>On desktop it's still strange: the name of a category and its dropdown are two separate links. We planned to solve it by regrouping the whole menu and ran out of time. Now I would remove the category pages and let the name open the dropdown.</p>
+        <p>On desktop it's still strange: the name of a category and its dropdown are two separate links. The plan was to regroup the whole menu. It got descoped, and it shouldn't have been. I would keep it simple: no category pages, and the name opens the dropdown.</p>
 
-        <h2>Looking back</h2>
+        <p>The next step for the calendar would be scrolling back, since the data is already there. The countdown tags repeat the format the game client had already chosen, and I would look for a better one.</p>
 
-        <p>This was our first project of this size, with a lot of eyes on it, and there was a lot of fear in it. We built some things only to feel safe. Today I would be calmer and explain why something doesn't make sense.</p>
+        <h2>What we learned</h2>
 
-        <p>What I would keep is the base: a type system, clear sections, updated logos, simpler buttons. Typography, colors, spacing and breakpoints finally got rules that both design and development follow.</p>
+        <p>The most valuable part is the base: a type system, clear sections, updated logos, simpler buttons. Typography, colors, spacing and breakpoints finally got rules that both design and development follow.</p>
 
         <figure>
           <img class="project-image" src="https://ucarecdn.com/73ac0e20-1a94-4097-9361-e431a8a449ab/-/format/auto/-/quality/smart/" width="3840" height="2112" alt="Figma variables for heading and paragraph sizes, fonts and gaps, connected to a list of text styles" loading="lazy">
           <figcaption>Sizes, weights and fonts are variables that feed the text styles. Gaps are variables too.</figcaption>
         </figure>
 
-        <p>The portal was also the first step. After it, people saw that the web can make publishing easier and present the news better, and that is how <a href="wg-wysiwyg.html">Rich Articles</a> started.</p>
-
-        <section class="more">
-          <button class="collapsible" aria-expanded="false">
-            More details: scope and grids
-            <img class="arrow icon" src="https://ucarecdn.com/c864670c-4d8c-4055-9b34-3d88cf93d8b9/" alt="">
-          </button>
-          <div class="drop"><div class="more-body">
-          <p>What went into the MVP:</p>
-        <ul class="project-list">
-          <li class="project-list-item">Menu Update: Fixed mobile behavior and added support for a new content area on desktop. A planned category rework didn't make it into the MVP.</li>
-          <li class="project-list-item">New Players / Returning Players Section (Promo Block): Implemented a cookie-driven approach to tailor content for different user groups.</li>
-          <li class="project-list-item">News Section Rework: Expanded the number of news items, established clear prioritization, and adapted the layout for varying counts of key news items.</li>
-          <li class="project-list-item">Monetization Section Update: Created a dedicated method to promote in-game items for special promotions. While these were once presented as news items, the redesign turned them into direct links to the Premium Store. An entry point for the Premium and Merch Store was planned but ultimately moved to a dedicated category on the page.</li>
-          <li class="project-list-item">Event Calendar: Introduced a structured timeline to display in-game activities.</li>
-          <li class="project-list-item">Customization Presets for Special Events: Enabled thematic design updates for occasions like New Year and Anniversary celebrations.</li>
-          <li class="project-list-item">Footer and Language Selector Update: Refined both the footer layout and the language selector.</li>
-        </ul>
-        <figure>
-          <video aria-label="Screen recording of the homepage being resized from desktop to mobile width" class="project-image" src="video/homepage-responsive.mp4" poster="video/homepage-responsive.jpg" width="1920" height="844" muted loop playsinline controls preload="none"></video>
-          <figcaption>One page from desktop to mobile: the layout adapts as the window narrows.</figcaption>
-        </figure>
-        <figure>
-          <img class="project-image" src="https://ucarecdn.com/6a282fc4-0516-4664-ba4b-f06b8f98b899/-/format/auto/-/quality/smart/" width="3840" height="2658" alt="Component sheet with twelve news and offer cards and two image safe area templates" loading="lazy">
-          <figcaption>The two news cards in all their types, sizes and states, with the safe area for images at the bottom.</figcaption>
-        </figure>
-        <figure>
-          <img class="project-image" src="https://ucarecdn.com/9100eb2e-2830-4ddf-864c-d6fae6683873/-/format/auto/-/quality/smart/" width="3840" height="5046" alt="Six rows of layout schemes for the news grid at six screen widths" loading="lazy">
-          <figcaption>How the news grid rearranges from 320 to 1920+, with one to three key stories, with and without the Premium Shop banner.</figcaption>
-        </figure>
-        <figure>
-          <img class="project-image" src="https://ucarecdn.com/5573f01a-2c32-4819-9cef-b0985ac5499e/-/format/auto/-/quality/smart/" width="3840" height="2870" alt="Three rows of layout schemes for the offers grid at six screen widths" loading="lazy">
-          <figcaption>The offers grid from 320 to 1920+ with one banner, two banners or none.</figcaption>
-        </figure>
-        <figure>
-          <img class="project-image" src="https://ucarecdn.com/1e6b8462-8776-49c5-978b-70a5312fbb18/-/format/auto/-/quality/smart/" width="3840" height="2876" alt="Component sheet of the event calendar" loading="lazy">
-          <figcaption>What the calendar is made of: the week, event bars, color-coded categories, icons, an event card and a fallback message.</figcaption>
-        </figure>
-          </div></div>
-        </section>
+        <p>The portal was also the first step. After it, people saw that web solutions can make publishing easier and present the news better, and that is how <a href="wg-wysiwyg.html">Rich Articles</a> started.</p>
       </div>
-    </div>
+    </main>
   </div>
 
   <script src="menu.js"></script>
   <script src="video.js"></script>
   <script src="numbers.js"></script>
-  <script src="locked.js"></script>
   <script src="unlock.js"></script>
 </body>
 </html>

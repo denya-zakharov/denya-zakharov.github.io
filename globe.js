@@ -1,25 +1,37 @@
+const signal = ['Black Signal', 'wg-black-signal.html'];
+const neon = ['Neon Dash', 'wg-neon-dash.html'];
+const equalize = ['Equalize!', 'wg-equalize.html'];
+const jade = ["Jade Emperor's Challenge", 'wg-jade-emperor.html'];
 const home = ['WoT Homepage Redesign', 'wg-home-page_redesign.html'];
 const regform = ['WoT Registration Flow', 'wg-multistep-regform.html'];
 const cookie = ['WoT Cookie Banner', 'wg-cookie-banner.html'];
 const articles = ['WoT Rich Articles', 'wg-wysiwyg.html'];
 const blog = ['Wrike Blog', 'wrike-blog.html'];
 
-// Every file is 16:9
+// Every file is 16:9; still pictures are kept apart from each other
 const slides = [
+  ['black-signal.mp4', signal],
+  ['neon-race.mp4', neon],
+  ['jade-cards.mp4', jade],
   ['home-scroll.mp4', home],
-  ['articles-hero.webp', articles],
-  ['regform-steps.mp4', regform],
+  ['event-missions.mp4', equalize],
   ['blog-main.webp', blog],
+  ['articles-last-stand.mp4', articles],
+  ['regform-steps.mp4', regform],
   ['home-holiday-ops.mp4', home],
   ['cookie-settings.mp4', cookie],
-  ['articles-widgets.webp', articles],
+  ['regform-screens.webp', regform],
+  ['black-signal-respawn.mp4', signal],
+  ['event-progression.mp4', equalize],
   ['home-responsive.mp4', home],
   ['blog-covers.webp', blog],
-  ['regform-screens.webp', regform],
-  ['home-cards.mp4', home],
+  ['neon-teleport.mp4', neon],
+  ['articles-tank-stats.mp4', articles],
   ['cookie-screens.webp', cookie],
-  ['home-menu.mp4', home],
+  ['jade-progression.mp4', jade],
+  ['home-cards.mp4', home],
   ['blog-article.webp', blog],
+  ['home-menu.mp4', home],
 ].map(([file, [name, url]]) => ({ file, name, url }));
 
 const STEP = Math.PI * 2 / 5.5; // angle between neighbours on the spiral
@@ -29,12 +41,16 @@ const TILE = 0.92;
 const FRONT = 1.62;              // how much the front card grows
 const FRONT_SHARE = 0.78;       // of the stage width
 const FRONT_MAX = 1300;         // px, larger looks blurry
+const FRONT_HEIGHT = 0.64;      // of the stage height, for wide and low stages
 const NEXT_DIM = 0.3;            // how much the previous and next cards are dimmed
 const HOLD = 4500;
+const AROUND = 9;                // cards on each side that get their picture in advance
 
 const stage = document.querySelector('.globe');
 const canvas = stage.querySelector('canvas');
 const caption = document.querySelector('.globe-title');
+const loading = document.querySelector('.image-section .loading');
+const controls = document.querySelector('.globe-controls');
 const [back, pause, next] = document.querySelectorAll('.globe-controls button');
 const ring = pause.querySelector('.ring');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -120,26 +136,45 @@ function texture() {
   return t;
 }
 
-function upload(slide) {
+function upload(slide, media) {
   gl.bindTexture(gl.TEXTURE_2D, slide.tex);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, slide.media);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, media);
   gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
   slide.ready = true;
 }
 
-function load(slide) {
-  const src = window.globeLocal?.[slide.file] || `images/globe/${slide.file}`;
+// A plain card until the picture arrives
+function prepare(slide) {
   slide.tex = texture();
-  if (slide.file.endsWith('.webp')) {
-    slide.media = new Image();
-    slide.media.onload = () => upload(slide);
-  } else {
-    slide.media = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto' });
-    slide.media.onloadeddata = () => upload(slide);
-    slide.video = true;
-  }
-  slide.media.src = src;
+  const plain = getComputedStyle(document.documentElement).getPropertyValue('--hover').trim();
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([...[1, 3, 5].map(i => parseInt(plain.slice(i, i + 2), 16)), 255]));
+}
+
+const isVideo = slide => slide.file.endsWith('.mp4');
+
+// The picture of a card; for a video it is its first frame
+function loadPicture(slide, done) {
+  if (slide.picture) return;
+  slide.picture = new Image();
+  slide.picture.onload = () => {
+    if (!slide.moving) upload(slide, slide.picture);
+    done();
+  };
+  slide.picture.onerror = () => { slide.failed = true; done(); };
+  slide.picture.src = window.globeLocal?.[slide.file] || `images/globe/${isVideo(slide) ? `stills/${slide.file.replace('.mp4', '.webp')}` : slide.file}`;
+}
+
+function loadVideo(slide, done) {
+  if (slide.video) return;
+  slide.video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto' });
+  slide.video.onloadeddata = () => {
+    slide.moving = true;
+    upload(slide, slide.video);
+    done();
+  };
+  slide.video.onerror = () => { slide.failed = true; done(); };
+  slide.video.src = window.globeLocal?.[slide.file] || `images/globe/${slide.file}`;
 }
 
 function start() {
@@ -161,7 +196,7 @@ function start() {
 
   let focal = 1, aspect = 1, spread = 1;
   let pos = 0, speed = 0, target = 0;
-  let drag = null, moved = 0, hovering = false, visible = true;
+  let drag = null, moved = 0, hovering = false, visible = false;
   let last = 0, elapsed = 0, paused = still, shown = null;
 
   function resize() {
@@ -169,8 +204,14 @@ function start() {
     canvas.width = Math.max(1, stage.clientWidth * dpr);
     canvas.height = Math.max(1, stage.clientHeight * dpr);
     aspect = canvas.width / canvas.height;
-    const share = Math.min(FRONT_SHARE, FRONT_MAX / stage.clientWidth);
+    const share = Math.min(FRONT_SHARE, FRONT_MAX / stage.clientWidth, FRONT_HEIGHT * stage.clientHeight * 16 / 9 / stage.clientWidth);
     focal = (CAMERA - 1) * 2 * share / (TILE * FRONT);
+    // The name and the buttons stay in the middle of the space above and below the front card
+    const cardHeight = TILE * FRONT * 9 / 16 * focal * stage.clientWidth / 2 / (CAMERA - 1);
+    const space = (stage.clientHeight - cardHeight) / 2;
+    const gap = Math.max(8, (space - controls.offsetHeight) / 2);
+    caption.style.top = `${space - gap}px`;
+    controls.style.bottom = `${space - gap - controls.offsetHeight}px`;
     spread = Math.max(1, 0.8 * CAMERA / focal); // side cards reach the edges on any width
     gl.bindTexture(gl.TEXTURE_2D, scene);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -216,10 +257,42 @@ function start() {
     });
   }
 
+  // Pictures for the cards in view, videos only for the front card and then for the next one
+  function fetchAround() {
+    if (!visible) return;
+    const at = offset => slides[mod(Math.round(pos) + offset)];
+    const front = at(0), local = !!window.globeLocal;
+    for (let i = 0; i <= AROUND; i++) {
+      [at(i), at(-i)].forEach(slide => {
+        // The embedded copy has no separate first frames
+        if (!isVideo(slide) || !local) loadPicture(slide, fetchAround);
+        else loadVideo(slide, fetchAround);
+      });
+    }
+    if (!still && !navigator.connection?.saveData) {
+      if (isVideo(front)) loadVideo(front, fetchAround);
+      if (isVideo(at(1)) && (isVideo(front) ? front.moving || front.failed : front.ready || front.failed)) loadVideo(at(1), fetchAround);
+    }
+    playAround();
+  }
+
+  function playAround() {
+    if (still) return;
+    const near = [-1, 0, 1].map(offset => slides[mod(Math.round(pos) + offset)]);
+    slides.forEach(({ video }, i) => {
+      if (!video) return;
+      if (visible && near.includes(slides[i])) video.play().catch(() => {});
+      else video.pause();
+    });
+  }
+
   function go(i) {
     target = i;
     elapsed = 0;
   }
+
+  // Nothing moves away from under the keyboard; the pause button is left out so that Play still works
+  const focused = () => [caption, back, next].some(el => el.matches(':focus-visible'));
 
   function setPaused(value) {
     paused = value;
@@ -233,8 +306,12 @@ function start() {
     const dt = Math.min(now - last, 50) / 1000;
     last = now;
 
+    // The next card waits until the front one has loaded and had its time on the screen
+    const waiting = !slides[mod(Math.round(pos))].ready && !slides[mod(Math.round(pos))].failed;
+    loading.hidden = !waiting;
+
     if (!drag) {
-      if (!paused && !hovering) elapsed += dt * 1000;
+      if (!paused && !hovering && !waiting && !focused()) elapsed += dt * 1000;
       if (elapsed > HOLD) go(target + 1);
       if (still) pos = target;
       speed += ((target - pos) * 28 - speed * 10.6) * dt;
@@ -246,20 +323,22 @@ function start() {
       shown = front;
       caption.textContent = front.name;
       caption.href = front.url;
+      fetchAround();
     }
 
+    caption.style.opacity = 1 - smooth(Math.abs(pos - Math.round(pos)) * 2.5);
     ring.style.strokeDashoffset = 1 - elapsed / HOLD;
 
     slides.forEach(s => {
-      if (s.video && s.ready && !s.media.paused && s.media.currentTime !== s.time) {
-        s.time = s.media.currentTime;
-        upload(s);
+      if (s.moving && !s.video.paused && s.video.currentTime !== s.time) {
+        s.time = s.video.currentTime;
+        upload(s, s.video);
       }
     });
     render();
   }
 
-  // Far cards fade into the page colour; read every frame, it follows the CSS theme transition
+  // Far cards fade into the panel colour; read every frame, it follows the CSS theme transition
   const style = getComputedStyle(stage.parentElement);
 
   function render() {
@@ -275,7 +354,6 @@ function start() {
     gl.uniform1f(u.aspect, aspect);
     cards().forEach(card => {
       const slide = slides[mod(card.i)];
-      if (!slide.ready) return;
       gl.bindTexture(gl.TEXTURE_2D, slide.tex);
       ['angle', 'shift', 'y', 'size', 'bend', 'light'].forEach(n => gl.uniform1f(u[n], card[n]));
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, (COLUMNS + 1) * 2);
@@ -332,16 +410,17 @@ function start() {
   new ResizeObserver(resize).observe(stage);
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    if (!still) slides.forEach(s => s.video && (visible ? s.media.play().catch(() => {}) : s.media.pause()));
-  }).observe(stage);
+    fetchAround();
+    playAround();
+  }, { rootMargin: '200px' }).observe(stage);
 
-  slides.forEach(load);
+  slides.forEach(prepare);
   resize();
   requestAnimationFrame(draw);
 }
 
 if (!gl) {
-  stage.innerHTML = '<img src="images/globe/articles-hero.webp" alt="">';
+  stage.innerHTML = '<img src="images/globe/stills/black-signal.webp" alt="">';
 } else if (location.protocol === 'file:') {
   // Browsers forbid WebGL textures from disk, so the double-clicked page takes an embedded copy
   const script = document.createElement('script');

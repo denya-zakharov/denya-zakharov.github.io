@@ -1,8 +1,70 @@
-const videos = document.querySelectorAll('video[poster]');
+// A video starts when it can play without stops; until then a bubble over its poster says it is on the way
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const start = new Map();
+
+  document.querySelectorAll('video[poster]').forEach(video => {
+    const clip = video.closest('.clip');
+    const box = document.createElement('div');
+    box.className = 'video-box';
+    video.replaceWith(box);
+    box.innerHTML = '<div class="loading" aria-hidden="true" hidden>Loading video</div>';
+    box.prepend(video);
+    const loading = box.querySelector('.loading');
+    let asked = false, ready = false;
+
+    // A clip is a link to the full video and has no controls. In other videos the controls bring the browser's own spinner, so they wait too
+    const wait = on => {
+      loading.hidden = !on;
+      video.controls = !on && !clip;
+    };
+
+    const go = () => {
+      ready = true;
+      wait(false);
+      if (video.inView) video.play().catch(() => {});
+    };
+    // iPhones don't load ahead and report "suspend" instead
+    ['canplaythrough', 'suspend'].forEach(name => video.addEventListener(name, () => asked && !ready && go()));
+    ['play', 'error'].forEach(name => video.addEventListener(name, () => wait(false)));
+
+    start.set(video, () => {
+      if (ready) return go();
+      if (asked) return;
+      asked = true;
+      wait(true);
+      video.preload = 'auto';
+      setTimeout(() => ready || go(), 8000);
+    });
+  });
+
   const seen = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
-    if (isIntersecting) target.play().catch(() => {});
+    target.inView = isIntersecting;
+    if (isIntersecting) start.get(target)();
     else target.pause();
   }), { threshold: 0.4 });
-  videos.forEach(v => seen.observe(v));
+  start.forEach((_, video) => seen.observe(video));
+}
+
+// A click on a clip opens the full video over the page. Pages opened as files keep the link: YouTube doesn't play there
+if (location.protocol !== 'file:') {
+  document.querySelectorAll('.clip').forEach(clip => clip.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const query = new URL(clip.href).searchParams;
+    const title = clip.querySelector('b').textContent;
+    const player = document.createElement('dialog');
+    player.className = 'player';
+    player.setAttribute('aria-label', title);
+    player.innerHTML = `<div class="player-bar"><a target="_blank">Open on YouTube</a><button>Close</button></div>
+      <iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    player.querySelector('a').href = clip.href;
+    const frame = player.querySelector('iframe');
+    frame.title = title;
+    frame.src = `https://www.youtube-nocookie.com/embed/${query.get('v')}?start=${parseInt(query.get('t'))}&autoplay=1&playsinline=1&rel=0`;
+    // The button and a click past the video close it; Escape works by itself
+    player.addEventListener('click', ({ target }) => (target === player || target.closest('button')) && player.close());
+    player.addEventListener('close', () => player.remove());
+    document.body.append(player);
+    player.showModal();
+  }));
 }
