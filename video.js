@@ -1,3 +1,35 @@
+// On a touch screen the controls would cover a video all the time. There they come with a tap
+// and leave after a few seconds, with a tap past the video, or when it scrolls away
+const touch = matchMedia('(hover: none)').matches;
+function hideControls(video) {
+  let timer;
+  const hide = () => {
+    clearTimeout(timer);
+    video.controls = false;
+  };
+  const later = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (video.paused || video.seeking) return; // still in use: the next play starts the count again
+      if (video.webkitDisplayingFullscreen || document.fullscreenElement) return later();
+      hide();
+    }, 4000);
+  };
+  video.showControls = () => {
+    video.controls = true;
+    later();
+  };
+  video.addEventListener('click', () => {
+    if (video.controls) return later();
+    video.showControls();
+    if (video.paused) video.play().catch(() => {}); // Low Power Mode doesn't let it start by itself
+  });
+  ['play', 'seeked', 'volumechange'].forEach(name => video.addEventListener(name, () => video.controls && later()));
+  document.addEventListener('pointerdown', e => e.target !== video && hide());
+  new IntersectionObserver(([{ isIntersecting }]) => isIntersecting || hide()).observe(video);
+  hide();
+}
+
 // A video starts when it can play without stops; until then a bubble over its poster says it is on the way
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const start = new Map();
@@ -11,17 +43,19 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     box.prepend(video);
     const loading = box.querySelector('.loading');
     let asked = false, ready = false;
+    if (touch && !clip) hideControls(video);
 
     // A clip is a link to the full video and has no controls. In other videos the controls bring the browser's own spinner, so they wait too
     const wait = on => {
       loading.hidden = !on;
-      video.controls = !on && !clip;
+      if (!touch) video.controls = !on && !clip;
     };
 
     const go = () => {
       ready = true;
       wait(false);
-      if (video.inView) video.play().catch(() => {});
+      // Without the controls a video that may not start looks like a picture
+      if (video.inView) video.play().catch(e => e.name === 'NotAllowedError' && video.showControls?.());
     };
     // iPhones don't load ahead and report "suspend" instead
     ['canplaythrough', 'suspend'].forEach(name => video.addEventListener(name, () => asked && !ready && go()));

@@ -2,6 +2,7 @@
   color-scheme: dark;
   /* Layers: every next one is 25% closer to #48484e */
   --bg: #000;
+  --shape: #161618; /* barely visible on a panel */
   --panel: #121214; /* sections, tabs and buttons on the background */
   --raised: #242427; /* on top of a panel */
   --raised-hover: #36363b; /* the fourth layer, so far only for hover */
@@ -16,6 +17,7 @@
 :root[data-theme='light'] {
   color-scheme: light;
   --bg: #f7f2e7;
+  --shape: #ded4c0;
   --panel: #e8dfcc;
   --hover: #ddd2bc;
   --raised: #f7f2e7;
@@ -42,6 +44,24 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+html {
+  -webkit-text-size-adjust: 100%; /* iPhones make the text bigger on their side */
+  text-size-adjust: 100%;
+  touch-action: manipulation; /* no zoom on two quick taps, two fingers still zoom */
+}
+
+/* The same for everything people tap quickly, and no gray box over it: it answers to a press itself */
+button,
+video,
+.home-button,
+.next-case a,
+.video-marks a,
+.chapters a,
+.nested a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 a {
   color: inherit;
   text-underline-offset: 0.18em;
@@ -55,6 +75,11 @@ a:hover {
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
+}
+
+.tapped :focus-visible,
+.sheet:focus {
+  outline: none;
 }
 
 /* Their boxes cut off everything outside */
@@ -109,12 +134,11 @@ main:focus {
 .chapter-button,
 .sheet-close,
 .next-case a,
-.video-marks a,
-.globe-controls button {
+.video-marks a {
   transition: background-color 0.15s;
 }
 
-:is(.collapsible, .home-button, .theme-toggle, .menu-tab-button, .chapter-button, .sheet-close, .next-case a, .video-marks a, .globe-controls button):active {
+:is(.collapsible, .home-button, .theme-toggle, .menu-tab-button, .chapter-button, .sheet-close, .next-case a, .video-marks a):active {
   background: color-mix(in srgb, var(--hover), var(--ink) 12%);
 }
 
@@ -193,9 +217,11 @@ main:focus {
   overflow: hidden;
 }
 
-.home-button:hover,
-.collapsible:hover {
-  background: var(--hover);
+@media (hover: hover) {
+  .home-button:hover,
+  .collapsible:hover {
+    background: var(--hover);
+  }
 }
 
 /* Height animates from 0fr to 1fr */
@@ -248,9 +274,14 @@ main:focus {
   stroke-linejoin: round;
 }
 
-.nested a:hover,
 .nested a[aria-current] {
   color: var(--ink);
+}
+
+@media (hover: hover) {
+  .nested a:hover {
+    color: var(--ink);
+  }
 }
 
 .nested a[aria-current] {
@@ -261,8 +292,10 @@ main:focus {
   padding-bottom: 8px;
 }
 
-.nested a:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .nested a:hover {
+    text-decoration: underline;
+  }
 }
 
 .arrow {
@@ -280,70 +313,65 @@ main:focus {
   transition: color 0.2s;
 }
 
-.chapters a:hover,
 .chapters a[aria-current] {
   color: var(--ink);
+}
+
+@media (hover: hover) {
+  .chapters a:hover {
+    color: var(--ink);
+  }
 }
 
 .chapters a[aria-current] {
   font-weight: 600;
 }
 
-/* The bar over the article: the way back and a timeline with a piece for every chapter */
+/* A timeline with a piece for every chapter stands at the right edge instead of the scrollbar */
 @media (min-width: 1101px) {
+  .project-wrapper:has(.reading) {
+    scrollbar-width: none;
+  }
+
+  /* Safari before 18.2 */
+  .project-wrapper:has(.reading)::-webkit-scrollbar {
+    display: none;
+  }
+
   .reading {
-    display: flex;
-    gap: 8px;
-    position: sticky;
-    top: 0;
+    position: fixed;
+    inset: 24px 0 24px auto;
     z-index: 999;
-    margin-left: -64px;
-    padding-bottom: 8px;
-    background: var(--bg);
-    box-shadow: 0 -26px var(--bg), 2px 0 var(--bg), 2px -26px var(--bg); /* covers the article above the bar and the edge of the pictures */
-  }
-
-  .reading .home-button {
-    position: static;
-    flex: none;
-    margin: 0;
-  }
-
-  .reading-panel {
-    position: relative;
-    flex: 1;
-    min-width: 0;
-    background: var(--panel);
-    border-radius: 8px;
-    overflow: hidden;
+    width: 40px;
   }
 
   .reading .chapters {
     display: flex;
+    flex-direction: column;
     gap: 4px;
-    height: 48px;
-    padding: 0 16px;
+    height: 100%;
+    touch-action: none;
   }
 
-  /* The whole height of the bar can be clicked, the line is only its visible part */
+  /* The whole width up to the edge of the window can be clicked, the line is only its visible part */
   .reading .chapters a {
     position: relative;
     flex: var(--size, 1) 1 0;
-    min-width: 12px;
+    min-height: 12px;
   }
 
   .reading .chapters a::before {
     content: '';
     position: absolute;
-    inset: auto 0 10px;
-    height: 4px;
+    inset: 0 12px 0 auto;
+    width: 4px;
     border-radius: 2px;
-    background: linear-gradient(var(--ink) 0 0) 0 / calc(var(--read, 0) * 100%) no-repeat color-mix(in srgb, var(--dim) 35%, transparent);
+    background: linear-gradient(var(--ink) 0 0) 0 0 / 100% calc(var(--read, 0) * 100%) no-repeat color-mix(in srgb, var(--dim) 35%, transparent);
     transition: scale 0.15s;
   }
 
-  .reading .chapters a:hover::before {
-    scale: 1 2;
+  .reading .chapters a:is(:hover, :focus-visible)::before {
+    scale: 2 1;
   }
 
   .reading .chapters span {
@@ -354,18 +382,23 @@ main:focus {
     clip-path: inset(50%);
   }
 
-  .reading-name {
+  /* The chapter under the mouse or the keyboard focus is named beside it */
+  .reading-tip {
     position: absolute;
-    top: 9px;
-    left: 0;
+    top: 0;
+    right: 36px;
+    padding: 8px 14px;
     font: 600 14px/20px var(--sans);
     white-space: nowrap;
+    background: var(--raised);
+    border-radius: 18px;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.2);
     pointer-events: none;
-    transition: translate 0.35s cubic-bezier(0.3, 0, 0.1, 1), color 0.2s;
+    transition: opacity 0.15s;
   }
 
-  .reading-name.other {
-    color: var(--dim);
+  .reading-tip:not(.shown) {
+    opacity: 0;
   }
 
   .reading-progress {
@@ -373,7 +406,7 @@ main:focus {
   }
 
   .project-wrapper {
-    scroll-padding-top: 80px;
+    scroll-padding-top: 24px;
   }
 }
 
@@ -424,8 +457,10 @@ main:focus {
   cursor: pointer;
 }
 
-.theme-toggle:hover {
-  background: var(--hover);
+@media (hover: hover) {
+  .theme-toggle:hover {
+    background: var(--hover);
+  }
 }
 
 .theme-toggle svg {
@@ -448,8 +483,7 @@ main:focus {
 
 .theme-fade body,
 .theme-fade .home-button,
-.theme-fade .reading,
-.theme-fade .reading-panel,
+.theme-fade .reading-tip,
 .theme-fade .theme-toggle,
 .theme-fade .collapsible,
 .theme-fade .collapsible-wrapper,
@@ -458,8 +492,8 @@ main:focus {
 .theme-fade .sheet-close,
 .theme-fade .menu,
 .theme-fade .image-section,
-.theme-fade .globe-title .name,
-.theme-fade .globe-controls button {
+.theme-fade .globe-shapes,
+.theme-fade .globe-title {
   transition: background-color 0.4s, color 0.4s;
 }
 
@@ -617,22 +651,31 @@ main:focus {
   position: relative;
   flex: 1;
   min-width: 0;
-  overflow: hidden;
+  display: grid;
+  place-items: center;
   margin: 24px 24px 24px 0;
+  padding: 32px 64px; /* the buttons stand at the sides */
   background: var(--panel);
+  border-radius: 6px;
+  container-type: size;
+}
+
+/* The biggest 16:9 that fits in the block, like every picture in it */
+.globe-frame {
+  position: relative;
+  width: min(100cqw, 100cqh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
   border-radius: 6px;
 }
 
 .globe {
   position: absolute;
   inset: 0;
-  cursor: grab;
+  cursor: pointer;
   touch-action: pan-y;
+  -webkit-user-select: none;
   user-select: none;
-}
-
-.globe.dragging {
-  cursor: grabbing !important;
 }
 
 .globe canvas,
@@ -640,39 +683,45 @@ main:focus {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+}
+
+/* The tag and the name in the top corner, the buttons in the bottom one */
+.globe-caption {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.globe-title,
+.globe-tag {
+  border-radius: 18px;
+  white-space: nowrap;
+  transition: opacity 0.25s;
+}
+
+.globe-caption.between > * {
+  opacity: 0;
 }
 
 .globe-title {
-  position: absolute;
-  left: 50%;
-  transform: translate(-50%, -100%);
-  width: max-content;
-  max-width: calc(100% - 16px);
-  font: 600 14px/1.4 var(--sans);
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  border-radius: 18px;
+  position: relative;
+  padding: 6px 12px;
   text-decoration: none;
-  animation: float 3s ease-in-out infinite alternate;
-}
-
-.globe-title .name {
-  display: block;
-  padding: 8px 14px;
-  color: var(--ink);
-  background: var(--raised);
-  border-radius: 18px;
+  pointer-events: auto;
 }
 
 /* The same frosted glass as on the cards over videos, in the colors of the shapes around the photo */
 .globe-tag {
   --tag: #4d7cff;
-  position: absolute;
-  padding: 5px 12px;
-  border-radius: 18px;
-  opacity: 0;
-  pointer-events: none;
+  position: relative;
+  padding: 6px 12px;
 }
 
 .globe-tag[data-kind='HUD'] {
@@ -683,13 +732,145 @@ main:focus {
   --tag: #f0493d;
 }
 
-@keyframes float {
-  from {
-    translate: 0 3px;
-  }
+.globe-pause {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  cursor: pointer;
+}
 
-  to {
-    translate: 0 -3px;
+.globe-pause,
+.globe-step {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+}
+
+.globe-pause svg,
+.globe-step svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.globe-pause .when-paused,
+.paused .when-playing {
+  display: none;
+}
+
+.paused .when-paused {
+  display: inline;
+  fill: currentColor;
+}
+
+.paused .globe-shapes svg {
+  animation-play-state: paused;
+}
+
+/* Up, a dot for every case, down */
+.globe-nav {
+  position: absolute;
+  inset: 0 10px 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.globe-nav button {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.globe-step {
+  position: relative;
+}
+
+.globe-dots {
+  display: flex;
+  flex-direction: column;
+}
+
+.globe-dots button {
+  padding: 6px 12px;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+}
+
+.globe-dots button::before {
+  --empty: color-mix(in srgb, var(--ink) 30%, var(--panel));
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--empty);
+  transition: background-color 0.3s;
+}
+
+.globe-dots [aria-current]::before {
+  --empty: var(--ink);
+}
+
+@media (hover: hover) {
+  .globe-dots button:not([aria-current]):hover::before {
+    --empty: var(--ink);
+  }
+}
+
+/* A little darker than the panel in the light theme and a little lighter in the dark one.
+   They change together with the panel, otherwise they flash when the theme is switched */
+.theme-fade .globe-shapes [fill^='var'] {
+  transition: fill 0.4s;
+}
+
+.globe-shapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  color: var(--shape);
+  pointer-events: none;
+}
+
+.globe-shapes svg {
+  position: absolute;
+  overflow: visible;
+  animation: drift var(--time) ease-in-out infinite alternate;
+}
+
+.globe-shapes [fill^='#'] {
+  fill: currentColor;
+}
+
+.globe-shapes [fill^='var'] {
+  fill: var(--panel);
+}
+
+.globe-shapes [stroke]:not([stroke='none']) {
+  stroke: currentColor;
+}
+
+/* With a mouse the buttons wait until it comes to the block; the keyboard brings them too.
+   On a touch screen they are always there, and Play stays while everything is paused */
+.globe-nav,
+.globe-pause {
+  transition: opacity 0.25s;
+}
+
+@media (hover: hover) {
+  .image-section:not(:hover, :has(:focus-visible)) .globe-nav,
+  .image-section:not(:hover, :has(:focus-visible), .paused) .globe-pause {
+    opacity: 0;
   }
 }
 
@@ -711,6 +892,7 @@ main:focus {
   color: var(--ink);
   background: var(--raised);
   border-radius: 18px;
+  white-space: nowrap;
   pointer-events: none;
   animation: appear 0.3s 0.4s backwards;
 }
@@ -741,66 +923,10 @@ main:focus {
   }
 }
 
-.globe-title:hover {
-  text-decoration: none;
-}
-
-.globe-title:hover .name {
-  text-decoration: underline;
-}
-
-.globe-controls {
-  position: absolute;
-  left: 50%;
-  bottom: 12px;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 14px;
-}
-
-.globe-controls button {
-  width: 44px;
-  height: 44px;
-  color: var(--ink);
-  background: var(--raised);
-  border: 0;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.globe-controls button:hover {
-  background: var(--raised-hover);
-}
-
-.globe-controls svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.globe-controls .track {
-  opacity: 0.1;
-}
-
-.globe-controls .ring {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  stroke-linecap: butt;
-}
-
-.globe-controls .when-paused,
-.globe-pause.paused .when-playing {
-  display: none;
-}
-
-.globe-pause.paused .when-paused {
-  display: inline;
-  fill: currentColor;
+@media (hover: hover) {
+  .globe-title:hover {
+    text-decoration: underline;
+  }
 }
 
 /* Cases */
@@ -989,8 +1115,10 @@ figcaption {
   cursor: pointer;
 }
 
-.unlock button:hover {
-  background: var(--hover);
+@media (hover: hover) {
+  .unlock button:hover {
+    background: var(--hover);
+  }
 }
 
 .project-wrapper .unlock-status {
@@ -1071,8 +1199,10 @@ figcaption {
   border-radius: 6px;
 }
 
-.more > .collapsible:hover {
-  background: var(--hover);
+@media (hover: hover) {
+  .more > .collapsible:hover {
+    background: var(--hover);
+  }
 }
 
 .more-body {
@@ -1233,8 +1363,10 @@ figcaption {
   border-radius: 6px;
 }
 
-.next-case a:hover {
-  background: var(--hover);
+@media (hover: hover) {
+  .next-case a:hover {
+    background: var(--hover);
+  }
 }
 
 .next-case svg {
@@ -1252,8 +1384,10 @@ figcaption {
   transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
 }
 
-.next-case a:hover svg {
-  transform: translateX(4px);
+@media (hover: hover) {
+  .next-case a:hover svg {
+    transform: translateX(4px);
+  }
 }
 
 .next-case span {
@@ -1297,7 +1431,10 @@ figcaption {
    The grain is a small repeating picture and stays inside, the border around it is clean.
    Only the area under the card is blurred, so a playing video stays smooth */
 .clip-card,
-.globe-tag {
+.globe-tag,
+.globe-title,
+.globe-pause,
+.globe-step {
   --glass: rgb(26 26 26 / 0.5);
   --edge: rgb(0 0 0 / 0.1);
   --rim: rgb(255 255 255 / 0.3);
@@ -1309,11 +1446,35 @@ figcaption {
   font: 14px/1.4 var(--sans);
 }
 
-:root[data-theme='light'] :is(.clip-card, .globe-tag) {
+:root[data-theme='light'] :is(.clip-card, .globe-tag, .globe-title, .globe-pause, .globe-step) {
   --glass: rgb(255 255 255 / 0.5);
   --edge: rgb(255 255 255 / 0.1);
   --rim: rgb(255 255 255 / 0.85);
   color: #1a1a1a;
+}
+
+/* White letters have to be readable over a white page too */
+:root[data-theme='dark'] .globe-title {
+  --glass: rgb(26 26 26 / 0.65);
+}
+
+/* These lie on the panel, where dark glass can't be seen */
+:root[data-theme='dark'] :is(.globe-pause, .globe-step) {
+  --glass: rgb(255 255 255 / 0.08);
+}
+
+@media (hover: hover) {
+  :root[data-theme='dark'] :is(.globe-pause, .globe-step):hover {
+    --glass: rgb(255 255 255 / 0.16);
+  }
+
+  :root[data-theme='light'] :is(.globe-pause, .globe-step):hover {
+    --glass: rgb(255 255 255 / 0.75);
+  }
+}
+
+.globe-title {
+  font-weight: 600;
 }
 
 /* Colored glass is denser, otherwise the color drowns in the picture */
@@ -1328,7 +1489,10 @@ figcaption {
 
 /* Light from the top left catches two corners of the edge */
 .clip-card::after,
-.globe-tag::after {
+.globe-tag::after,
+.globe-title::after,
+.globe-pause::after,
+.globe-step::after {
   content: '';
   position: absolute;
   inset: -2px;
@@ -1631,14 +1795,15 @@ figcaption {
   }
 
   .image-section {
-    min-height: 340px;
+    min-height: 280px;
     margin: 0 24px 24px;
+    padding-block: 24px;
   }
 
   .text-section {
     flex: none;
     display: grid;
-    grid-template-columns: auto 1fr 1fr auto;
+    grid-template-columns: auto minmax(0, 2fr) minmax(0, 3fr) auto; /* the texts come out equally long */
     gap: 32px;
     max-width: none;
     padding: 24px 24px 0;
@@ -1748,7 +1913,7 @@ figcaption {
     margin: 0;
   }
 
-  .reading-name {
+  .reading-tip {
     display: none;
   }
 
@@ -1795,6 +1960,11 @@ figcaption {
     transform: translateY(16px);
   }
 
+  /* The page doesn't move under an open sheet */
+  html:has(.sheet[open]) {
+    overflow: hidden;
+  }
+
   .sheet[open] {
     display: flex;
     opacity: 1;
@@ -1830,7 +2000,23 @@ figcaption {
   /* Percentages, not dvh: the Safari toolbar may slide in while a sheet opens */
   .site-sheet {
     height: 100%;
+    padding-bottom: 16px;
     background: var(--bg);
+  }
+
+  .site-sheet::backdrop {
+    background: none;
+  }
+
+  /* In-app browsers (Telegram) and Safari's moving bars can leave a strip the menu doesn't cover.
+     The page hides once the menu is in, so there is nothing to see in that strip */
+  body > :not(dialog) {
+    transition: visibility 0s;
+  }
+
+  body:has(.site-sheet[open]) > :not(dialog) {
+    visibility: hidden;
+    transition-delay: 0.2s;
   }
 
   .site-sheet .menu-inside {
@@ -1855,6 +2041,7 @@ figcaption {
     max-height: 100%;
     background: var(--panel);
     border-radius: 24px 24px 0 0;
+    box-shadow: 0 100px 0 var(--panel); /* goes on under the browser's bar */
     /* Slides up from the bottom edge */
     opacity: 1;
     transform: translateY(100%);
@@ -1896,7 +2083,7 @@ figcaption {
 
   .chapter-sheet .chapters a {
     display: block;
-    padding: min(10px, (100svh - 460px) / 32) 16px;
+    padding: clamp(8px, (100svh - 460px) / 32, 10px) 16px;
     font-size: 16px;
   }
 
@@ -1920,9 +2107,45 @@ figcaption {
     margin-top: 8px;
   }
 
+  /* The page scrolls here, so the block is as high as the picture with its margins */
   .image-section {
-    height: min(110vw, 620px);
     margin: 0;
+    padding: 16px 16px 52px;
+    container-type: normal;
+  }
+
+  /* No room at the sides: everything stands in a row under the picture */
+  .globe-nav {
+    inset: auto 0 8px;
+    flex-direction: row;
+  }
+
+  .globe-step svg {
+    rotate: -90deg;
+  }
+
+  .globe-dots {
+    flex-direction: row;
+  }
+
+  .globe-dots button {
+    padding: 12px 6px;
+  }
+
+  .globe-frame {
+    width: 100%;
+  }
+
+  .image-section .globe-pause {
+    left: 8px;
+    bottom: 8px;
+  }
+
+  .image-section .globe-caption {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    gap: 6px;
   }
 
   .project-wrapper {
@@ -1943,6 +2166,13 @@ figcaption {
 
   .chapter-sheet .chapters a {
     padding-block: 5px;
+    break-inside: avoid;
+  }
+
+  /* The years take the whole height, the theme switch stays in its corner */
+  .site-sheet .sheet-bar {
+    position: absolute;
+    inset: 0 0 auto auto;
   }
 }
 
@@ -1994,6 +2224,7 @@ figcaption {
 .secret-text {
   color: transparent;
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -2156,8 +2387,10 @@ figcaption {
   border: 0;
 }
 
-.secret-card .unlock button:hover {
-  background: color-mix(in srgb, var(--ink) 85%, var(--raised));
+@media (hover: hover) {
+  .secret-card .unlock button:hover {
+    background: color-mix(in srgb, var(--ink) 85%, var(--raised));
+  }
 }
 
 /* The place for a message is always there, so the popup doesn't jump */
@@ -2185,8 +2418,17 @@ figcaption {
   transition: background-color 0.15s;
 }
 
-.secret-close:hover {
-  background: var(--raised-hover);
+@media (hover: hover) {
+  .secret-close:hover {
+    background: var(--raised-hover);
+  }
+}
+
+/* Safari zooms the page into a field with smaller text */
+@media (hover: none) {
+  .unlock input {
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -2216,4 +2458,30 @@ figcaption {
 
 @media (prefers-reduced-motion: reduce) {
   .secret-shown { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .globe-shapes svg {
+    scale: 1.3;
+  }
+
+  .globe-dots button {
+    padding-inline: 5px;
+  }
+
+  .globe-title,
+  .globe-tag {
+    padding: 3px 9px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .globe-step {
+    display: none;
+  }
+
+  .globe-dots button {
+    padding-inline: 4px;
+  }
 }

@@ -55,17 +55,23 @@
         </div>
       </div>
       <div class="image-section">
-        <div class="globe" aria-hidden="true"><canvas></canvas></div>
-        <div class="loading" aria-hidden="true" hidden>Loading</div>
-        <a class="globe-title"><span class="name"></span></a>
-        <span class="globe-tag"></span>
-        <div class="globe-controls">
-          <button aria-label="Previous"><svg viewBox="0 0 48 48"><path d="M27 17l-7 7 7 7"/></svg></button>
-          <button class="globe-pause" aria-label="Pause">
-            <svg viewBox="0 0 48 48"><rect class="track" x="1" y="1" width="46" height="46" rx="8"/><rect class="ring" x="1" y="1" width="46" height="46" rx="8" pathLength="1"/><path class="when-playing" d="M20 18v12M28 18v12"/><path class="when-paused" d="M20.5 17.5v13l10-6.5z"/></svg>
-          </button>
-          <button aria-label="Next"><svg viewBox="0 0 48 48"><path d="M21 17l7 7-7 7"/></svg></button>
+        <div class="globe-shapes" aria-hidden="true"></div>
+        <div class="globe-frame">
+          <div class="globe" aria-hidden="true"><canvas></canvas></div>
+          <div class="loading" aria-hidden="true" hidden>Loading</div>
+          <div class="globe-caption">
+            <a class="globe-title"></a>
+            <span class="globe-tag"></span>
+          </div>
         </div>
+        <div class="globe-nav" role="group" aria-label="Cases">
+          <button class="globe-step" aria-label="Previous"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 27l8-7 8 7"/></svg></button>
+          <div class="globe-dots"></div>
+          <button class="globe-step" aria-label="Next"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 21l8 7 8-7"/></svg></button>
+        </div>
+        <button class="globe-pause" aria-label="Pause">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path class="when-playing" d="M20 18v12M28 18v12"/><path class="when-paused" d="M20.5 17.5v13l10-6.5z"/></svg>
+        </button>
       </div>
     </main>
   </div>

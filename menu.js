@@ -91,7 +91,13 @@ const siteSheet = document.querySelector('.site-sheet');
 const chapterSheet = document.querySelector('.chapter-sheet');
 menuButton.setAttribute('aria-label', 'Menu');
 menuButton.setAttribute('aria-haspopup', 'dialog');
-menuButton.addEventListener('click', () => siteSheet.showModal());
+// A dialog gives the focus to its first link, and Safari draws a frame around it. The sheet takes the focus itself
+const openSheet = sheet => {
+  sheet.showModal();
+  sheet.focus({ preventScroll: true });
+};
+menuButton.addEventListener('click', () => openSheet(siteSheet));
+document.querySelectorAll('.sheet').forEach(sheet => sheet.tabIndex = -1);
 document.querySelectorAll('.sheet').forEach(sheet => sheet.addEventListener('click', e => {
   if (e.target === sheet || e.target.closest('.sheet-close, .chapters a')) sheet.close();
 }));
@@ -100,6 +106,12 @@ const small = matchMedia('(max-width: 1100px)');
 small.addEventListener('change', () => document.querySelectorAll('.sheet[open]').forEach(sheet => sheet.close()));
 
 const root = document.documentElement;
+
+// The focus frame is for the keyboard: a tap hides it, Tab brings it back
+addEventListener('pointerdown', () => root.classList.add('tapped'), true);
+addEventListener('keydown', e => e.key === 'Tab' && root.classList.remove('tapped'), true);
+document.addEventListener('touchstart', () => {}, { passive: true }); // without it iPhones don't show :active
+
 const toggles = document.querySelectorAll('.theme-toggle');
 const setTheme = theme => {
   root.dataset.theme = theme;
@@ -144,19 +156,17 @@ if (headings.length > 1) {
   });
   nav.append(...links);
 
-  // A bar over the article: the way back and a timeline of the page, like chapters in a video.
-  // Every chapter is a piece as long as its text, and one name travels above them
+  // A timeline of the page, like chapters in a video: every chapter is a piece as long as its text.
+  // On a wide screen it stands in place of the scrollbar, on a small one it is a thin line at the top
   const homeButton = document.querySelector('.home-button');
   homeButton.insertAdjacentHTML('afterend', `
     <div class="reading">
-      <div class="reading-panel"><div class="reading-name" aria-hidden="true"></div></div>
+      <div class="reading-tip" aria-hidden="true"></div>
       <div class="reading-progress" aria-hidden="true"></div>
     </div>`);
   const bar = document.querySelector('.reading');
-  const panel = bar.querySelector('.reading-panel');
-  const name = bar.querySelector('.reading-name');
+  const tip = bar.querySelector('.reading-tip');
   const progress = bar.querySelector('.reading-progress');
-  bar.prepend(homeButton);
 
   menuButton.insertAdjacentHTML('afterend', `
     <button class="chapter-button" aria-haspopup="dialog">
@@ -165,13 +175,12 @@ if (headings.length > 1) {
     </button>`);
   const chapterButton = document.querySelector('.chapter-button');
   chapterButton.addEventListener('click', () => {
-    chapterSheet.showModal();
-    links[current].focus({ preventScroll: true });
+    openSheet(chapterSheet);
     reveal('instant');
   });
 
   // One list of chapters: in the bar on a wide screen, in its own sheet on a small one
-  const place = () => (small.matches ? chapterSheet : panel).prepend(nav);
+  const place = () => (small.matches ? chapterSheet : bar).prepend(nav);
   small.addEventListener('change', place);
   place();
 
@@ -183,16 +192,16 @@ if (headings.length > 1) {
     nav.scrollTo({ top: nav.scrollTop + a.top - box.top - (box.height - a.height) / 2, behavior });
   };
 
-  // The name stands over the current chapter, or over the one under the pointer or the keyboard focus
+  // The button on a small screen names the current chapter, the tip the one under the pointer or the keyboard focus
   let pointed = null, settled = links[0], timer;
   const showName = () => {
     chapterButton.querySelector('.chapter-name').textContent = settled.textContent;
     if (small.matches) return;
-    const a = pointed || settled;
-    name.textContent = a.textContent;
-    name.classList.toggle('other', a !== settled);
-    const x = Math.min(a.offsetLeft, panel.clientWidth - name.offsetWidth - 16);
-    name.style.translate = `${Math.max(16, x)}px 0`;
+    tip.classList.toggle('shown', !!pointed);
+    if (!pointed) return;
+    tip.textContent = pointed.textContent;
+    const y = pointed.offsetTop + (pointed.offsetHeight - tip.offsetHeight) / 2;
+    tip.style.translate = `0 ${Math.max(0, Math.min(bar.clientHeight - tip.offsetHeight, y))}px`;
   };
   // Chapters that only fly by are not named: the name changes when the scrolling stops, or at once after a click
   const settle = a => {
@@ -206,21 +215,68 @@ if (headings.length > 1) {
     pointed = a;
     showName();
   };
-  nav.addEventListener('pointerover', e => point(e.target.closest('a')));
+  nav.addEventListener('pointerover', e => dragging || point(e.target.closest('a')));
   nav.addEventListener('pointerleave', () => point(null));
   nav.addEventListener('focusin', e => e.target.matches(':focus-visible') && point(e.target));
   nav.addEventListener('focusout', () => point(null));
 
+  // Dragging along the timeline scrolls the page, as the scrollbar would
+  let starts = [], end = 1, pressed = null, dragging = false;
+  nav.addEventListener('dragstart', e => e.preventDefault());
+  nav.addEventListener('pointerdown', e => {
+    dragging = false;
+    pressed = small.matches || e.button ? null : e.clientY;
+  });
+  nav.addEventListener('pointermove', e => {
+    if (pressed === null || !dragging && Math.abs(e.clientY - pressed) < 4) return;
+    if (!dragging) nav.setPointerCapture(e.pointerId);
+    dragging = true;
+    const i = Math.max(0, links.findLastIndex(a => a.getBoundingClientRect().top <= e.clientY));
+    const box = links[i].getBoundingClientRect();
+    const part = Math.min(1, Math.max(0, (e.clientY - box.top) / box.height));
+    document.querySelector('.project-wrapper').scrollTo({ top: starts[i] + part * ((starts[i + 1] ?? end) - starts[i]), behavior: 'instant' });
+    point(links[i]);
+  });
+  const release = () => {
+    pressed = null;
+    setTimeout(() => dragging = false); // after the click that ends the drag
+  };
+  nav.addEventListener('pointerup', release);
+  nav.addEventListener('pointercancel', release);
+  nav.addEventListener('click', e => {
+    if (!dragging) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }, true);
+
+  // The timeline doesn't move with the article, so from here the keys that scroll wouldn't reach it
+  for (const el of [bar, homeButton]) el.addEventListener('keydown', e => {
+    const way = { ' ': e.shiftKey ? -1 : 1, PageDown: 1, PageUp: -1 }[e.key];
+    if (!way || small.matches || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const page = document.querySelector('.project-wrapper');
+    page.scrollBy({ top: way * page.clientHeight * 0.85 });
+  });
+
+  // Nor would the wheel
+  bar.addEventListener('wheel', e => {
+    if (small.matches || e.ctrlKey) return;
+    const page = document.querySelector('.project-wrapper');
+    page.scrollBy({ top: e.deltaY * [1, 20, page.clientHeight][e.deltaMode], behavior: 'instant' });
+  }, { passive: true });
+
   const mark = () => {
+    if (chapterSheet.open) return; // the list stays still while someone reads it
+    const line = Math.min(innerHeight / 3, 240); // a chapter becomes current here; lower on a tall window and a short one would be skipped
     // A short last chapter never reaches the top, so the end of the page counts as it
     const atEnd = [document.querySelector('.project-wrapper'), document.scrollingElement]
       .some(e => e.scrollTop > 0 && e.scrollTop + e.clientHeight >= e.scrollHeight - 2);
-    const now = atEnd ? headings.length - 1 : Math.max(0, headings.findLastIndex(h => h.getBoundingClientRect().top < innerHeight / 3));
+    const now = atEnd ? headings.length - 1 : Math.max(0, headings.findLastIndex(h => h.getBoundingClientRect().top < line));
 
     // Where every chapter starts, in pixels of scrolling: from the top of the page to its end
     const page = small.matches ? document.scrollingElement : document.querySelector('.project-wrapper');
-    const end = Math.max(1, page.scrollHeight - page.clientHeight);
-    const starts = headings.map((h, i) => i && Math.min(end, Math.max(0, h.getBoundingClientRect().top + page.scrollTop - innerHeight / 3)));
+    end = Math.max(1, page.scrollHeight - page.clientHeight);
+    starts = headings.map((h, i) => i && Math.min(end, Math.max(0, h.getBoundingClientRect().top + page.scrollTop - line)));
     links.forEach((a, i) => {
       const size = (starts[i + 1] ?? end) - starts[i];
       a.style.setProperty('--size', Math.round(size));
@@ -235,8 +291,15 @@ if (headings.length > 1) {
     links.forEach((a, i) => i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     if (small.matches) reveal(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
   };
-  addEventListener('scroll', mark, { passive: true, capture: true });
+  addEventListener('scroll', () => {
+    if (!dragging) pointed = null; // the page moves on, for example by Space, while the focus or the mouse stays on a chapter
+    mark();
+  }, { passive: true, capture: true });
   addEventListener('resize', mark);
+  // Pictures load and hidden parts open, and the pieces change with the length of the page
+  const grown = new ResizeObserver(mark);
+  document.querySelectorAll('.project-wrapper > :not(.reading, .home-button)').forEach(el => grown.observe(el));
+  chapterSheet.addEventListener('close', mark);
   mark();
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }

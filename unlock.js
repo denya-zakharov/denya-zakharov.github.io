@@ -165,7 +165,10 @@ const reveal = async (el, html, code) => {
     if (poster) media.poster = URL.createObjectURL(await (await ask({ code, file: poster })).blob());
     ['file', 'poster', 'from', 'posterFrom'].forEach(name => delete media.dataset[name]);
     media.removeAttribute('loading');
-    if (media.tagName === 'VIDEO') media.autoplay = media.muted = !calm;
+    if (media.tagName === 'VIDEO') {
+      media.autoplay = media.muted = !calm;
+      if (!calm && typeof hideControls === 'function' && touch) hideControls(media);
+    }
   }
   // A block of numbers is replaced as a whole, with the dots of every number in it
   const hidden = [el, ...el.querySelectorAll('.secret')].filter(part => clouds.has(part));
