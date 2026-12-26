@@ -111,6 +111,13 @@ const root = document.documentElement;
 addEventListener('pointerdown', () => root.classList.add('tapped'), true);
 addEventListener('keydown', e => e.key === 'Tab' && root.classList.remove('tapped'), true);
 document.addEventListener('touchstart', () => {}, { passive: true }); // without it iPhones don't show :active
+// A quick tap is over before :active can be seen
+document.querySelectorAll('.sheet').forEach(sheet => sheet.addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (!a) return;
+  a.classList.add('pressed');
+  setTimeout(() => a.classList.remove('pressed'), 500);
+}));
 
 const toggles = document.querySelectorAll('.theme-toggle');
 const setTheme = theme => {

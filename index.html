@@ -17,6 +17,9 @@
   <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
   <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="images/globe/stills/black-signal.webp">
+  <!-- On a phone the first video starts to load before anything else; globe.js takes it from here -->
+  <script>if (matchMedia('(max-width: 1100px)').matches && location.protocol !== 'file:') window.early = { 'images/globe/small/black-signal.mp4': fetch('images/globe/small/black-signal.mp4') }</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,6 +70,7 @@
         <div class="globe-nav" role="group" aria-label="Cases">
           <button class="globe-step" aria-label="Previous"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 27l8-7 8 7"/></svg></button>
           <div class="globe-dots"></div>
+          <button class="globe-all" aria-label="All cases" aria-haspopup="dialog"></button>
           <button class="globe-step" aria-label="Next"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 21l8 7 8-7"/></svg></button>
         </div>
         <button class="globe-pause" aria-label="Pause">

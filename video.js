@@ -89,8 +89,8 @@ if (location.protocol !== 'file:') {
     const player = document.createElement('dialog');
     player.className = 'player';
     player.setAttribute('aria-label', title);
-    player.innerHTML = `<div class="player-bar"><a target="_blank">Open on YouTube</a><button>Close</button></div>
-      <iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    player.innerHTML = `<iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="player-bar"><a target="_blank">Open on YouTube</a>${closeButton}</div>`;
     player.querySelector('a').href = clip.href;
     const frame = player.querySelector('iframe');
     frame.title = title;

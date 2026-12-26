@@ -102,9 +102,9 @@ const askCode = kind => {
   const dialog = document.createElement('dialog');
   dialog.className = 'secret-dialog';
   dialog.setAttribute('aria-label', 'Personal code');
-  dialog.innerHTML = `<div class="secret-card"><button class="secret-close" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2 2 14"/></svg></button><b>Shh, it’s a secret</b>${form(kind)}</div>`;
+  dialog.innerHTML = `<div class="secret-card"><b>Shh, it’s a secret</b>${form(kind)}${closeButton}</div>`;
   dialog.querySelector('input').autofocus = true;
-  dialog.addEventListener('click', e => (e.target === dialog || e.target.closest('.secret-close')) && dialog.close());
+  dialog.addEventListener('click', e => (e.target === dialog || e.target.closest('.sheet-close')) && dialog.close());
   // Stays on the page until the closing animation ends
   dialog.addEventListener('close', () => Promise.allSettled(dialog.getAnimations().map(a => a.finished)).then(() => dialog.remove()));
   document.body.append(dialog);
