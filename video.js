@@ -39,7 +39,13 @@ function hideControls(video) {
 
 // A video starts when it can play without stops; until then a bubble over its poster says it is on the way
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const start = new Map();
+  const start = new Map(), refused = new Set();
+  ['touchend', 'click'].forEach(name => document.addEventListener(name, () => {
+    refused.forEach(video => video.inView && video.play().then(() => {
+      refused.delete(video);
+      video.controls = false;
+    }, () => {}));
+  }));
 
   document.querySelectorAll('video[poster]').forEach(video => {
     const box = document.createElement('div');
@@ -60,14 +66,26 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const go = () => {
       ready = true;
       wait(false);
-      // Without the controls a video that may not start looks like a picture
-      if (video.inView) video.play().catch(e => e.name === 'NotAllowedError' && video.showControls?.());
+      if (video.inView) video.play().catch(() => {});
     };
-    // iPhones don't load ahead and report "suspend" instead
+    // Safari may stop loading ahead and report "suspend" instead
     ['canplaythrough', 'suspend'].forEach(name => video.addEventListener(name, () => asked && !ready && go()));
-    ['play', 'error'].forEach(name => video.addEventListener(name, () => wait(false)));
+    ['playing', 'error'].forEach(name => video.addEventListener(name, () => wait(false)));
+
+    // A phone loads nothing until a video is asked to play, so there it is asked at once.
+    // Low Power Mode refuses until the first tap anywhere on the page
+    const play = () => {
+      if (video.paused && !video.ended) wait(video.readyState < 3);
+      video.play().catch(e => {
+        if (e.name !== 'NotAllowedError') return;
+        wait(false);
+        video.showControls();
+        refused.add(video);
+      });
+    };
 
     start.set(video, () => {
+      if (touch) return play();
       if (ready) return go();
       if (asked) return;
       asked = true;

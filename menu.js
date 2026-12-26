@@ -70,7 +70,8 @@ document.getElementById('menu-placeholder').innerHTML = `
     ${themeToggle}
   </div>`;
 
-// Small screens: the site menu and the chapters open separately, both from the bottom of the screen
+// Small screens: the site menu and the chapters open separately. The menu button is in the top right corner,
+// and the cross that closes any of them comes to its place
 const closeButton = `
   <button class="sheet-close" aria-label="Close">
     <img class="icon" src="images/icons/close.svg" alt="">
@@ -83,7 +84,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <div class="sheet-bar">${themeToggle}</div>
   </dialog>
   <dialog class="sheet chapter-sheet" aria-label="On this page">
-    <div class="sheet-bar">${closeButton}</div>
+    ${closeButton}
   </dialog>`);
 
 const menuButton = document.querySelector('.menu-tab-button');
@@ -340,7 +341,7 @@ const [iconX, iconY, iconSize, iconTurn, iconShape] = tabIcons[Math.floor(Math.r
 const tabIcon = document.querySelector('link[rel="icon"]');
 if (tabIcon) tabIcon.type = 'image/svg+xml';
 if (tabIcon) tabIcon.href = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${iconX} ${iconY} ${iconSize} ${iconSize}">
-  <style>:root { --ink: #161412 } @media (prefers-color-scheme: dark) { :root { --ink: #f7f4ef } }</style>
+  <style>:root { --ink: #38332d } @media (prefers-color-scheme: dark) { :root { --ink: #d2cdc4 } }</style>
   <g transform="rotate(${iconTurn})">${iconShape}</g></svg>`);
 
 // Position, turn and delay of the entrance; then how far, how much and how slowly the shape drifts
@@ -362,18 +363,21 @@ document.querySelector('.avatar')?.insertAdjacentHTML('afterbegin', `
     ${shape(4, -72, -89, -42, 0.28, 0, -3, -16, 6)}
   </svg>`);
 
-// A case ends with the next one from the menu; after the last comes the first
+// A case ends with its neighbors in time: the older one on the left, the newer one on the right.
+// The menu goes from new to old, and the first and the last case have only one neighbor
 const cases = years.flatMap(year => projects[year]).filter(([, url]) => !url.startsWith('http'));
-const [nextName, nextUrl] = cases[(cases.findIndex(isCurrent) + 1) % cases.length];
+const spot = cases.findIndex(isCurrent);
+const neighbor = (item, side, label, arrow) => item ? `
+    <a class="${side}" href="${item[1]}">
+      <span>${label}</span> ${item[0]}
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="${arrow}"/></svg>
+    </a>` : '';
 document.querySelector('.project-wrapper')?.insertAdjacentHTML('beforeend', `
   <div class="end-mark" aria-hidden="true">
-    <svg viewBox="-34 -34 68 68">${shape(Math.max(cases.findIndex(isCurrent), 0) % shapes.length, 0, 0, -20, 0, 0, -5, 40, 5)}</svg>
+    <svg viewBox="-34 -34 68 68">${shape(Math.max(spot, 0) % shapes.length, 0, 0, -20, 0, 0, -5, 40, 5)}</svg>
   </div>
-  <nav class="next-case" aria-label="Next case">
-    <a href="${nextUrl}">
-      <span>Next case</span> ${nextName}
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3l5 5-5 5M14 8H2"/></svg>
-    </a>
+  <nav class="case-nav" aria-label="Other cases">
+    ${spot < 0 ? '' : neighbor(cases[spot + 1], 'older', 'Previous', 'M7 3 2 8l5 5M2 8h12') + neighbor(cases[spot - 1], 'newer', 'Next', 'M9 3l5 5-5 5M14 8H2')}
   </nav>`);
 
 // The rights line closes every page

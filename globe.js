@@ -1,16 +1,17 @@
 // The cases on the home page: one fills the whole frame, and the next one comes in from the top left corner behind an edge of thick glass.
 // HUD is the interface of the battle, UI is everything outside it.
-// Every file is 16:9. A round goes through all the cases, and the next round shows other pictures of them
+// A picture may have any proportions and gets the biggest frame that fits. Square ones stand between the wide ones.
+// A round goes through all the cases, and the next round shows other pictures of them
 const screens = [
   ['Black Signal', 'wg-black-signal.html', 'HUD', ['black-signal-respawn.mp4']],
-  ['Neon Dash', 'wg-neon-dash.html', 'HUD', ['neon-race.mp4']],
-  ["Jade Emperor's Challenge", 'wg-jade-emperor.html', 'UI', ['jade-cards.mp4', 'jade-progression.mp4']],
-  ['WoT Homepage Redesign', 'wg-home-page_redesign.html', 'Web', ['home-scroll.mp4', 'home-holiday-ops.mp4', 'home-responsive.mp4', 'home-cards.mp4', 'home-menu.mp4']],
   ['Equalize!', 'wg-equalize.html', 'UI', ['event-missions.mp4', 'event-progression.mp4']],
+  ['Neon Dash', 'wg-neon-dash.html', 'HUD', ['neon-race.mp4']],
   ['Wrike Blog', 'wrike-blog.html', 'Web', ['blog-main.webp', 'blog-covers.webp', 'blog-article.webp']],
-  ['WoT Rich Articles', 'wg-wysiwyg.html', 'Web', ['articles-last-stand.mp4', 'articles-tank-stats.mp4']],
+  ["Jade Emperor's Challenge", 'wg-jade-emperor.html', 'UI', ['jade-cards.mp4', 'jade-progression.mp4']],
   ['WoT Registration Flow', 'wg-multistep-regform.html', 'Web', ['regform-steps.mp4', 'regform-screens.webp']],
+  ['WoT Homepage Redesign', 'wg-home-page_redesign.html', 'Web', ['home-scroll.mp4', 'home-holiday-ops.mp4', 'home-responsive.mp4', 'home-cards.mp4', 'home-menu.mp4']],
   ['WoT Cookie Banner', 'wg-cookie-banner.html', 'Web', ['cookie-settings.mp4', 'cookie-screens.webp']],
+  ['WoT Rich Articles', 'wg-wysiwyg.html', 'Web', ['articles-last-stand.mp4', 'articles-tank-stats.mp4']],
 ].map(([name, url, kind, files]) => ({ name, url, kind, pictures: files.map(file => ({ file })) }));
 
 const HOLD = 4500;   // ms, a case stays on the screen
@@ -28,7 +29,7 @@ const all = document.querySelector('.globe-all');
 document.body.insertAdjacentHTML('beforeend', `
   <dialog class="sheet case-sheet" aria-label="Cases" tabindex="-1">
     <div class="case-list"></div>
-    <div class="sheet-bar">${closeButton}</div>
+    ${closeButton}
   </dialog>`);
 const sheet = document.querySelector('.case-sheet');
 const [back, next] = document.querySelectorAll('.globe-step');
@@ -59,21 +60,27 @@ uniform sampler2D from, to;
 uniform float t, side; // side: 1 for the next case, -1 for the one before
 uniform vec2 way;      // how much the case travels across and down, together 1
 uniform bool plain;    // no glass, one picture pushes the other out
+uniform vec2 frame;    // the frame's part of the canvas; the rest is cut off
+uniform vec4 fit;      // the part of each picture that the frame shows: from, to
+uniform float ratio;   // of the frame
+vec4 old(vec2 q) { return texture(from, 0.5 + (q - 0.5) * fit.xy); }
+vec4 fresh(vec2 q) { return texture(to, 0.5 + (q - 0.5) * fit.zw); }
 void main() {
+  vec2 p = 0.5 + (uv - 0.5) / frame;
   if (plain) {
-    vec2 q = uv + vec2(t * side, 0);
-    bool old = q.x >= 0.0 && q.x <= 1.0;
-    color = vec4((old ? texture(from, q) : texture(to, q - vec2(side, 0))).rgb, 1);
+    vec2 q = p + vec2(t * side, 0);
+    bool gone = q.x >= 0.0 && q.x <= 1.0;
+    color = vec4((gone ? old(q) : fresh(q - vec2(side, 0))).rgb, 1);
     return;
   }
   // Distance along the way from 0 to 1, the new case comes from 1; the edge of the glass runs across it
-  float x = dot(uv, abs(way));
+  float x = dot(p, abs(way));
   float turn = side * sign(way.x + way.y);
   if (turn < 0.0) x = 1.0 - x;
-  vec2 along = abs(way) * vec2(0.316, 1); // square to the edge on a 16:9 picture
+  vec2 along = abs(way) * vec2(1.0 / (ratio * ratio), 1); // square to the edge
   along *= turn / dot(along, abs(way));
   vec2 across = normalize(vec2(-abs(way.y), abs(way.x)));
-  float y = dot(uv - 0.5, across);
+  float y = dot(p - 0.5, across);
 
   float mid = sin(3.14159 * t);
   float glass = smoothstep(0.0, 0.12, mid);
@@ -84,9 +91,9 @@ void main() {
   // Red, green and blue bend differently, which gives the colored rim
   for (int i = 0; i < 3; i++) {
     float bend = k * (0.1 + 0.035 * float(i));
-    vec2 q = uv - along * sign(d) * bend + across * y * k * 0.25;
-    float a = texture(from, q + along * t * 0.12)[i];
-    float b = texture(to, 0.5 + (q - 0.5) / (1.0 + 0.18 * (1.0 - t)))[i];
+    vec2 q = p - along * sign(d) * bend + across * y * k * 0.25;
+    float a = old(q + along * t * 0.12)[i];
+    float b = fresh(0.5 + (q - 0.5) / (1.0 + 0.18 * (1.0 - t)))[i];
     mixed[i] = mix(a, b, smoothstep(-0.004, 0.004, d));
   }
   color = vec4(mixed + 0.22 * exp(-abs(d) / 0.004) * glass, 1);
@@ -120,14 +127,14 @@ const stillOf = picture => {
   const file = picture.file.replace('.mp4', '.webp');
   return `images/globe/${small.matches ? 'small/' : isVideo(picture) ? 'stills/' : ''}${file}`;
 };
-// On a small screen videos are 640 by 360 and five and a half seconds long, about a tenth of the size
+// On a small screen videos are 640 wide and five and a half seconds long, about a tenth of the size
 const videoOf = picture => `images/globe/${small.matches ? 'small/' : ''}${picture.file}`;
 const isVideo = picture => picture.file.endsWith('.mp4');
 
 function start() {
   const glass = program(vert, frag);
   gl.useProgram(glass);
-  const u = Object.fromEntries(['from', 'to', 't', 'side', 'way', 'plain'].map(name => [name, gl.getUniformLocation(glass, name)]));
+  const u = Object.fromEntries(['from', 'to', 't', 'side', 'way', 'plain', 'frame', 'fit', 'ratio'].map(name => [name, gl.getUniformLocation(glass, name)]));
   gl.uniform1i(u.from, 0);
   gl.uniform1i(u.to, 1);
 
@@ -145,6 +152,7 @@ function start() {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     }
+    picture.ratio = (source.videoWidth || source.naturalWidth) / (source.videoHeight || source.naturalHeight);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, picture.tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
@@ -264,10 +272,13 @@ function start() {
   const cards = screens.map((screen, i) => {
     const card = document.createElement('button');
     card.className = 'case-card';
-    card.innerHTML = '<span class="case-picture"><img alt=""></span><span class="case-name"></span><span class="case-kind"></span>';
+    card.innerHTML = '<span class="case-picture"><img alt=""><span class="case-caption"><span class="globe-title"></span><span class="globe-tag"></span></span></span>';
     card.picture = card.querySelector('.case-picture');
-    card.querySelector('.case-name').textContent = screen.name;
-    card.querySelector('.case-kind').textContent = screen.kind;
+    card.querySelector('.globe-title').textContent = screen.name;
+    const kind = card.querySelector('.globe-tag');
+    kind.textContent = kind.dataset.kind = screen.kind;
+    const image = card.querySelector('img');
+    image.addEventListener('load', () => card.style.setProperty('--ratio', image.naturalWidth / image.naturalHeight));
     card.addEventListener('click', () => choose(i));
     return card;
   });
@@ -298,7 +309,7 @@ function start() {
     const picture = pictureAt(cards[near].at);
     if (!isVideo(picture) || still || paused) return;
     film.src = picture.video?.src || videoOf(picture);
-    cards[near].picture.append(film);
+    cards[near].picture.firstChild.after(film);
     film.play().catch(() => {});
   }
   list.addEventListener('scroll', spread, { passive: true });
@@ -364,14 +375,35 @@ function start() {
     play();
   }
 
+  // The biggest frame of these proportions, as parts of the canvas
+  function frameOf(ratio = 16 / 9) {
+    const room = canvas.width / canvas.height;
+    return [Math.min(1, ratio / room), Math.min(1, room / ratio)];
+  }
+
+  // The part of a picture that fills the frame
+  const part = (ratio, shape) => [Math.min(1, shape / ratio), Math.min(1, ratio / shape)];
+
   function render() {
-    const a = pictureAt(from).tex, b = pictureAt(to).tex;
+    const { tex: b, ratio: after } = pictureAt(to);
+    const { tex: a = b, ratio: before = after } = pictureAt(from);
+    const eased = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+    // While one case replaces the other, the frame grows from the shape of the first into the shape of the second
+    const first = frameOf(before), second = frameOf(after);
+    const [w, h] = first.map((size, i) => size + (second[i] - size) * eased);
+    stage.style.clipPath = `inset(${(50 - h * 50).toFixed(3)}% ${(50 - w * 50).toFixed(3)}% round 6px)`;
+    // The name stands halfway between the top of the block and the top of the picture
+    caption.style.setProperty('--picture-top', `${stage.offsetTop + stage.clientHeight * (1 - h) / 2}px`);
     if (!b) return;
+    const shape = canvas.width * w / (canvas.height * h);
+    gl.uniform2f(u.frame, w, h);
+    gl.uniform4f(u.fit, ...part(before, shape), ...part(after, shape));
+    gl.uniform1f(u.ratio, shape);
     gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, a || b);
+    gl.bindTexture(gl.TEXTURE_2D, a);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, b);
-    gl.uniform1f(u.t, t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
+    gl.uniform1f(u.t, eased);
     gl.uniform1f(u.side, side);
     gl.uniform2f(u.way, -0.6, -0.4);
     gl.uniform1i(u.plain, plain);
