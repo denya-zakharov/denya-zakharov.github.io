@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Denis Zakharov, UX Design Lead</title>
-  <meta name="description" content="UX Design Lead at Wargaming, working on World of Tanks: in-game events, battle interface, the game portal and registration. Before that, the website and blog at Wrike.">
+  <meta name="description" content="UX Design Lead at Wargaming in Prague. I design in-game events for World of Tanks, most recently the battle interface for Black Signal.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Denis Zakharov, UX Design Lead">
   <meta property="og:title" content="Denis Zakharov, UX Design Lead">
-  <meta property="og:description" content="UX Design Lead at Wargaming, working on World of Tanks: in-game events, battle interface, the game portal and registration. Before that, the website and blog at Wrike.">
+  <meta property="og:description" content="UX Design Lead at Wargaming in Prague. I design in-game events for World of Tanks, most recently the battle interface for Black Signal.">
   <meta property="og:url" content="https://denya-zakharov.github.io/">
   <meta property="og:image" content="https://denya-zakharov.github.io/images/social/home.jpg">
   <meta property="og:image:width" content="1200">
@@ -35,14 +35,14 @@
           <span>UX Design Lead</span>
         </header>
         <p>
-          I'm responsible for design processes and for how we make the UX and UI of in-game events for World of Tanks in Prague. I represent the UX design discipline in my studio, and I hire, lead and grow the UX designers. I also design the interfaces of these events, most recently Black Signal.
+          I lead UX design for World of Tanks in-game events at Wargaming in Prague. I run the design process, hire and develop the UX designers, and represent UX in my studio. I also design events myself. Most recently I made the battle interface for <a href="wg-black-signal.html">Black Signal</a>, a mode for two teams of seven.
         </p>
         <div class="path">
           <p>
-            I came to <a href="https://wargaming.com/en/" target="_blank">Wargaming</a> to work on the web: the game's homepage, the registration flow and Rich Articles, a set of widgets the publishing team builds pages with.
+            I joined Wargaming to work on the web. I redesigned the World of Tanks <a href="wg-home-page_redesign.html">homepage</a> and the <a href="wg-multistep-regform.html">registration flow</a>. In an A/B test, the new registration form brought more registrations in all three regions. I also designed <a href="wg-wysiwyg.html">Rich Articles</a>, a set of widgets the publishing team builds pages with. It's now their default format worldwide.
           </p>
           <p>
-            Before that, I worked at <a href="https://www.wrike.com/" target="_blank">Wrike</a>, first on landing pages and banners, and later on the website, blog and help center.
+            Before that, I was at Wrike, first on landing pages and banners, and later on the website, blog and help center.
           </p>
         </div>
         <div class="contact" id="contact">
@@ -50,14 +50,15 @@
             <li><a href="https://www.linkedin.com/in/denis-zakharov-1b1197190/" target="_blank">LinkedIn</a></li>
             <li><a href="https://www.behance.net/5uperbro" target="_blank">Behance</a></li>
             <li><a href="https://www.instagram.com/5uperbro/" target="_blank">Instagram</a></li>
-            <li><a href="mailto:mr.d.zaharov@gmail.com">Email</a></li>
+            <li aria-live="polite"><a href="mailto:mr.d.zaharov@gmail.com">Email</a></li>
           </ul>
         </div>
       </div>
       <div class="image-section">
         <div class="globe" aria-hidden="true"><canvas></canvas></div>
         <div class="loading" aria-hidden="true" hidden>Loading</div>
-        <a class="globe-title"></a>
+        <a class="globe-title"><span class="name"></span></a>
+        <span class="globe-tag"></span>
         <div class="globe-controls">
           <button aria-label="Previous"><svg viewBox="0 0 48 48"><path d="M27 17l-7 7 7 7"/></svg></button>
           <button class="globe-pause" aria-label="Pause">
@@ -70,8 +71,14 @@
   </div>
   <script>
     // The link opens the mail app; the copied address helps where no mail app is set up
-    document.querySelector('a[href^="mailto:"]').addEventListener('click', e => {
-      navigator.clipboard?.writeText(e.currentTarget.href.slice(7)).catch(() => {});
+    const email = document.querySelector('a[href^="mailto:"]');
+    let copied;
+    email.addEventListener('click', () => {
+      navigator.clipboard?.writeText(email.href.slice(7)).then(() => {
+        email.textContent = 'Email copied';
+        clearTimeout(copied);
+        copied = setTimeout(() => email.textContent = 'Email', 2500);
+      }).catch(() => {});
     });
   </script>
   <script src="menu.js"></script>

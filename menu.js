@@ -66,10 +66,7 @@ const themeToggle = `
 
 document.getElementById('menu-placeholder').innerHTML = `
   <div class="menu">
-    <div class="menu-scroll">
-    ${siteList}
-    <nav class="chapters" aria-label="On this page" hidden></nav>
-    </div>
+    <div class="menu-scroll">${siteList}</div>
     ${themeToggle}
   </div>`;
 
@@ -86,7 +83,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <div class="sheet-bar">${themeToggle}</div>
   </dialog>
   <dialog class="sheet chapter-sheet" aria-label="On this page">
-    <div class="sheet-bar"><span>On this page</span>${closeButton}</div>
+    <div class="sheet-bar">${closeButton}</div>
   </dialog>`);
 
 const menuButton = document.querySelector('.menu-tab-button');
@@ -120,20 +117,46 @@ document.addEventListener('click', e => {
   if (button) button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') !== 'true');
 });
 
+document.querySelectorAll('.content-wrapper > *, .project-wrapper > *').forEach((el, i) => {
+  el.classList.add('fade-in', `fade-in-delay-${i}`);
+});
+
+// The way back from a case stays in view while reading
+document.querySelector('.project-wrapper')?.insertAdjacentHTML('afterbegin', `
+  <a href="index.html" class="home-button" aria-label="Home">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>
+  </a>`);
+
 // Chapters of the open page: the intro and every h2
 const headings = [...document.querySelectorAll('.case-head, .project-wrapper h2')];
 if (headings.length > 1) {
   headings[0].id = 'intro';
-  const nav = document.querySelector('.chapters');
+  const nav = document.createElement('nav');
+  nav.className = 'chapters';
+  nav.setAttribute('aria-label', 'On this page');
   const links = headings.map(h => {
     h.id ||= h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const a = document.createElement('a');
     a.href = '#' + h.id;
-    a.textContent = h.id === 'intro' ? 'Intro' : h.textContent;
+    a.innerHTML = '<span></span>';
+    a.firstChild.textContent = h.id === 'intro' ? 'Intro' : h.textContent;
     return a;
   });
   nav.append(...links);
-  nav.hidden = false;
+
+  // A bar over the article: the way back and a timeline of the page, like chapters in a video.
+  // Every chapter is a piece as long as its text, and one name travels above them
+  const homeButton = document.querySelector('.home-button');
+  homeButton.insertAdjacentHTML('afterend', `
+    <div class="reading">
+      <div class="reading-panel"><div class="reading-name" aria-hidden="true"></div></div>
+      <div class="reading-progress" aria-hidden="true"></div>
+    </div>`);
+  const bar = document.querySelector('.reading');
+  const panel = bar.querySelector('.reading-panel');
+  const name = bar.querySelector('.reading-name');
+  const progress = bar.querySelector('.reading-progress');
+  bar.prepend(homeButton);
 
   menuButton.insertAdjacentHTML('afterend', `
     <button class="chapter-button" aria-haspopup="dialog">
@@ -147,47 +170,76 @@ if (headings.length > 1) {
     reveal('instant');
   });
 
-  // One list of chapters: in the side menu on a wide screen, in its own sheet on a small one
-  const side = nav.parentElement;
-  const place = () => (small.matches ? chapterSheet : side)[small.matches ? 'prepend' : 'append'](nav);
+  // One list of chapters: in the bar on a wide screen, in its own sheet on a small one
+  const place = () => (small.matches ? chapterSheet : panel).prepend(nav);
   small.addEventListener('change', place);
   place();
 
-  // The list follows the reading: the current chapter stays in the middle, the start shows the years again
   let current = -1;
+
+  // In the sheet the current chapter stays in the middle of the list
   const reveal = behavior => {
-    const box = nav.parentElement === side ? side : nav;
-    const a = links[current].getBoundingClientRect();
-    const top = current ? box.scrollTop + a.top - box.getBoundingClientRect().top - (box.clientHeight - a.height) / 2 : 0;
-    box.scrollTo({ top, behavior });
+    const box = nav.getBoundingClientRect(), a = links[current].getBoundingClientRect();
+    nav.scrollTo({ top: nav.scrollTop + a.top - box.top - (box.height - a.height) / 2, behavior });
   };
+
+  // The name stands over the current chapter, or over the one under the pointer or the keyboard focus
+  let pointed = null, settled = links[0], timer;
+  const showName = () => {
+    chapterButton.querySelector('.chapter-name').textContent = settled.textContent;
+    if (small.matches) return;
+    const a = pointed || settled;
+    name.textContent = a.textContent;
+    name.classList.toggle('other', a !== settled);
+    const x = Math.min(a.offsetLeft, panel.clientWidth - name.offsetWidth - 16);
+    name.style.translate = `${Math.max(16, x)}px 0`;
+  };
+  // Chapters that only fly by are not named: the name changes when the scrolling stops, or at once after a click
+  const settle = a => {
+    clearTimeout(timer);
+    settled = a;
+    showName();
+  };
+  nav.addEventListener('click', e => e.target.closest('a') && settle(e.target.closest('a')));
+
+  const point = a => {
+    pointed = a;
+    showName();
+  };
+  nav.addEventListener('pointerover', e => point(e.target.closest('a')));
+  nav.addEventListener('pointerleave', () => point(null));
+  nav.addEventListener('focusin', e => e.target.matches(':focus-visible') && point(e.target));
+  nav.addEventListener('focusout', () => point(null));
 
   const mark = () => {
     // A short last chapter never reaches the top, so the end of the page counts as it
     const atEnd = [document.querySelector('.project-wrapper'), document.scrollingElement]
       .some(e => e.scrollTop > 0 && e.scrollTop + e.clientHeight >= e.scrollHeight - 2);
     const now = atEnd ? headings.length - 1 : Math.max(0, headings.findLastIndex(h => h.getBoundingClientRect().top < innerHeight / 3));
+
+    // Where every chapter starts, in pixels of scrolling: from the top of the page to its end
+    const page = small.matches ? document.scrollingElement : document.querySelector('.project-wrapper');
+    const end = Math.max(1, page.scrollHeight - page.clientHeight);
+    const starts = headings.map((h, i) => i && Math.min(end, Math.max(0, h.getBoundingClientRect().top + page.scrollTop - innerHeight / 3)));
+    links.forEach((a, i) => {
+      const size = (starts[i + 1] ?? end) - starts[i];
+      a.style.setProperty('--size', Math.round(size));
+      a.style.setProperty('--read', atEnd || i < now ? 1 : i > now ? 0 : Math.min(1, Math.max(0, (page.scrollTop - starts[i]) / (size || 1))));
+    });
+    progress.style.scale = `${atEnd ? 1 : page.scrollTop / end} 1`;
+    showName();
+    clearTimeout(timer);
+    timer = setTimeout(() => settle(links[current]), 150);
     if (now === current) return;
     current = now;
     links.forEach((a, i) => i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    chapterButton.querySelector('.chapter-name').textContent = links[current].textContent;
-    reveal(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
+    if (small.matches) reveal(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
   };
   addEventListener('scroll', mark, { passive: true, capture: true });
   addEventListener('resize', mark);
   mark();
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
-
-document.querySelectorAll('.content-wrapper > *, .project-wrapper > *').forEach((el, i) => {
-  el.classList.add('fade-in', `fade-in-delay-${i}`);
-});
-
-// The way back from a case stays in view while reading
-document.querySelector('.project-wrapper')?.insertAdjacentHTML('afterbegin', `
-  <a href="index.html" class="home-button" aria-label="Home">
-    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>
-  </a>`);
 
 // Site shapes: around the photo on the home page and one at the end of every case
 const shapes = [

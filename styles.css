@@ -273,13 +273,7 @@ main:focus {
   transform: rotate(180deg);
 }
 
-.chapters {
-  margin: 24px 0;
-}
-
 .chapters a {
-  display: block;
-  padding: 5px 16px;
   font: 14px/20px var(--sans);
   color: var(--dim);
   text-decoration: none;
@@ -293,6 +287,94 @@ main:focus {
 
 .chapters a[aria-current] {
   font-weight: 600;
+}
+
+/* The bar over the article: the way back and a timeline with a piece for every chapter */
+@media (min-width: 1101px) {
+  .reading {
+    display: flex;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    margin-left: -64px;
+    padding-bottom: 8px;
+    background: var(--bg);
+    box-shadow: 0 -26px var(--bg), 2px 0 var(--bg), 2px -26px var(--bg); /* covers the article above the bar and the edge of the pictures */
+  }
+
+  .reading .home-button {
+    position: static;
+    flex: none;
+    margin: 0;
+  }
+
+  .reading-panel {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    background: var(--panel);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .reading .chapters {
+    display: flex;
+    gap: 4px;
+    height: 48px;
+    padding: 0 16px;
+  }
+
+  /* The whole height of the bar can be clicked, the line is only its visible part */
+  .reading .chapters a {
+    position: relative;
+    flex: var(--size, 1) 1 0;
+    min-width: 12px;
+  }
+
+  .reading .chapters a::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 10px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(var(--ink) 0 0) 0 / calc(var(--read, 0) * 100%) no-repeat color-mix(in srgb, var(--dim) 35%, transparent);
+    transition: scale 0.15s;
+  }
+
+  .reading .chapters a:hover::before {
+    scale: 1 2;
+  }
+
+  .reading .chapters span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .reading-name {
+    position: absolute;
+    top: 9px;
+    left: 0;
+    font: 600 14px/20px var(--sans);
+    white-space: nowrap;
+    pointer-events: none;
+    transition: translate 0.35s cubic-bezier(0.3, 0, 0.1, 1), color 0.2s;
+  }
+
+  .reading-name.other {
+    color: var(--dim);
+  }
+
+  .reading-progress {
+    display: none;
+  }
+
+  .project-wrapper {
+    scroll-padding-top: 80px;
+  }
 }
 
 .project-wrapper h2 {
@@ -366,6 +448,8 @@ main:focus {
 
 .theme-fade body,
 .theme-fade .home-button,
+.theme-fade .reading,
+.theme-fade .reading-panel,
 .theme-fade .theme-toggle,
 .theme-fade .collapsible,
 .theme-fade .collapsible-wrapper,
@@ -374,7 +458,7 @@ main:focus {
 .theme-fade .sheet-close,
 .theme-fade .menu,
 .theme-fade .image-section,
-.theme-fade .globe-title,
+.theme-fade .globe-title .name,
 .theme-fade .globe-controls button {
   transition: background-color 0.4s, color 0.4s;
 }
@@ -525,6 +609,7 @@ main:focus {
 }
 
 .contact ul {
+  min-width: 6em; /* room for "Email copied", so the text next to it stays in place */
   list-style: none;
 }
 
@@ -562,15 +647,40 @@ main:focus {
   position: absolute;
   left: 50%;
   transform: translate(-50%, -100%);
+  width: max-content;
+  max-width: calc(100% - 16px);
   font: 600 14px/1.4 var(--sans);
   letter-spacing: 0.02em;
   white-space: nowrap;
-  color: var(--ink);
-  padding: 8px 16px;
-  background: var(--raised);
   border-radius: 18px;
   text-decoration: none;
   animation: float 3s ease-in-out infinite alternate;
+}
+
+.globe-title .name {
+  display: block;
+  padding: 8px 14px;
+  color: var(--ink);
+  background: var(--raised);
+  border-radius: 18px;
+}
+
+/* The same frosted glass as on the cards over videos, in the colors of the shapes around the photo */
+.globe-tag {
+  --tag: #4d7cff;
+  position: absolute;
+  padding: 5px 12px;
+  border-radius: 18px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.globe-tag[data-kind='HUD'] {
+  --tag: #ffc53d;
+}
+
+.globe-tag[data-kind='UI'] {
+  --tag: #f0493d;
 }
 
 @keyframes float {
@@ -632,6 +742,10 @@ main:focus {
 }
 
 .globe-title:hover {
+  text-decoration: none;
+}
+
+.globe-title:hover .name {
   text-decoration: underline;
 }
 
@@ -1182,7 +1296,8 @@ figcaption {
 /* Frosted glass from Denis's Figma file: dark in the dark theme, white in the light one.
    The grain is a small repeating picture and stays inside, the border around it is clean.
    Only the area under the card is blurred, so a playing video stays smooth */
-.clip-card {
+.clip-card,
+.globe-tag {
   --glass: rgb(26 26 26 / 0.5);
   --edge: rgb(0 0 0 / 0.1);
   --rim: rgb(255 255 255 / 0.3);
@@ -1194,20 +1309,31 @@ figcaption {
   font: 14px/1.4 var(--sans);
 }
 
-:root[data-theme='light'] .clip-card {
+:root[data-theme='light'] :is(.clip-card, .globe-tag) {
   --glass: rgb(255 255 255 / 0.5);
   --edge: rgb(255 255 255 / 0.1);
   --rim: rgb(255 255 255 / 0.85);
   color: #1a1a1a;
 }
 
+/* Colored glass is denser, otherwise the color drowns in the picture */
+.globe-tag {
+  --glass: color-mix(in srgb, color-mix(in srgb, var(--tag), #1a1a1a 45%) 78%, transparent);
+  font-weight: 600;
+}
+
+:root[data-theme='light'] .globe-tag {
+  --glass: color-mix(in srgb, color-mix(in srgb, var(--tag), white 20%) 78%, transparent);
+}
+
 /* Light from the top left catches two corners of the edge */
-.clip-card::after {
+.clip-card::after,
+.globe-tag::after {
   content: '';
   position: absolute;
   inset: -2px;
   padding: 1px;
-  border-radius: 6px;
+  border-radius: inherit;
   background: linear-gradient(135deg, var(--rim), transparent 45%, transparent 55%, var(--rim));
   -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -1505,7 +1631,7 @@ figcaption {
   }
 
   .image-section {
-    min-height: 320px;
+    min-height: 340px;
     margin: 0 24px 24px;
   }
 
@@ -1549,7 +1675,6 @@ figcaption {
   }
 
   .image-section {
-    min-height: 280px;
     margin-right: 0;
   }
 
@@ -1575,14 +1700,13 @@ figcaption {
   }
 
   html {
-    scroll-padding-bottom: 88px;
+    scroll-padding: 80px 0 88px; /* clear of the buttons */
   }
 
   .aaa {
     display: none;
   }
 
-  /* Both buttons and the crosses that replace them stay in the same place at the bottom */
   .menu-tab-button,
   .chapter-button,
   .sheet-close {
@@ -1613,7 +1737,9 @@ figcaption {
   }
 
   .menu-tab-button {
+    top: 16px;
     right: 16px;
+    bottom: auto;
   }
 
   .home-button {
@@ -1622,11 +1748,27 @@ figcaption {
     margin: 0;
   }
 
+  .reading-name {
+    display: none;
+  }
+
+  /* On a small screen the timeline is one thin line at the top */
+  .reading-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 999;
+    height: 3px;
+    background: var(--ink);
+    transform-origin: 0 0;
+    scale: 0 1;
+  }
+
   .chapter-button {
     display: block;
     left: 50%;
     max-width: min(320px, 100vw - 152px);
     padding: 0 16px;
+    border-radius: 24px;
     font: 600 15px/20px var(--sans);
     transform: translateX(-50%);
   }
@@ -1640,6 +1782,7 @@ figcaption {
 
   .sheet {
     position: fixed;
+    flex-direction: column; /* here, so that the layout stays while the sheet closes */
     inset: auto 0 0;
     width: 100%;
     max-width: none;
@@ -1654,7 +1797,6 @@ figcaption {
 
   .sheet[open] {
     display: flex;
-    flex-direction: column;
     opacity: 1;
     transform: none;
   }
@@ -1678,6 +1820,11 @@ figcaption {
   .sheet-bar .theme-toggle {
     position: static;
     margin: 0;
+  }
+
+  /* The theme switch takes the place of the menu button */
+  .site-sheet .sheet-bar {
+    order: -1;
   }
 
   /* Percentages, not dvh: the Safari toolbar may slide in while a sheet opens */
@@ -1707,11 +1854,36 @@ figcaption {
   .chapter-sheet {
     max-height: 100%;
     background: var(--panel);
-    border-radius: 16px 16px 0 0;
+    border-radius: 24px 24px 0 0;
+    /* Slides up from the bottom edge */
+    opacity: 1;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1), display 0.35s allow-discrete, overlay 0.35s allow-discrete;
+  }
+
+  .chapter-sheet[open] {
+    transform: none;
   }
 
   .chapter-sheet::backdrop {
     background: rgb(0 0 0 / 0.5);
+    opacity: 0;
+    transition: opacity 0.35s, display 0.35s allow-discrete, overlay 0.35s allow-discrete;
+  }
+
+  .chapter-sheet[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .chapter-sheet[open] {
+      opacity: 1;
+      transform: translateY(100%);
+    }
+
+    .chapter-sheet[open]::backdrop {
+      opacity: 0;
+    }
   }
 
   .chapter-sheet .chapters {
@@ -1723,15 +1895,9 @@ figcaption {
   }
 
   .chapter-sheet .chapters a {
+    display: block;
     padding: min(10px, (100svh - 460px) / 32) 16px;
     font-size: 16px;
-  }
-
-  .chapter-sheet .sheet-bar {
-    justify-content: space-between;
-    padding-left: 20px;
-    font: 14px/20px var(--sans);
-    color: var(--dim);
   }
 
   .chapter-sheet .sheet-close {

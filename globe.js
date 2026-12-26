@@ -1,12 +1,13 @@
-const signal = ['Black Signal', 'wg-black-signal.html'];
-const neon = ['Neon Dash', 'wg-neon-dash.html'];
-const equalize = ['Equalize!', 'wg-equalize.html'];
-const jade = ["Jade Emperor's Challenge", 'wg-jade-emperor.html'];
-const home = ['WoT Homepage Redesign', 'wg-home-page_redesign.html'];
-const regform = ['WoT Registration Flow', 'wg-multistep-regform.html'];
-const cookie = ['WoT Cookie Banner', 'wg-cookie-banner.html'];
-const articles = ['WoT Rich Articles', 'wg-wysiwyg.html'];
-const blog = ['Wrike Blog', 'wrike-blog.html'];
+// HUD is the interface of the battle, UI is everything outside it
+const signal = ['Black Signal', 'wg-black-signal.html', 'HUD'];
+const neon = ['Neon Dash', 'wg-neon-dash.html', 'HUD'];
+const equalize = ['Equalize!', 'wg-equalize.html', 'UI'];
+const jade = ["Jade Emperor's Challenge", 'wg-jade-emperor.html', 'UI'];
+const home = ['WoT Homepage Redesign', 'wg-home-page_redesign.html', 'Web'];
+const regform = ['WoT Registration Flow', 'wg-multistep-regform.html', 'Web'];
+const cookie = ['WoT Cookie Banner', 'wg-cookie-banner.html', 'Web'];
+const articles = ['WoT Rich Articles', 'wg-wysiwyg.html', 'Web'];
+const blog = ['Wrike Blog', 'wrike-blog.html', 'Web'];
 
 // Every file is 16:9; still pictures are kept apart from each other
 const slides = [
@@ -32,7 +33,7 @@ const slides = [
   ['home-cards.mp4', home],
   ['blog-article.webp', blog],
   ['home-menu.mp4', home],
-].map(([file, [name, url]]) => ({ file, name, url }));
+].map(([file, [name, url, kind]]) => ({ file, name, url, kind }));
 
 const STEP = Math.PI * 2 / 5.5; // angle between neighbours on the spiral
 const DROP = 0.2;               // height between neighbours
@@ -44,11 +45,16 @@ const FRONT_MAX = 1300;         // px, larger looks blurry
 const FRONT_HEIGHT = 0.64;      // of the stage height, for wide and low stages
 const NEXT_DIM = 0.3;            // how much the previous and next cards are dimmed
 const HOLD = 4500;
+const TAG_DELAY = 0.4;           // s, from the moment the carousel stops
+const TAG_FADE = 0.25;           // s
+const TAG_MARGIN = 16;           // px, from the corner of the front card, as on the cards over videos
 const AROUND = 9;                // cards on each side that get their picture in advance
 
 const stage = document.querySelector('.globe');
 const canvas = stage.querySelector('canvas');
 const caption = document.querySelector('.globe-title');
+const title = caption.querySelector('.name');
+const tag = document.querySelector('.globe-tag');
 const loading = document.querySelector('.image-section .loading');
 const controls = document.querySelector('.globe-controls');
 const [back, pause, next] = document.querySelectorAll('.globe-controls button');
@@ -59,6 +65,7 @@ const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
 const mod = i => ((i % slides.length) + slides.length) % slides.length;
 const clamp01 = x => Math.max(0, Math.min(1, x));
 const smooth = x => (x = clamp01(x), x * x * (3 - 2 * x));
+const named = off => 1 - smooth(Math.abs(off) * 2.5); // the name fades while the cards change
 
 const tileVert = `#version 300 es
 in vec2 p;
@@ -196,6 +203,7 @@ function start() {
 
   let focal = 1, aspect = 1, spread = 1;
   let pos = 0, speed = 0, target = 0;
+  let tagCard = null, tagLight = 0, rest = 0;
   let drag = null, moved = 0, hovering = false, visible = false;
   let last = 0, elapsed = 0, paused = still, shown = null;
 
@@ -212,6 +220,9 @@ function start() {
     const gap = Math.max(8, (space - controls.offsetHeight) / 2);
     caption.style.top = `${space - gap}px`;
     controls.style.bottom = `${space - gap - controls.offsetHeight}px`;
+    const cardWidth = share * stage.clientWidth;
+    tag.style.left = `${(stage.clientWidth - cardWidth * 0.965) / 2 + TAG_MARGIN}px`; // the edges of the card bend away
+    tag.style.top = `${space + TAG_MARGIN}px`;
     spread = Math.max(1, 0.8 * CAMERA / focal); // side cards reach the edges on any width
     gl.bindTexture(gl.TEXTURE_2D, scene);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -318,15 +329,30 @@ function start() {
       pos += speed * dt;
     }
 
+    // The tag waits until the carousel stops, so it doesn't flash on the cards that pass by
+    if (!drag && Math.abs(target - pos) < 0.1) {
+      if (tagCard !== target) {
+        tagCard = target;
+        tag.textContent = tag.dataset.kind = slides[mod(target)].kind;
+        tagLight = 0;
+      }
+      rest += dt;
+      if (rest > TAG_DELAY) tagLight = Math.min(1, tagLight + dt / TAG_FADE);
+    } else {
+      rest = 0;
+      tagLight = Math.min(tagLight, 1 - smooth(Math.abs(tagCard - pos) * 6)); // gone before the card turns away
+    }
+
     const front = slides[mod(Math.round(pos))];
     if (front !== shown) {
       shown = front;
-      caption.textContent = front.name;
+      title.textContent = front.name;
       caption.href = front.url;
       fetchAround();
     }
 
-    caption.style.opacity = 1 - smooth(Math.abs(pos - Math.round(pos)) * 2.5);
+    tag.style.opacity = tagLight;
+    caption.style.opacity = named(pos - Math.round(pos));
     ring.style.strokeDashoffset = 1 - elapsed / HOLD;
 
     slides.forEach(s => {
