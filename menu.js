@@ -146,6 +146,14 @@ document.querySelector('.project-wrapper')?.insertAdjacentHTML('afterbegin', `
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>
   </a>`);
 
+// A link with a personal code (index.html#key=...) works on pages with nothing hidden too:
+// they only remember the code, and the cases open with it later (unlock.js)
+const linkCode = !document.querySelector('[data-lock]') && location.hash.match(/^#key=(.+)/)?.[1];
+if (linkCode) {
+  localStorage.password = decodeURIComponent(linkCode);
+  history.replaceState(null, '', location.pathname + location.search);
+}
+
 // Chapters of the open page: the intro and every h2
 const headings = [...document.querySelectorAll('.case-head, .project-wrapper h2')];
 if (headings.length > 1) {
