@@ -16,10 +16,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
   <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
-  <link rel="stylesheet" href="styles.css?v=d4f4e6f5">
-  <link rel="preload" as="image" href="images/globe/stills/black-signal.webp">
+  <link rel="stylesheet" href="styles.css?v=6ea53e4e">
+  <link rel="preload" as="image" href="images/globe/stills/black-signal-respawn.webp" media="(min-width: 1101px)">
+  <link rel="preload" as="image" href="images/globe/small/black-signal-respawn.webp" media="(max-width: 1100px)">
   <!-- On a phone the first video starts to load before anything else; globe.js takes it from here -->
-  <script>if (matchMedia('(max-width: 1100px)').matches && location.protocol !== 'file:') window.early = { 'images/globe/small/black-signal.mp4': fetch('images/globe/small/black-signal.mp4') }</script>
+  <script>if (matchMedia('(max-width: 1100px)').matches && location.protocol !== 'file:') window.early = { 'images/globe/small/black-signal-respawn.mp4': fetch('images/globe/small/black-signal-respawn.mp4') }</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +33,7 @@
       <div class="text-section">
         <header class="who">
           <div class="avatar">
-            <img src="images/avatar.png" width="150" height="150" alt="" onload="this.closest('.avatar').classList.add('open')">
+            <img src="images/avatar.webp" width="480" height="541" alt="" draggable="false" onload="this.closest('.avatar').classList.add('open')">
           </div>
           <h1>Denis Zakharov</h1>
           <span>UX Design Lead</span>
@@ -68,10 +69,10 @@
           </div>
         </div>
         <div class="globe-nav" role="group" aria-label="Cases">
-          <button class="globe-step" aria-label="Previous"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 27l8-7 8 7"/></svg></button>
+          <button class="globe-step" aria-label="Previous"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 16l-7 8 7 8"/></svg></button>
           <div class="globe-dots"></div>
           <button class="globe-all" aria-label="All cases" aria-haspopup="dialog"></button>
-          <button class="globe-step" aria-label="Next"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 21l8 7 8-7"/></svg></button>
+          <button class="globe-step" aria-label="Next"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 16l7 8-7 8"/></svg></button>
         </div>
         <button class="globe-pause" aria-label="Pause">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path class="when-playing" d="M20 18v12M28 18v12"/><path class="when-paused" d="M20.5 17.5v13l10-6.5z"/></svg>
@@ -91,7 +92,7 @@
       }).catch(() => {});
     });
   </script>
-  <script src="menu.js?v=d51ef7d5"></script>
-  <script src="globe.js?v=237a3584"></script>
+  <script src="menu.js?v=08c1442b"></script>
+  <script src="globe.js?v=ffcc3659"></script>
 </body>
 </html>

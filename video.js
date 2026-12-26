@@ -1,3 +1,10 @@
+// A phone gets the same videos up to 720 pixels wide; the ones without a small copy stay as they are
+if (Math.min(screen.width, screen.height) <= 600) document.querySelectorAll('video[src^="video/"]').forEach(video => {
+  const full = video.getAttribute('src');
+  video.addEventListener('error', () => { video.src = full; }, { once: true });
+  video.src = full.replace('video/', 'video/small/');
+});
+
 // On a touch screen the controls would cover a video all the time. There they come with a tap
 // and leave after a few seconds, with a tap past the video, or when it scrolls away
 const touch = matchMedia('(hover: none)').matches;
@@ -35,7 +42,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const start = new Map();
 
   document.querySelectorAll('video[poster]').forEach(video => {
-    const clip = video.closest('.clip');
     const box = document.createElement('div');
     box.className = 'video-box';
     video.replaceWith(box);
@@ -43,12 +49,12 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     box.prepend(video);
     const loading = box.querySelector('.loading');
     let asked = false, ready = false;
-    if (touch && !clip) hideControls(video);
+    if (touch) hideControls(video);
 
-    // A clip is a link to the full video and has no controls. In other videos the controls bring the browser's own spinner, so they wait too
+    // The controls bring the browser's own spinner, so they wait too
     const wait = on => {
       loading.hidden = !on;
-      if (!touch) video.controls = !on && !clip;
+      if (!touch) video.controls = !on;
     };
 
     const go = () => {
@@ -79,19 +85,18 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   start.forEach((_, video) => seen.observe(video));
 }
 
-// A click on a clip opens the full video over the page. Pages opened as files keep the link: YouTube doesn't play there
+// A mark with a time opens the full video over the page at this moment. Pages opened as files keep the link: YouTube doesn't play there
 if (location.protocol !== 'file:') {
-  document.querySelectorAll('.clip').forEach(clip => clip.addEventListener('click', event => {
+  document.querySelectorAll('.video-marks a').forEach(mark => mark.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    const query = new URL(clip.href).searchParams;
-    const title = clip.querySelector('b').textContent;
+    const query = new URL(mark.href).searchParams;
+    const title = mark.textContent.trim();
     const player = document.createElement('dialog');
     player.className = 'player';
     player.setAttribute('aria-label', title);
     player.innerHTML = `<iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <div class="player-bar"><a target="_blank">Open on YouTube</a>${closeButton}</div>`;
-    player.querySelector('a').href = clip.href;
+      <div class="player-bar">${closeButton}</div>`;
     const frame = player.querySelector('iframe');
     frame.title = title;
     frame.src = `https://www.youtube-nocookie.com/embed/${query.get('v')}?start=${parseInt(query.get('t'))}&autoplay=1&playsinline=1&rel=0`;

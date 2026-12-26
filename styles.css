@@ -126,7 +126,8 @@ main:focus {
   filter: invert(1);
 }
 
-/* Every popup closes with the same button at the bottom, in the middle */
+/* Every popup closes with the same button at the bottom: on the right in the sheets, in the middle under a video.
+   Only the secret one has a plain cross in its top corner */
 .sheet-close {
   display: grid;
   place-items: center;
@@ -544,7 +545,6 @@ main:focus {
   flex-direction: column;
   max-width: 540px;
   padding: 24px 48px 24px 24px;
-  overflow-y: auto;
 }
 
 .text-section p {
@@ -578,8 +578,10 @@ main:focus {
 /* Shapes wait behind the photo and spring out from its center when it has loaded, then drift a little */
 .avatar svg {
   position: absolute;
-  inset: -16.667%;
+  top: 50%;
+  left: -16.667%;
   width: 133.333%;
+  translate: 0 -50%;
   overflow: visible;
 }
 
@@ -596,10 +598,24 @@ main:focus {
   animation: drift var(--time) 1.2s ease-in-out infinite alternate;
 }
 
-/* Shapes can be dragged and clicked, also where the corners of the photo cover them */
-.avatar img,
+/* The photo and the shapes can be dragged and clicked. */
 .avatar svg {
   pointer-events: none;
+}
+
+.avatar img {
+  border-radius: 6px;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition: scale 0.3s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.avatar img.held {
+  cursor: grabbing;
+  scale: 1.05;
 }
 
 .touch {
@@ -672,27 +688,28 @@ main:focus {
   position: relative;
   flex: 1;
   min-width: 0;
-  display: grid;
-  place-items: center;
   margin: 24px 24px 24px 0;
-  padding: 32px 64px; /* the buttons stand at the sides */
+  padding: 24px 24px 100px; /* the name and the buttons stand below the picture */
   background: var(--panel);
   border-radius: 6px;
   container-type: size;
 }
 
-/* The biggest 16:9 that fits in the block, like every picture in it */
+/* The picture and the name of the case; on a small screen it is only as big as the picture */
 .globe-frame {
-  position: relative;
+  position: absolute;
+  inset: 0;
+}
+
+/* The biggest 16:9 that fits in the block, like every picture in it */
+.globe {
+  position: absolute; /* Safari misplaces it in a grid when the block has its smallest height */
+  inset: 24px 24px 100px;
+  margin: auto;
   width: min(100cqw, 100cqh * 16 / 9);
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 6px;
-}
-
-.globe {
-  position: absolute;
-  inset: 0;
   cursor: pointer;
   touch-action: pan-y;
   -webkit-user-select: none;
@@ -707,15 +724,24 @@ main:focus {
   object-fit: cover;
 }
 
-/* The tag and the name in the top corner, the buttons in the bottom one */
+/* A grid of tiny dots, like the pixels of a screen: compressed videos look sharper under it */
+.globe::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(at 1px 1px, transparent 75%, rgb(255 255 255 / 0.07) 0) 0 0 / 3px 3px;
+  pointer-events: none;
+}
+
+/* The name and the tag next to it: above the buttons, and on a small screen in the corner of the picture */
 .globe-caption {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  right: 16px;
+  bottom: 54px;
+  left: 0;
+  right: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 8px;
   pointer-events: none;
 }
@@ -738,7 +764,7 @@ main:focus {
   pointer-events: auto;
 }
 
-/* The same frosted glass as on the cards over videos, in the colors of the shapes around the photo */
+/* The same frosted glass in the colors of the shapes around the photo */
 .globe-tag {
   --tag: #4d7cff;
   position: relative;
@@ -798,12 +824,11 @@ main:focus {
   display: none;
 }
 
-/* Up, a dot for every case, down */
+/* Back, a dot for every case, forward */
 .globe-nav {
   position: absolute;
-  inset: 0 10px 0 auto;
+  inset: auto 0 10px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 6px;
@@ -821,11 +846,10 @@ main:focus {
 
 .globe-dots {
   display: flex;
-  flex-direction: column;
 }
 
 .globe-dots button {
-  padding: 6px 12px;
+  padding: 12px 6px;
   background: none;
   border: 0;
   border-radius: 8px;
@@ -839,14 +863,14 @@ main:focus {
   height: 8px;
   border-radius: 50%;
   background: var(--empty);
-  transition: background-color 0.3s, height 0.3s;
+  transition: background-color 0.3s, width 0.3s;
 }
 
 /* The current one is a stick, and it fills up until the next case comes */
 .globe-dots [aria-current]::before {
-  height: 32px;
+  width: 32px;
   border-radius: 4px;
-  background: linear-gradient(var(--ink) 0 0) 0 0 / 100% calc(var(--full, 0) * 100%) no-repeat var(--empty);
+  background: linear-gradient(var(--ink) 0 0) 0 0 / calc(var(--full, 0) * 100%) 100% no-repeat var(--empty);
 }
 
 @media (hover: hover) {
@@ -1197,6 +1221,22 @@ figcaption {
   margin-top: var(--section-gap);
 }
 
+.project-images > :not(h2, figure) + h3 {
+  margin-top: 40px;
+}
+
+/* The main points of the case, right under its title. The text inside keeps to the column of the page */
+.summary {
+  max-width: 744px;
+  padding: 28px 32px;
+  background: var(--panel);
+  border-radius: 6px;
+}
+
+.summary p + p {
+  margin-top: 16px;
+}
+
 .project-wrapper h2,
 .more > .collapsible {
   max-width: 680px;
@@ -1337,6 +1377,26 @@ figcaption {
   margin: 32px auto 0;
 }
 
+/* Home scrolls as a whole page when the window is too low for it, and the menu stays in place */
+@media (min-width: 1101px) {
+  body:has(.text-section) {
+    height: auto;
+    overflow: visible;
+  }
+
+  .container:has(.text-section) {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .container:has(.text-section) .aaa {
+    position: sticky;
+    top: 24px;
+    align-self: flex-start;
+    height: calc(100vh - 48px);
+  }
+}
+
 /* Home: under the links on wide screens, under the animation on the others */
 @media (min-width: 1801px) {
   .content-wrapper:has(> .text-section) {
@@ -1346,6 +1406,9 @@ figcaption {
 
   .content-wrapper > .image-section {
     grid-area: 1 / 2 / 3 / 3;
+    position: sticky; /* a long text scrolls past the picture */
+    top: 48px;
+    height: calc(100vh - 96px);
   }
 
   .text-section ~ .copyright {
@@ -1425,40 +1488,8 @@ figcaption {
   color: var(--dim);
 }
 
-/* A short loop that opens the full video on YouTube */
-.clip {
-  position: relative;
-  display: block;
-}
-
-.clip,
-.clip:hover {
-  text-decoration: none;
-}
-
-.clip video {
-  transition: filter 0.3s;
-}
-
-.clip-card {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  display: grid;
-  grid-template-columns: 168px 1fr;
-  align-items: center;
-  gap: 16px;
-  width: max-content;
-  max-width: 440px;
-  padding: 10px;
-  border-radius: 6px;
-  transition: transform 0.3s cubic-bezier(0.3, 0, 0.1, 1);
-}
-
 /* Frosted glass from Denis's Figma file: dark in the dark theme, white in the light one.
-   The grain is a small repeating picture and stays inside, the border around it is clean.
-   Only the area under the card is blurred, so a playing video stays smooth */
-.clip-card,
+   The grain is a small repeating picture and stays inside, the border around it is clean */
 .globe-tag,
 .globe-title,
 .globe-pause,
@@ -1474,7 +1505,7 @@ figcaption {
   font: 14px/1.4 var(--sans);
 }
 
-:root[data-theme='light'] :is(.clip-card, .globe-tag, .globe-title, .globe-pause, .globe-step) {
+:root[data-theme='light'] :is(.globe-tag, .globe-title, .globe-pause, .globe-step) {
   --glass: rgb(255 255 255 / 0.5);
   --edge: rgb(255 255 255 / 0.1);
   --rim: rgb(255 255 255 / 0.85);
@@ -1516,7 +1547,6 @@ figcaption {
 }
 
 /* Light from the top left catches two corners of the edge */
-.clip-card::after,
 .globe-tag::after,
 .globe-title::after,
 .globe-pause::after,
@@ -1530,75 +1560,6 @@ figcaption {
   -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   pointer-events: none;
-}
-
-.clip-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 2px;
-}
-
-.clip-card > span {
-  padding-right: 10px;
-  text-wrap: balance;
-}
-
-.clip-card b {
-  display: block;
-  margin-bottom: 4px;
-  color: inherit;
-  font: 400 19px/1.25 var(--serif);
-}
-
-.clip-card::before {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  left: 94px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgb(0 0 0 / 0.5) center / 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M14 11v14l11-7z' fill='%23fff'/%3E%3C/svg%3E");
-  transform: translate(-50%, -50%);
-  transition: background-color 0.3s;
-}
-
-@media (max-width: 600px) {
-  .clip-card {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    grid-template-columns: 128px 1fr;
-    gap: 12px;
-    width: auto;
-    max-width: none;
-    margin-top: 8px;
-    font-size: 13px;
-    border: 0;
-    background: var(--panel);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
-  .clip-card,
-  :root[data-theme='light'] .clip-card {
-    color: var(--dim);
-  }
-
-  .clip-card::after {
-    display: none;
-  }
-
-  .clip-card b {
-    color: var(--ink);
-    font-size: 17px;
-  }
-
-  .clip-card::before {
-    left: 74px;
-  }
 }
 
 /* The full video over the page */
@@ -1628,17 +1589,12 @@ figcaption {
 }
 
 .player-bar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
+  display: flex;
+  justify-content: center;
   margin-top: 16px;
 }
 
-.player-bar a {
-  justify-self: start;
-  padding: 12px 0;
-  color: #fff;
-}
+/* A mark opens the video over the page at its moment */
 
 .video-marks {
   display: flex;
@@ -1656,6 +1612,16 @@ figcaption {
   text-decoration: none;
 }
 
+.video-marks a::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 10px;
+  margin-right: 8px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
 .video-marks span {
   margin-right: 4px;
   color: var(--dim);
@@ -1665,18 +1631,6 @@ figcaption {
 @media (hover: hover) {
   .video-marks a:hover {
     text-decoration: underline;
-  }
-
-  .clip:hover video {
-    filter: brightness(0.6);
-  }
-
-  .clip:hover .clip-card {
-    transform: scale(1.04);
-  }
-
-  .clip:hover .clip-card::before {
-    background-color: #f00;
   }
 }
 
@@ -1702,8 +1656,6 @@ figcaption {
 }
 
 /* An arrow shows that the picture opens a page, also where there is no hover */
-.video-marks a::after,
-.player-bar a::after,
 .shot-grid a::after,
 .page-grid a::after,
 .shot-link::after {
@@ -1816,13 +1768,11 @@ figcaption {
   .content-wrapper {
     flex-direction: column;
     gap: 28px;
-    overflow-y: auto;
   }
 
   .image-section {
-    min-height: 280px;
+    flex: 1 0 324px;
     margin: 0 24px 24px;
-    padding-block: 24px;
   }
 
   .text-section {
@@ -1834,7 +1784,6 @@ figcaption {
     padding: 24px 24px 0;
     font-size: 17px;
     line-height: 1.5;
-    overflow: visible;
   }
 
   .text-section p,
@@ -1890,7 +1839,7 @@ figcaption {
   }
 
   html {
-    scroll-padding: 80px 0 88px; /* clear of the buttons */
+    scroll-padding: 16px 0 88px; /* clear of the buttons */
   }
 
   .aaa {
@@ -1925,9 +1874,7 @@ figcaption {
   }
 
   .menu-tab-button {
-    top: 16px;
     right: 16px;
-    bottom: auto;
   }
 
   .home-button {
@@ -2005,7 +1952,7 @@ figcaption {
     display: flex;
     flex: none;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end; /* Close comes to the place of the menu button */
     padding: 16px;
   }
 
@@ -2014,16 +1961,16 @@ figcaption {
     margin: 0;
   }
 
-  /* The theme switch takes the place of the menu button */
+  /* The theme switch stands in the corner across from the menu button */
   .site-sheet .sheet-bar {
-    order: -1;
-    justify-content: flex-end;
+    position: absolute;
+    inset: auto auto 0 0;
   }
 
   /* Percentages, not dvh: the Safari toolbar may slide in while a sheet opens */
   .site-sheet {
     height: 100%;
-    padding-bottom: 16px;
+    padding-bottom: 80px; /* the buttons */
     background: var(--bg);
   }
 
@@ -2045,14 +1992,16 @@ figcaption {
   .site-sheet .menu-inside {
     width: min(300px, 100% - 48px);
     min-height: 0;
-    margin: auto auto 0;
+    margin: auto;
     padding: 16px 4px 0;
     overflow-y: auto;
   }
 
-  /* Right under the years, in the middle, where the thumb is */
+  /* Where the menu button was */
   .site-sheet .sheet-close {
-    margin: 8px auto auto;
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
   }
 
   .site-sheet .nested a {
@@ -2138,7 +2087,6 @@ figcaption {
     max-width: 680px;
     margin: 0 auto;
     padding: 8px 0 48px;
-    overflow: visible;
   }
 
   .contact {
@@ -2147,8 +2095,6 @@ figcaption {
 
   /* Only the picture and a row of buttons under it: no panel and no shapes */
   .image-section {
-    display: block;
-    place-items: normal; /* new browsers center blocks by it too, and the buttons shrink */
     margin: 0;
     padding: 0;
     background: none;
@@ -2161,22 +2107,28 @@ figcaption {
   }
 
   .globe-frame {
-    width: 100%;
+    position: relative;
+    aspect-ratio: 16 / 9;
+  }
+
+  .globe {
+    inset: 0;
+    width: auto;
   }
 
   .image-section .globe-caption {
     top: 10px;
+    bottom: auto;
     left: 10px;
     right: 10px;
+    justify-content: flex-start;
     gap: 6px;
   }
 
   .globe-nav {
     position: relative;
     inset: auto;
-    flex-direction: row;
     height: 48px;
-    justify-self: stretch;
     margin: 12px 0 0 56px; /* Pause stands to the left */
     padding: 0 14px;
     background: var(--panel);
@@ -2199,10 +2151,6 @@ figcaption {
     content: none;
   }
 
-  .globe-dots {
-    flex-direction: row;
-  }
-
   .globe-dots button {
     width: 13px;
     padding: 20px 2.5px;
@@ -2218,8 +2166,7 @@ figcaption {
   }
 
   .globe-dots [aria-current]::before {
-    height: 8px;
-    background-size: calc(var(--full, 0) * 100%) 100%;
+    width: auto;
   }
 
   /* All the dots are one button, it opens the cards */
@@ -2240,7 +2187,7 @@ figcaption {
     --card: min(76vw, 440px);
     position: relative;
     display: flex;
-    padding: 28px calc(50vw - var(--card) / 2) 8px;
+    padding: 28px calc(50% - var(--card) / 2) 0;
     overflow-x: auto;
     overscroll-behavior: contain;
     scroll-snap-type: x mandatory;
@@ -2251,41 +2198,54 @@ figcaption {
     display: none;
   }
 
-  .case-card {
-    position: relative;
+  /* The row stops at the places, the cards only lie over them */
+  .case-place {
     flex: none;
     width: var(--card);
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    background: var(--hover);
-    border: 0;
-    border-radius: 6px;
+    height: calc(var(--card) * 9 / 16 + 34px);
     scroll-snap-align: center;
+  }
+
+  .case-card {
+    position: absolute;
+    top: 28px;
+    left: calc(50% - var(--card) / 2 + var(--place, 0) * var(--card));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: var(--card);
+    padding: 0;
+    font: 600 16px/24px var(--sans);
+    color: var(--ink);
+    background: none;
+    border: 0;
     scale: calc(1 - 0.12 * var(--away, 0));
     opacity: calc(1 - 0.45 * var(--away, 0));
     cursor: pointer;
   }
 
-  .case-card :is(video, img) {
-    display: block;
+  .case-picture {
+    position: relative;
+    width: 100%;
+    margin-bottom: 10px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--hover);
+    border-radius: 6px;
+  }
+
+  .case-picture :is(video, img) {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     pointer-events: none;
   }
 
-  .case-card :is(.globe-title, .globe-tag) {
-    position: absolute;
-    top: 10px;
-  }
-
-  .case-card .globe-title {
-    left: 10px;
-    pointer-events: none;
-  }
-
-  .case-card .globe-tag {
-    right: 10px;
+  .case-kind {
+    font-weight: 400;
+    color: var(--dim);
   }
 
   /* The picture has moved into its card */
@@ -2313,17 +2273,15 @@ figcaption {
     padding-block: 5px;
     break-inside: avoid;
   }
-
-  /* The years take the whole height, the theme switch stays in its corner */
-  .site-sheet .sheet-bar {
-    position: absolute;
-    inset: 0 0 auto auto;
-  }
 }
 
 @media (max-width: 600px) {
   body {
     font-size: 19px;
+  }
+
+  .summary {
+    padding: 20px;
   }
 
   .project-images {
@@ -2466,7 +2424,7 @@ figcaption {
 /* Opened over the page: solid, in the colors of the theme */
 .secret-card {
   position: relative;
-  padding: 40px 40px 24px;
+  padding: 40px 40px 8px; /* the line for the answer adds the rest below */
   color: var(--ink);
   background: var(--raised);
   border-radius: 12px;
@@ -2548,7 +2506,16 @@ figcaption {
 }
 
 .secret-card .sheet-close {
-  margin: 8px auto 0;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+}
+
+@media (hover: hover) {
+  .secret-card .sheet-close:hover {
+    background: var(--raised-hover);
+  }
 }
 
 /* Safari zooms the page into a field with smaller text */
@@ -2560,7 +2527,7 @@ figcaption {
 
 @media (max-width: 480px) {
   .secret-card {
-    padding: 28px 20px 16px;
+    padding: 28px 20px 0;
   }
 
   .secret-card b {

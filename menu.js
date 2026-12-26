@@ -347,11 +347,11 @@ const shape = (i, x, y, r, delay, dx, dy, turn, time) => `
 
 document.querySelector('.avatar')?.insertAdjacentHTML('afterbegin', `
   <svg viewBox="-100 -100 200 200" aria-hidden="true">
-    ${shape(0, 50, -50, 0, 0, 5, 4, 0, 4.5)}
-    ${shape(1, 66, 42, 34, 0.06, 0, 0, 24, 5.5)}
-    ${shape(2, -44, 54, 128, 0.14, -4, 0, 16, 5)}
-    ${shape(3, 84, -5, 15, 0.22, 0, 0, 180, 9)}
-    ${shape(4, -56, -62, -42, 0.28, 0, -3, -16, 6)}
+    ${shape(0, 64, -72, 0, 0, 5, 4, 0, 4.5)}
+    ${shape(1, 72, 58, 34, 0.06, 0, 0, 24, 5.5)}
+    ${shape(2, -66, 72, 128, 0.14, -4, 0, 16, 5)}
+    ${shape(3, 92, -8, 15, 0.22, 0, 0, 180, 9)}
+    ${shape(4, -72, -89, -42, 0.28, 0, -3, -16, 6)}
   </svg>`);
 
 // A case ends with the next one from the menu; after the last comes the first
@@ -491,13 +491,9 @@ if (endMark) new IntersectionObserver(([entry], observer) => {
     }),
   ];
 
-  document.querySelectorAll('.play').forEach(play => {
-    const svg = play.ownerSVGElement;
-    const touch = play.querySelector('.touch');
-    const body = play.querySelector('.body');
-    const index = +play.dataset.shape;
-    let x = 0, y = 0, vx = 0, vy = 0, last = 0, frame = 0, busy = false, grab = null;
-    const place = () => play.setAttribute('transform', `translate(${x} ${y})`);
+  // Follows the hand and springs back. scale: how many pixels of the screen are in one unit of its place
+  function toy({ touch, held, scale, place, click }) {
+    let x = 0, y = 0, vx = 0, vy = 0, last = 0, frame = 0, grab = null;
 
     function settle(now) {
       const dt = Math.min((now - last) / 1000, 0.03);
@@ -508,7 +504,7 @@ if (endMark) new IntersectionObserver(([entry], observer) => {
       y += vy * dt;
       if (Math.hypot(x, y) < 0.1 && Math.hypot(vx, vy) < 1) x = y = vx = vy = frame = 0;
       else frame = requestAnimationFrame(settle);
-      place();
+      place(x, y);
     }
 
     touch.addEventListener('pointerdown', e => {
@@ -517,7 +513,7 @@ if (endMark) new IntersectionObserver(([entry], observer) => {
       cancelAnimationFrame(frame);
       touch.setPointerCapture(e.pointerId);
       grab = { x: e.clientX, y: e.clientY, fromX: x, fromY: y, moved: false };
-      play.classList.add('held');
+      held.classList.add('held');
     });
     touch.addEventListener('pointermove', e => {
       if (!grab) return;
@@ -525,32 +521,57 @@ if (endMark) new IntersectionObserver(([entry], observer) => {
       if (!grab.moved && Math.hypot(dx, dy) < 5) return;
       grab.moved = true;
       // It stretches less the further it goes, so it never leaves its place for good
-      const zoom = svg.getScreenCTM().a;
+      const zoom = scale();
       const far = Math.hypot(dx, dy) / zoom;
       const reach = 130 * (1 - Math.exp(-far / 130)) / far / zoom;
       x = grab.fromX + dx * reach;
       y = grab.fromY + dy * reach;
-      place();
+      place(x, y);
     });
-    const release = async e => {
+    const release = e => {
       if (!grab) return;
       const clicked = !grab.moved && e.type === 'pointerup';
       grab = null;
-      play.classList.remove('held');
+      held.classList.remove('held');
       if (calm.matches) {
         x = y = 0;
-        place();
-          return;
+        place(x, y);
+        return;
       }
       last = performance.now();
       vx = vy = 0;
       frame = requestAnimationFrame(settle);
-      if (!clicked || busy) return;
-      busy = true;
-      await tricks[index](body, touch);
-      busy = false;
+      if (clicked) click();
     };
     touch.addEventListener('pointerup', release);
     touch.addEventListener('pointercancel', release);
+  }
+
+  const perform = [...document.querySelectorAll('.play')].map(play => {
+    const svg = play.ownerSVGElement;
+    const touch = play.querySelector('.touch');
+    const body = play.querySelector('.body');
+    let busy = false;
+    const click = async () => {
+      if (busy) return;
+      busy = true;
+      await tricks[+play.dataset.shape](body, touch);
+      busy = false;
+    };
+    toy({ touch, held: play, scale: () => svg.getScreenCTM().a, place: (x, y) => play.setAttribute('transform', `translate(${x} ${y})`), click });
+    return click;
+  });
+
+  // The photo is a toy too, and a click on it sets off all the shapes one after another
+  const photo = document.querySelector('.avatar img');
+  if (photo) toy({
+    touch: photo,
+    held: photo,
+    scale: () => 1,
+    place: (x, y) => { photo.style.translate = `${x}px ${y}px`; },
+    click() {
+      photo.animate([{ transform: 'scale(1)' }, { transform: 'scale(0.9)', offset: 0.2, easing: spring }, { transform: 'scale(1)' }], 900);
+      perform.forEach((trick, i) => setTimeout(trick, 80 * i));
+    },
   });
 })();

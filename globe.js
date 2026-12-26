@@ -2,8 +2,8 @@
 // HUD is the interface of the battle, UI is everything outside it.
 // Every file is 16:9. A round goes through all the cases, and the next round shows other pictures of them
 const screens = [
-  ['Black Signal', 'wg-black-signal.html', 'HUD', ['black-signal.mp4', 'black-signal-respawn.mp4']],
-  ['Neon Dash', 'wg-neon-dash.html', 'HUD', ['neon-race.mp4', 'neon-teleport.mp4']],
+  ['Black Signal', 'wg-black-signal.html', 'HUD', ['black-signal-respawn.mp4']],
+  ['Neon Dash', 'wg-neon-dash.html', 'HUD', ['neon-race.mp4']],
   ["Jade Emperor's Challenge", 'wg-jade-emperor.html', 'UI', ['jade-cards.mp4', 'jade-progression.mp4']],
   ['WoT Homepage Redesign', 'wg-home-page_redesign.html', 'Web', ['home-scroll.mp4', 'home-holiday-ops.mp4', 'home-responsive.mp4', 'home-cards.mp4', 'home-menu.mp4']],
   ['Equalize!', 'wg-equalize.html', 'UI', ['event-missions.mp4', 'event-progression.mp4']],
@@ -116,8 +116,11 @@ document.querySelector('.globe-shapes').innerHTML = [
   style="width: ${size}%; left: ${x}%; top: ${y}%; margin: ${-size / 2}%; rotate: ${tilt}deg; --dx: ${dx}%; --dy: ${dy}%; --turn: ${turn}deg; --time: ${time}s">${shapes[i]}</svg>`).join('');
 
 // The first frame of a video or the picture itself
-const stillOf = picture => `images/globe/${isVideo(picture) ? `stills/${picture.file.replace('.mp4', '.webp')}` : picture.file}`;
-// On a small screen videos are smaller and six seconds long, about a sixth of the size
+const stillOf = picture => {
+  const file = picture.file.replace('.mp4', '.webp');
+  return `images/globe/${small.matches ? 'small/' : isVideo(picture) ? 'stills/' : ''}${file}`;
+};
+// On a small screen videos are 640 by 360 and five and a half seconds long, about a tenth of the size
 const videoOf = picture => `images/globe/${small.matches ? 'small/' : ''}${picture.file}`;
 const isVideo = picture => picture.file.endsWith('.mp4');
 
@@ -261,32 +264,42 @@ function start() {
   const cards = screens.map((screen, i) => {
     const card = document.createElement('button');
     card.className = 'case-card';
-    card.innerHTML = '<span class="globe-title"></span><span class="globe-tag"></span>';
-    card.firstChild.textContent = screen.name;
-    card.lastChild.textContent = card.lastChild.dataset.kind = screen.kind;
+    card.innerHTML = '<span class="case-picture"><img alt=""></span><span class="case-name"></span><span class="case-kind"></span>';
+    card.picture = card.querySelector('.case-picture');
+    card.querySelector('.case-name').textContent = screen.name;
+    card.querySelector('.case-kind').textContent = screen.kind;
     card.addEventListener('click', () => choose(i));
     return card;
   });
+  // The row goes round and round: it has hundreds of empty places, and the cards take the ones nearest to the middle of the screen
+  const places = 40 * cards.length;
   const list = sheet.querySelector('.case-list');
+  list.innerHTML = '<i class="case-place"></i>'.repeat(places);
+  const placeWidth = () => list.firstChild.getBoundingClientRect().width; // not a whole number, and it adds up over a hundred places
   list.append(...cards);
+  const film = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true });
   const frame = document.querySelector('.globe-frame');
   let near = -1;
 
-  // The card in the middle is the biggest, and only its video plays
+  // The card in the middle is the biggest, and only it has a video
   function spread() {
-    const middle = list.scrollLeft + list.clientWidth / 2;
-    const away = cards.map(card => Math.abs(card.offsetLeft + card.offsetWidth / 2 - middle) / card.offsetWidth);
-    cards.forEach((card, i) => card.style.setProperty('--away', Math.min(1, away[i]).toFixed(3)));
-    const now = away.indexOf(Math.min(...away));
+    const middle = list.scrollLeft / placeWidth();
+    let now = 0;
+    cards.forEach((card, i) => {
+      const place = i + cards.length * Math.round((middle - i) / cards.length);
+      if (place !== card.place) card.style.setProperty('--place', card.place = place);
+      const away = Math.abs(place - middle);
+      card.style.setProperty('--away', Math.min(1, away).toFixed(3));
+      if (away <= 0.5) now = i;
+    });
     if (now === near) return;
     near = now;
-    cards.forEach((card, i) => {
-      const video = card.querySelector('video');
-      if (!video) return;
-      if (i !== near || still || paused) return video.pause();
-      if (!video.src) video.src = pictureAt(card.at).video?.src || videoOf(pictureAt(card.at));
-      video.play().catch(() => {});
-    });
+    film.remove();
+    const picture = pictureAt(cards[near].at);
+    if (!isVideo(picture) || still || paused) return;
+    film.src = picture.video?.src || videoOf(picture);
+    cards[near].picture.append(film);
+    film.play().catch(() => {});
   }
   list.addEventListener('scroll', spread, { passive: true });
 
@@ -300,7 +313,7 @@ function start() {
     });
     flight.finished.finally(() => {
       document.documentElement.classList.remove('flying');
-      [frame, ...cards].forEach(el => { el.style.viewTransitionName = ''; });
+      [frame, ...cards.map(card => card.picture)].forEach(el => { el.style.viewTransitionName = ''; });
     });
   }
 
@@ -309,26 +322,20 @@ function start() {
     const here = mod(to, screens.length);
     cards.forEach((card, i) => {
       card.at = to + i - here;
-      const picture = pictureAt(card.at);
-      loadStill(picture);
-      card.querySelector('video, img')?.remove();
-      const media = Object.assign(document.createElement(isVideo(picture) ? 'video' : 'img'), isVideo(picture)
-        ? { muted: true, loop: true, playsInline: true, preload: 'none', poster: stillOf(picture) }
-        : { src: stillOf(picture), alt: '' });
-      card.prepend(media);
+      card.picture.firstChild.src = stillOf(pictureAt(card.at));
     });
     fly(frame, () => {
       openSheet(sheet);
       near = -1;
-      list.scrollTo({ left: cards[here].offsetLeft - (list.clientWidth - cards[here].offsetWidth) / 2, behavior: 'instant' });
+      list.scrollTo({ left: (places / 2 - places / 2 % cards.length + here) * placeWidth(), behavior: 'instant' });
       spread();
       play();
-      return cards[here];
+      return cards[here].picture;
     });
   });
 
   function choose(i) {
-    fly(cards[i], () => {
+    fly(cards[i].picture, () => {
       if (cards[i].at !== to) go(cards[i].at - to);
       t = 1;
       from = to;
@@ -340,7 +347,7 @@ function start() {
     });
   }
   sheet.addEventListener('close', () => {
-    cards.forEach(card => card.querySelector('video')?.pause());
+    film.pause();
     play();
   });
   sheet.addEventListener('click', e => {
@@ -395,7 +402,8 @@ function start() {
       dirty = true;
       if (t === 1) {
         const gone = pictureAt(from);
-        if (gone.video && gone !== here && small.matches) gone.video.currentTime = 0; // short, so every time it plays from the start
+        // A short video, or the only one of its case, plays from the start every time
+        if (gone.video && gone !== here && (small.matches || caseAt(from).pictures.length === 1)) gone.video.currentTime = 0;
         play();
       }
     } else if (!paused && !sheet.open && !waiting && !focused()) {
@@ -452,7 +460,7 @@ function start() {
 }
 
 if (!gl) {
-  stage.innerHTML = '<img src="images/globe/stills/black-signal.webp" alt="">';
+  stage.innerHTML = '<img src="images/globe/stills/black-signal-respawn.webp" alt="">';
   title.textContent = screens[0].name;
   title.href = screens[0].url;
   tag.textContent = tag.dataset.kind = screens[0].kind;
