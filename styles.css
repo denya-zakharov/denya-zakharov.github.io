@@ -2169,23 +2169,53 @@ html:has(.zoom[open]) {
   .sheet-bar .theme-toggle {
     position: static;
     margin: 0;
+    border-radius: 50%;
   }
 
-  /* The theme switch stands in the bottom corner, where the way home is in a case */
+  /* The theme switch is a circle in the bottom corner with the same center as the round corner of an iPhone's screen.
+     Browsers don't tell that radius, so it goes by the width of the phone */
+  .site-sheet {
+    --corner: 40px;
+    --edge: calc(var(--corner) - 24px); /* the circle's own radius is 24 */
+  }
+
   .site-sheet .sheet-bar {
     position: absolute;
     inset: auto auto 0 0;
+    padding: var(--edge);
   }
 
   /* Percentages, not dvh: the Safari toolbar may slide in while a sheet opens */
   .site-sheet {
     height: 100%;
-    padding: 80px 0; /* the buttons */
+    padding: 80px 0 calc(var(--edge) + 64px); /* the buttons */
     background: var(--bg);
   }
 
   .site-sheet::backdrop {
     background: none;
+  }
+
+  @media (orientation: portrait) {
+    /* 12, 13, 14, 16e */
+    @media (width: 390px) {
+      .site-sheet { --corner: 47px; }
+    }
+
+    /* 12 and 13 Pro Max, 14 Plus */
+    @media (width: 428px) {
+      .site-sheet { --corner: 53px; }
+    }
+
+    /* 14 Pro, 15, 16 and their large ones */
+    @media (width: 393px) or (width: 430px) {
+      .site-sheet { --corner: 55px; }
+    }
+
+    /* 16 Pro, 17, Air and the large ones */
+    @media (width: 402px) or (width: 420px) or (width: 440px) {
+      .site-sheet { --corner: 62px; }
+    }
   }
 
   /* In-app browsers (Telegram) and Safari's moving bars can leave a strip the menu doesn't cover.
