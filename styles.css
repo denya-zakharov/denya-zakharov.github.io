@@ -2200,19 +2200,17 @@ figcaption {
   }
 
   .globe-dots {
-    flex: 1;
     flex-direction: row;
   }
 
-  /* The dots stay close, the stick takes the rest of the width */
   .globe-dots button {
-    flex: 0 1 13px;
+    width: 13px;
     padding: 20px 2.5px;
-    transition: flex-grow 0.45s cubic-bezier(0.3, 0, 0.1, 1);
+    transition: width 0.45s cubic-bezier(0.3, 0, 0.1, 1);
   }
 
   .globe-dots [aria-current] {
-    flex-grow: 1;
+    width: 41px;
   }
 
   .globe-dots button::before {
