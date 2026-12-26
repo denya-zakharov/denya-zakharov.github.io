@@ -159,6 +159,13 @@ const ask = async body => {
 const reveal = async (el, html, code) => {
   const template = document.createElement('template');
   template.innerHTML = html;
+  // The page can show only some numbers of a block: data-only is a word from their labels, data-caption is the caption for them
+  const { only, caption } = el.dataset;
+  if (only) {
+    for (const label of template.content.querySelectorAll('.numbers dt')) if (!label.textContent.includes(only)) label.parentElement.remove();
+    const figcaption = template.content.querySelector('figcaption');
+    if (caption && figcaption) figcaption.textContent = caption;
+  }
   for (const media of template.content.querySelectorAll('[data-file], [data-poster]')) {
     const { file, poster } = media.dataset;
     if (file) media.src = URL.createObjectURL(await (await ask({ code, file })).blob());

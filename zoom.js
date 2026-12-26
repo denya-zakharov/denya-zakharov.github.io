@@ -1,5 +1,5 @@
-// Two quick taps on a picture of a case open it over the page, enlarged at the place of the tap.
-// One finger moves it, two fingers change the size. Two taps more, the cross or pinching it small bring it back
+// Two quick taps on a picture or a video of a case open it over the page, enlarged at the place of the tap.
+// One finger moves it, two fingers change the size. Two taps more, one tap past it, the cross or pinching it small bring it back
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const QUICK = 320; // ms between the taps
@@ -21,17 +21,55 @@
     area.addEventListener('pointercancel', () => { down = last = null; });
   }
 
+  // A video plays on in its place, and its frames are drawn enlarged. A phone has a small copy of it there,
+  // so the full one loads too and takes over as soon as it plays
+  function show(video, canvas) {
+    const pen = canvas.getContext('2d');
+    let source = video, full = null, frame = 0;
+    const draw = () => {
+      if (source.readyState > 1) {
+        if (canvas.width !== source.videoWidth) [canvas.width, canvas.height] = [source.videoWidth, source.videoHeight];
+        pen.drawImage(source, 0, 0);
+      }
+      frame = requestAnimationFrame(draw);
+    };
+    draw();
+    const src = video.getAttribute('src') || '';
+    if (src.includes('video/small/') && !video.paused && !navigator.connection?.saveData) {
+      full = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true });
+      full.addEventListener('loadedmetadata', () => { full.currentTime = video.currentTime; }, { once: true });
+      full.addEventListener('timeupdate', () => {
+        if (source === full || full.seeking || full.readyState < 3 || full.paused) return;
+        // It has loaded for a while, and the small one has gone ahead
+        if (Math.abs(full.currentTime - video.currentTime) > 0.3) full.currentTime = video.currentTime;
+        else source = full;
+      });
+      full.src = src.replace('video/small/', 'video/');
+      full.play().catch(() => {});
+    }
+    return () => {
+      cancelAnimationFrame(frame);
+      full?.pause();
+      full?.removeAttribute('src');
+      full?.load(); // stops the download
+    };
+  }
+
   function open(picture, tap) {
     const from = picture.getBoundingClientRect();
     const view = document.createElement('dialog');
     view.className = 'zoom';
     view.setAttribute('aria-label', picture.alt || 'Picture');
-    view.innerHTML = `<img alt="" draggable="false">${closeButton}`;
+    const isVideo = picture.tagName === 'VIDEO';
+    view.innerHTML = `${isVideo ? '<canvas class="zoomed"></canvas>' : '<img class="zoomed" alt="" draggable="false">'}${closeButton}`;
     const image = view.firstChild;
-    image.src = picture.currentSrc || picture.src;
-    // The grid of small pictures loads small copies
-    const large = image.src.replace('/preview/640x640/', '/preview/1600x1600/');
-    if (large !== image.src) Object.assign(new Image(), { src: large, onload() { image.src = large; } });
+    const stop = isVideo ? show(picture, image) : null;
+    if (!isVideo) {
+      image.src = picture.currentSrc || picture.src;
+      // The grid of small pictures loads small copies
+      const large = image.src.replace('/preview/640x640/', '/preview/1600x1600/');
+      if (large !== image.src) Object.assign(new Image(), { src: large, onload() { image.src = large; } });
+    }
 
     // The picture is laid out enlarged, so it stays sharp; x and y are its corner, k is the size against this one
     const width = Math.max(from.width * 2.5, innerWidth * 1.6);
@@ -65,14 +103,14 @@
     move(from.left, from.top, from.width / width, false);
     document.body.append(view);
     view.showModal();
-    picture.style.visibility = 'hidden';
+    picture.style.opacity = 0; // a hidden video could stop
     view.getBoundingClientRect();
     view.classList.add('shown');
     // The place under the finger stays under it
     move(...inside(tap.x - (tap.x - from.left) / from.width * width, tap.y - (tap.y - from.top) / from.height * height, 1), true);
 
     const fingers = new Map();
-    let speed = [0, 0], moved = 0;
+    let speed = [0, 0], moved = 0, past = null;
     const centre = () => {
       const points = [...fingers.values()];
       const [a, b = a] = points;
@@ -83,6 +121,8 @@
       cancelAnimationFrame(glide);
       // Caught in the middle of a transition, the picture stays where it is seen
       const seen = image.getBoundingClientRect();
+      const outside = e.clientX < seen.left || e.clientX > seen.right || e.clientY < seen.top || e.clientY > seen.bottom;
+      past = outside && !fingers.size ? { x: e.clientX, y: e.clientY } : null;
       move(seen.left, seen.top, seen.width / width, false);
       view.setPointerCapture(e.pointerId);
       fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -123,7 +163,11 @@
       };
       glide = requestAnimationFrame(step);
     };
-    view.addEventListener('pointerup', lift);
+    view.addEventListener('pointerup', e => {
+      const tapped = past && Math.hypot(e.clientX - past.x, e.clientY - past.y) < 10;
+      lift(e);
+      if (tapped) close();
+    });
     view.addEventListener('pointercancel', lift);
 
     twoTaps(view, close);
@@ -135,7 +179,8 @@
     addEventListener('resize', close, { once: true }); // the phone was turned
     view.addEventListener('close', () => {
       removeEventListener('resize', close);
-      picture.style.visibility = '';
+      stop?.();
+      picture.style.opacity = '';
       view.remove();
     });
     // The page under it neither scrolls nor zooms
@@ -144,5 +189,5 @@
 
   const page = document.querySelector('.project-wrapper');
   // A picture inside a link opens the link with the first tap
-  if (page) twoTaps(page, tap => tap.target.matches('img:not(.icon)') && !tap.target.closest('a, button') && tap.target.naturalWidth && open(tap.target, tap));
+  if (page) twoTaps(page, tap => tap.target.matches('img:not(.icon), video') && !tap.target.closest('a, button') && (tap.target.naturalWidth || tap.target.readyState > 1) && open(tap.target, tap));
 })();

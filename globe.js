@@ -1,6 +1,7 @@
 // The cases on the home page: one fills the whole frame, and the next one comes in from the top left corner behind an edge of thick glass.
 // HUD is the interface of the battle, UI is everything outside it.
-// A picture may have any proportions and gets the biggest frame that fits. Square ones stand between the wide ones.
+// On a wide screen a picture may have any proportions and gets the biggest frame that fits, square ones stand between the wide ones.
+// On a small screen all of them fill the same 5:4 frame
 // A round goes through all the cases, and the next round shows other pictures of them
 const screens = [
   ['Black Signal', 'wg-black-signal.html', 'HUD', ['black-signal-respawn.mp4']],
@@ -268,18 +269,17 @@ function start() {
   small.addEventListener('change', tame);
   tame();
 
-  // On a small screen the dots are one button. It opens all the cases, and the picture itself flies into its card and back
+  // On a small screen the dots are one button. It opens all the cases, and the picture itself flies into its card.
+  // A card opens its case, and the cross brings the picture back
   const cards = screens.map((screen, i) => {
     const card = document.createElement('button');
     card.className = 'case-card';
-    card.innerHTML = '<span class="case-picture"><img alt=""><span class="case-caption"><span class="globe-title"></span><span class="globe-tag"></span></span></span>';
+    card.innerHTML = '<span class="case-caption"><span class="globe-title"></span><span class="globe-tag"></span></span><span class="case-picture"><img alt=""></span>';
     card.picture = card.querySelector('.case-picture');
     card.querySelector('.globe-title').textContent = screen.name;
     const kind = card.querySelector('.globe-tag');
     kind.textContent = kind.dataset.kind = screen.kind;
-    const image = card.querySelector('img');
-    image.addEventListener('load', () => card.style.setProperty('--ratio', image.naturalWidth / image.naturalHeight));
-    card.addEventListener('click', () => choose(i));
+    card.addEventListener('click', () => { location.href = screen.url; });
     return card;
   });
   // The row goes round and round: it has hundreds of empty places, and the cards take the ones nearest to the middle of the screen
@@ -377,6 +377,7 @@ function start() {
 
   // The biggest frame of these proportions, as parts of the canvas
   function frameOf(ratio = 16 / 9) {
+    if (small.matches) return [1, 1];
     const room = canvas.width / canvas.height;
     return [Math.min(1, ratio / room), Math.min(1, room / ratio)];
   }

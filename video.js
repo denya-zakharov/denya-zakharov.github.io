@@ -9,7 +9,7 @@ if (Math.min(screen.width, screen.height) <= 600) document.querySelectorAll('vid
 // and leave after a few seconds, with a tap past the video, or when it scrolls away
 const touch = matchMedia('(hover: none)').matches;
 function hideControls(video) {
-  let timer;
+  let timer, single;
   const hide = () => {
     clearTimeout(timer);
     video.controls = false;
@@ -28,7 +28,12 @@ function hideControls(video) {
   };
   video.addEventListener('click', () => {
     if (video.controls) return later();
-    video.showControls();
+    // Two quick taps enlarge the video (zoom.js), so the controls wait for the second one
+    clearTimeout(single);
+    single = single ? null : setTimeout(() => {
+      single = null;
+      video.showControls();
+    }, 330);
     if (video.paused) video.play().catch(() => {}); // Low Power Mode doesn't let it start by itself
   });
   ['play', 'seeked', 'volumechange'].forEach(name => video.addEventListener(name, () => video.controls && later()));
@@ -114,7 +119,7 @@ if (location.protocol !== 'file:') {
     player.className = 'player';
     player.setAttribute('aria-label', title);
     player.innerHTML = `<iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <div class="player-bar">${closeButton}</div>`;
+      ${closeButton}`;
     const frame = player.querySelector('iframe');
     frame.title = title;
     frame.src = `https://www.youtube-nocookie.com/embed/${query.get('v')}?start=${parseInt(query.get('t'))}&autoplay=1&playsinline=1&rel=0`;

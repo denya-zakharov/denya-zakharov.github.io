@@ -51,10 +51,10 @@ const section = year => `
 
 // The same list in the side menu and in the menu on small screens
 const years = ['2026', '2025', '2024', '2023', 'Earlier'];
-const siteList = `
+const siteList = (first = '') => `
   <nav class="site-nav" aria-label="Projects">
     <ul class="menu-inside">
-      ${years.map(section).join('')}
+      ${first}${years.map(section).join('')}
     </ul>
   </nav>`;
 
@@ -66,7 +66,7 @@ const themeToggle = `
 
 document.getElementById('menu-placeholder').innerHTML = `
   <div class="menu">
-    <div class="menu-scroll">${siteList}</div>
+    <div class="menu-scroll">${siteList()}</div>
     ${themeToggle}
   </div>`;
 
@@ -77,13 +77,21 @@ const closeButton = `
     <img class="icon" src="images/icons/close.svg" alt="">
   </button>`;
 
+// On a wide screen the way home is always next to the menu, on a small one the menu covers it
+const atHome = !here || here === 'index';
+const homeLink = `
+  <li><a class="menu-home" href="index.html"${atHome ? ' aria-current="page"' : ''}>
+    <span><b>Denis Zakharov</b> UX Design Lead</span>
+  </a></li>`;
+
 document.body.insertAdjacentHTML('beforeend', `
   <dialog class="sheet site-sheet" aria-label="Menu">
-    ${siteList}
+    ${siteList(homeLink)}
     ${closeButton}
     <div class="sheet-bar">${themeToggle}</div>
   </dialog>
   <dialog class="sheet chapter-sheet" aria-label="On this page">
+    <div class="chapter-panel"></div>
     ${closeButton}
   </dialog>`);
 
@@ -98,6 +106,11 @@ const openSheet = sheet => {
   sheet.focus({ preventScroll: true });
 };
 menuButton.addEventListener('click', () => openSheet(siteSheet));
+if (atHome) siteSheet.querySelector('.menu-home').addEventListener('click', e => {
+  e.preventDefault(); // already here
+  siteSheet.close();
+  scrollTo({ top: 0 });
+});
 document.querySelectorAll('.sheet').forEach(sheet => sheet.tabIndex = -1);
 document.querySelectorAll('.sheet').forEach(sheet => sheet.addEventListener('click', e => {
   if (e.target === sheet || e.target.closest('.sheet-close, .chapters a')) sheet.close();
@@ -171,6 +184,7 @@ if (headings.length > 1) {
     return a;
   });
   nav.append(...links);
+  nav.style.setProperty('--rows', Math.ceil(links.length / 2)); // for two columns on a phone on its side
 
   // A timeline of the page, like chapters in a video: every chapter is a piece as long as its text.
   // On a wide screen it stands in place of the scrollbar, on a small one it is a thin line at the top
@@ -196,7 +210,7 @@ if (headings.length > 1) {
   });
 
   // One list of chapters: in the bar on a wide screen, in its own sheet on a small one
-  const place = () => (small.matches ? chapterSheet : bar).prepend(nav);
+  const place = () => (small.matches ? chapterSheet.querySelector('.chapter-panel') : bar).prepend(nav);
   small.addEventListener('change', place);
   place();
 
@@ -328,6 +342,34 @@ const shapes = [
   '<path d="M0-14V14M-12.1-7 12.1 7M-12.1 7 12.1-7" stroke="var(--ink)" stroke-width="5"/>',
   '<path d="M-26 0H26" fill="none" stroke="#4d7cff" stroke-width="2.5"/><rect x="-6" y="-6" width="12" height="12" fill="var(--bg)" stroke="#4d7cff" stroke-width="2.5"/><circle cx="-26" r="4.5" fill="#4d7cff"/><circle cx="26" r="4.5" fill="#4d7cff"/>',
 ];
+// They float in the card that leads home from the menu. Place in percent of the card, size in pixels, tilt in degrees,
+// then how far (in percent of itself), how much and how slowly each of them moves
+document.querySelector('.menu-home').insertAdjacentHTML('afterbegin', [
+  [0, 97, 6, 52, 0, -14, 14, 0, 9],
+  [1, 66, 104, 40, -58, 30, -20, 50, 11],
+  [2, 60, -3, 40, -18, -40, 4, 26, 10],
+  [3, 91, 58, 24, 15, 14, -12, 180, 12],
+  [4, 94, 94, 54, -30, -22, -12, 24, 8],
+].map(([i, x, y, size, tilt, dx, dy, turn, time]) => `<svg viewBox="-34 -34 68 68" aria-hidden="true"
+  style="width: ${size}px; left: ${x}%; top: ${y}%; margin: ${-size / 2}px; rotate: ${tilt}deg; --dx: ${dx}%; --dy: ${dy}%; --turn: ${turn}deg; --time: ${time}s">${shapes[i]}</svg>`).join(''));
+
+// What doesn't fit fades out at the edge, and only at the side where there is more of it.
+// The styles get the distance that is left there, up to 64 pixels: --above and --below
+const fades = (el, scroller = el) => {
+  const update = () => {
+    const above = scroller.scrollTop, below = scroller.scrollHeight - scroller.clientHeight - above;
+    el.style.setProperty('--above', Math.max(0, Math.min(64, Math.round(above))));
+    el.style.setProperty('--below', Math.max(0, Math.min(64, Math.round(below))));
+  };
+  (scroller === document.scrollingElement ? window : scroller).addEventListener('scroll', update, { passive: true });
+  const size = new ResizeObserver(update);
+  [scroller, ...el.children, ...el.querySelectorAll('.collapsible-wrapper')].forEach(part => size.observe(part)); // a year opens and closes
+  update();
+};
+document.querySelectorAll('.menu-scroll, .site-sheet .menu-inside, .chapters, .project-wrapper').forEach(el => fades(el));
+const homePage = document.querySelector('.content-wrapper');
+if (homePage) fades(homePage, document.scrollingElement);
+
 // Every visit gets a random shape in the browser tab; the black icon from the page stays if this fails.
 // Left, top and size of the picture, then the turn; the handle is redrawn thicker, or it vanishes at 16px
 const tabIcons = [
