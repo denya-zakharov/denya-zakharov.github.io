@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
   <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
-  <link rel="stylesheet" href="styles.css?v=67023a08">
+  <link rel="stylesheet" href="styles.css?v=0817b14e">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,19 +32,23 @@
       </header>
 
       <div class="project-images" id="project-images">
-        <p>Equalize! was the next event our team launched after <a href="wg-jade-emperor.html">Jade Emperor's Challenge</a>. It was a relaunch, and the first event we did on our own. For us it was a chance to fix the problems we had run into in Jade Emperor's Challenge and to build a system in Figma for all the events on the Fun Event Platform (FEP). We worked on it in 2025, and our relaunch <a href="https://worldoftanks.eu/en/news/general-news/arcade-equalize-june-2026/" target="_blank">ran in June 2026</a>.</p>
+        <p>Equalize! was the first event our small arcade team launched on its own, right after <a href="wg-jade-emperor.html">Jade Emperor’s Challenge</a>. It was a relaunch, so the mode itself hardly changed. What changed was the way we work. Jade Emperor’s Challenge had shown us many problems in the usual way of making events, and I saw a chance to set up our design work differently. During this relaunch we built our first system: one place in Figma for all the events on the Fun Event Platform (FEP). We worked on it in 2025, and our relaunch <a href="https://worldoftanks.eu/en/news/general-news/arcade-equalize-june-2026/" target="_blank">ran in June 2026</a>.</p>
 
-        <p>My work was to suggest this approach and lead the discussions around it, organize the asset packs and write the script for the texts. <a href="https://www.linkedin.com/in/anton-shagin-79215716a/" target="_blank">Anton Shagin</a> and I built the FEP UI Kit together. This freed up some of my time, so I also designed a missions widget, which wasn't in the original plan.</p>
+        <p>The mode plays like Random Battles, the classic World of Tanks mode, but any tank can meet any other. Usually the game only mixes tanks within two tiers of each other. Here they are balanced so that a Tier I tank can face a Tier X one and still have a chance of winning.</p>
+
+        <p>I proposed this approach and led the discussions around it, organized the asset packs and wrote the script for the texts. <a href="https://www.linkedin.com/in/anton-shagin-79215716a/" target="_blank">Anton Shagin</a> and I built the FEP UI Kit together. This freed up some of my time, so I also designed a missions widget, which wasn’t in the original plan.</p>
 
         <h2>Results</h2>
 
-        <h3>What went great</h3>
+        <h3>What went well</h3>
 
-        <p>Equalize! is an established mode: it is funny, and <a href="https://www.reddit.com/r/WorldofTanks/comments/1lb2ldq/lets_be_honest_about_the_equalize_mode/" target="_blank">players like it</a>. But the main result for us is the process. This is where the way our team works with events took shape.</p>
+        <p>Players already knew Equalize! and <a href="https://www.reddit.com/r/WorldofTanks/comments/1lb2ldq/lets_be_honest_about_the_equalize_mode/" target="_blank">liked it</a>. For us the main result is the process: this is where our team worked out how it makes events.</p>
 
         <p data-lock="time">The design took much less time than for the event before it, and uploading the assets became a matter of minutes.</p>
 
-        <p>We didn't move the roadmap for any of this: the asset packs, the texts, the FEP UI Kit and the missions widget were all made during the relaunch itself.</p>
+        <p>We didn’t move the roadmap for any of this: the asset packs, the texts, the FEP UI Kit and the missions widget were all made during the relaunch itself.</p>
+
+        <p>To our advantage, nobody was against it. This type of work was new to us, so we had to decide how to approach it anyway, and the team already trusted me enough to guide that choice. We were also quite isolated from other teams, and the changes were mostly on the design side, so we were free to set up the process the way we wanted. That freedom covered our own work and the way we brought requests to other teams, like monetization, publishing and localization. We also shared what worked for us with the other design team, but changing how they worked wasn’t up to us.</p>
 
         <figure data-lock="results">
           <div class="numbers">
@@ -79,7 +83,7 @@
 
         <h3>What could have been better</h3>
 
-        <p>The event itself left a few questions:</p>
+        <p>The event itself had a few problems:</p>
 
         <ul class="issues">
           <li>Everybody had the same missions, and none of them used the difference between the tiers, which is the whole idea of the mode.</li>
@@ -87,11 +91,19 @@
           <li>For many players it was a repeat without big new features.</li>
         </ul>
 
-        <p>And one in our own system. The resolutions in the FEP UI Kit took a lot of time, and we hardly use them: the old screens don't change, so one size is enough for most of the work. The good part is that old and new screens are documented in the same way. For the next kit I would describe how a screen adapts and draw only the sizes we really need.</p>
+        <p>There was a problem in our own system too. At first we drew every screen of the FEP UI Kit at several resolutions, including the ones already in the game. It took a lot of time, and we hardly use those extra sizes.</p>
+
+        <p>We still draw every size for new elements, because developers and QA need to know how a component adapts to different resolutions. For screens that are already in the game and covered by test cases, I introduced a simpler rule: one size, 1920 px. Showing more than that makes the design document longer and harder to read. If something on an old screen has changed, the designer adds a note about that one place.</p>
 
         <h2>What we had to fix</h2>
 
-        <p>After Jade Emperor's Challenge we had a list of problems. Pictures and texts were ordered by hand and stored in different places. The screens of the platform were in disorder: some were designed and some weren't, and some were drawn but never implemented. We had to go through all of them, redraw them, put them in order and separate what is a part of the platform from what isn't.</p>
+        <p>After Jade Emperor’s Challenge we had a list of problems. Pictures and texts were ordered by hand and stored in different places. The screens of the platform were in disorder: some were designed and some weren’t, and some were drawn but never implemented. We had to go through all of them, redraw them, put them in order and separate what is a part of the platform from what isn’t.</p>
+
+        <p>We had made Jade Emperor’s Challenge together with another team: three designers on the screens outside the battle and two on the battle interface. A large part of the concept and pre-production went into figuring out how the default widgets worked, covering edge cases and checking old documentation. Each of the five designers ended up with their own format of design document. The ideas in them were the same, but it was hard to know where to look, and when someone went on vacation, it was almost impossible for anyone else to step in. Requests for pictures and texts had no single place either. We wrote down what we thought of and sorted out the rest along the way.</p>
+
+        <p>I decided that our team wouldn’t work that way again. We couldn’t fix everything, but we had the skills and resources to solve many of these problems for ourselves. So we did it during the relaunch, instead of running into the same problems in the next event.</p>
+
+        <p>There was a practical reason too. Our team had only two designers, Anton and me, and nobody to ask for help. We also felt that a relaunch like this was a job for two people, not five.</p>
 
         <p>Equalize! was a good candidate because it is straightforward. It was the first event ever released on the platform, <a href="https://worldoftanks.eu/en/news/general-news/arcade-equalize-2025/" target="_blank">in June 2025</a>, and it uses all the elements the platform has. A relaunch is new dates, new pictures and new texts, in production by a certain day, so we could work on the way events are designed.</p>
 
@@ -102,11 +114,11 @@
 
         <h2>Learning the platform</h2>
 
-        <p>The hardest part was the platform itself. The Fun Event Platform is an extension inside the game, isolated from the other modes: it has its own entry points, its own progression, its own battles and its own screens. It also has its own logic, conditions and limits. In the first event we only got to know them. Now we had to understand them fully, so that we could use the platform's own tools and nothing would break.</p>
+        <p>The hardest part was the platform itself. The Fun Event Platform is an extension inside the game, isolated from the other modes: it has its own entry points, its own progression, its own battles and its own screens. It also has its own logic, conditions and limits. In Jade Emperor’s Challenge we only got to know them. Now we had to understand them fully, so that we could use the platform’s own tools and nothing would break.</p>
 
         <p>Besides its own screens, an event on the platform also uses screens that belong to other parts of the game. It is important to know which are which, and sorting them out and agreeing on it with everyone was a big part of the work.</p>
 
-        <p>There was documentation, but its quality was a little questionable. People wrote it by hand and only to an extent, and it wasn't very well structured. AI was not part of our work yet, so we read everything ourselves, asked the people who had worked with the platform, and kept finding new logic in it.</p>
+        <p>The documentation was written by hand, had gaps and wasn’t very well structured. So we read all of it, asked the people who had worked with the platform, and kept finding new logic in it.</p>
 
         <p class="secret" data-lock="secret-c3d2655f" data-about="how rewards work on the platform" data-length="439">[Hidden: how rewards work on the platform]</p>
 
@@ -126,9 +138,9 @@
 
         <h2>Asset packs</h2>
 
-        <p>To launch an event you need an asset pack: all the pictures and texts of the event, in the right formats and folders. The structure of it was worked out together with our frontend developer.</p>
+        <p>To launch an event you need an asset pack: all the pictures and texts of the event, in the right formats and folders. We worked out its structure together with our frontend developer.</p>
 
-        <p>In the first event the pictures were ordered through a table and stored in different places. Now they all live in one Figma file, one page per event, and every layer is named after the path of the file in the game. For a new event you copy the page, change the name of the event in the paths and replace the pictures. Then you select everything, export it and get the right folders with the right files, ready to be uploaded.</p>
+        <p>In Jade Emperor’s Challenge the pictures were ordered through a table and stored in different places. Now they all live in one Figma file, one page per event, and every layer is named after the path of the file in the game. For a new event you copy the page, change the name of the event in the paths and replace the pictures. Then you select everything, export it and get the right folders with the right files, ready to be uploaded.</p>
 
         <figure>
           <span class="secret secret-media" data-lock="secret-5c3f6953" data-about="the asset pack in Figma and in the folder" style="aspect-ratio: 1320 / 534; --blur: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAGCAIAAABFHomwAAAA/UlEQVR42m3JsU7CUBQG4P+cHnpLAZNKjDHEIIMriQyyyJNgwoCD+kw4WJ6DtYALExsYF0MHUdRCBHt7nHTyWz/qdq9arYs0tcwsImHYH41GzA6gqvilRKSqxhhpNs87nc7fDAaDer3eaJyt1xtmAkBEAFQ1l3Nns5m8f3wuXxK/4IKVHedttWpftm9vrvGfXu9ONt/p63a73O1AWiyY9dfOFXl6jqMoqlWP94MgSRLf92snVc8Y183JUTk4rZQza9lxAFQOD+7DfjQcxnGcKfZKJRAIlPfzpWJxPn+U8fiB2bHWep5HTItFPJlMptOpiACwqVUogCzLrLXGmB9O+2lmLcLmAgAAAABJRU5ErkJggg==)">[Hidden: the asset pack in Figma and in the folder]</span>
@@ -141,16 +153,24 @@
 
         <p>We used to order the texts by hand too. Texts in the game are strings: an ID, a value, and a file where they are stored. We collected all the strings of the event in one table in the documentation. For the next event you copy the page, write new values and check them, and leave the IDs alone.</p>
 
-        <p>We even wrote our own parser. It exports the table in the format the developers need, so they simply replace the file, and in JSON for Figma, where the strings become variables connected to the designs.</p>
+        <p>I also wrote a script for the texts. It exports the table in the format the developers need, so they simply replace the file, and in JSON for Figma, where the strings become variables connected to the designs.</p>
 
         <figure>
           <img class="project-image" src="images/event-equalize-strings.webp" width="1488" height="797" alt="Figma variables table with the default strings and the strings of Equalize!" loading="lazy">
           <figcaption>The same strings as variables in Figma: the default values and the ones for Equalize!</figcaption>
         </figure>
 
+        <p>I also set up how we work with the art and copy teams, and kick-offs with them became much faster. Our requests now have a set format, so we only explain what’s different from the last event, discuss the most important pieces, and leave the rest as usual. Uploading takes almost no time either: the files come out of Figma and our documentation already named and sorted, and the developers just drop them into the game’s folder.</p>
+
         <h2>FEP UI Kit</h2>
 
-        <p>The platform already had its own system in the code, but there was nothing like it in design. We knew from <a href="wg-wysiwyg.html">Rich Articles</a> how much easier it is to work with a system, so Anton and I built the FEP UI Kit for the whole platform. We went through all the screens, collected their states in one place and prepared them for every resolution. We also separated what really works in the platform from what the previous team had only planned, and put together a backlog. On the way we figured out how the component systems in the game work. We both made the components, and Anton made more of them.</p>
+        <p>The platform already had its own system in the code, but there was nothing like it in design. We knew from <a href="wg-wysiwyg.html">Rich Articles</a> how much easier it is to work with a system, so Anton and I built the FEP UI Kit for the whole platform. We went through all the screens, collected their states in one place and prepared them for every resolution. We both made the components, and Anton made more of them.</p>
+
+        <p>On the way we figured out how the component systems in the game work. We also separated what really works in the platform from what had only been planned. The team that originally designed the platform had handed it over to us together with their backlog.</p>
+
+        <p>Anton worked out the structure of the kit. He built the mode selector, the reward screens and the notifications, and did most of the research behind them. I built the progression screen with its cards, parts of the lobby, the entry points and the post-battle results.</p>
+
+        <p>We built the kit from what was already in the code. The variables, the string names and the image names existed there, so we studied how the game’s systems and screens worked, brought them into Figma, and matched our names and documents to them. That way, developers didn’t have to build a new system for us.</p>
 
         <figure>
           <img class="project-image" src="images/event-equalize-progression.webp" width="1920" height="1080" alt="Progression screen: four missions at the top and a fan of reward tickets below" loading="lazy">
@@ -162,11 +182,13 @@
           <figcaption>The same screen at four resolutions.</figcaption>
         </figure>
 
-        <p>Now every event is a theme over the same screens. You add them from the library to one file, and two scripts do the rest: Anton's replaces the pictures, mine replaces the texts. If the event follows the template, most of the design is ready at this point.</p>
+        <p>Now every event is a theme over the same screens. You add them from the library to one file, and two scripts do the rest: Anton’s replaces the pictures, mine replaces the texts. If the event follows the template, most of the design is ready at this point.</p>
 
         <h2>The missions widget</h2>
 
-        <p>This widget appeared because I had some free time during the relaunch. The platform had missions, but you couldn't see them in the lobby. The new widget shows them there. The game already had a similar one for Random Battles, so its logic was adapted to events: a state for when everything is completed, a progression reset, two types of tooltips and a layout for four missions.</p>
+        <p>The platform had missions, but you couldn’t see them in the lobby. I designed a widget that shows them there. The game already had a similar one for Random Battles, and we adapted its logic to events: a state for when everything is completed, a progression reset, two types of tooltips and a layout for four missions.</p>
+
+        <p>The missing widget was a known problem. It was already in the backlog when the platform was handed over to us. When we had time for an extra task, we went to that list and picked this one, because it improved the experience for players and made events more consistent with Random Battles. We kept the original widget’s rules and worked within the platform’s limits.</p>
 
         <figure class="figure-small">
           <video aria-label="Animation of the missions widget: points are added, two completed missions get a green check and slide away, and the other two move up" class="project-image" src="video/equalize-missions.mp4" poster="video/equalize-missions.jpg" width="1174" height="880" muted loop playsinline controls preload="none"></video>
@@ -179,13 +201,13 @@
 
         <h2>What we learned</h2>
 
-        <p>We have launched other events on the platform the same way since then, starting with <a href="wg-neon-dash.html">Neon Dash</a>. It works because we did both parts well: in Jade Emperor's Challenge we went through the whole process and found the problems, and in Equalize! we solved them.</p>
+        <p>This was the first time our small team built a system for its own work instead of following the usual approach. It took both events to get there: in Jade Emperor’s Challenge we went through the whole process and found the problems, and in Equalize! we solved many of them. We have launched other events on the platform the same way since then, starting with <a href="wg-neon-dash.html">Neon Dash</a>.</p>
       </div>
     </main>
   </div>
 
   <script src="menu.js?v=e97e3e0d"></script>
-  <script src="zoom.js?v=f376048c"></script>
+  <script src="zoom.js?v=4610f53f"></script>
   <script src="video.js?v=1b9779d7"></script>
   <script src="numbers.js?v=315f45f8"></script>
   <script src="unlock.js?v=2a0f52c8"></script>

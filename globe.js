@@ -27,12 +27,8 @@ const tag = document.querySelector('.globe-tag');
 const caption = document.querySelector('.globe-caption');
 const pause = document.querySelector('.globe-pause');
 const all = document.querySelector('.globe-all');
-document.body.insertAdjacentHTML('beforeend', `
-  <dialog class="sheet case-sheet" aria-label="Cases" tabindex="-1">
-    <div class="case-list"></div>
-    ${closeButton}
-  </dialog>`);
-const sheet = document.querySelector('.case-sheet');
+const cardRow = document.querySelector('.case-row');
+const strip = document.querySelector('.globe-strip');
 const [back, next] = document.querySelectorAll('.globe-step');
 const loading = block.querySelector('.loading');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -142,6 +138,8 @@ function start() {
   // from and to count the cases without end, so the way back from the first one is the last one
   let from = 0, to = 0, t = 1, side = 1, plain = false;
   let elapsed = 0, last = 0, visible = false, paused = still, dirty = true, named = null;
+  let open = false;  // on a small screen: the pictures are a row that moves under the finger
+  let held = false;  // and the finger runs along the strip of all the cases
 
   function upload(picture, source) {
     if (!picture.tex) {
@@ -226,10 +224,24 @@ function start() {
     const shown = [pictureAt(to), t < 1 && pictureAt(from)];
     screens.forEach(({ pictures }) => pictures.forEach(picture => {
       if (!picture.video) return;
-      if (visible && !paused && !sheet.open && shown.includes(picture)) picture.video.play().catch(() => {});
+      if (visible && !paused && !open && shown.includes(picture)) picture.video.play().catch(() => {});
       else picture.video.pause();
     }));
     fetchAround();
+    roll();
+  }
+
+  // Shows a case at once. Its video waits until the finger has stopped, so the ones on the way don't load
+  let settled;
+  function jump(i) {
+    if (i === to) return;
+    from = to = i;
+    t = 1;
+    elapsed = 0;
+    dirty = true;
+    loadStill(pictureAt(to));
+    clearTimeout(settled);
+    settled = setTimeout(play, 200);
   }
 
   function go(step) {
@@ -249,10 +261,12 @@ function start() {
     title.textContent = now.name;
     title.href = now.url;
     tag.textContent = tag.dataset.kind = now.kind;
+    all.setAttribute('aria-valuenow', mod(to, screens.length) + 1);
+    all.setAttribute('aria-valuetext', now.name);
   }
 
   // Nothing moves away from under the keyboard
-  const focused = () => [title, back, next, ...dots].some(el => el.matches(':focus-visible'));
+  const focused = () => [title, back, next, all, ...dots].some(el => el.matches(':focus-visible'));
 
   const dots = screens.map((screen, i) => {
     const dot = document.createElement('button');
@@ -269,31 +283,31 @@ function start() {
   small.addEventListener('change', tame);
   tame();
 
-  // On a small screen the dots are one button. It opens all the cases, and the picture itself flies into its card.
-  // A card opens its case, and the cross brings the picture back
+  // On a small screen the dots are one button. A tap makes the picture smaller, and it becomes a card in a row
+  // that moves under the finger, all inside the same frame. A tap on the card in the middle makes it big again
   const cards = screens.map((screen, i) => {
-    const card = document.createElement('button');
+    const card = document.createElement('div');
     card.className = 'case-card';
-    card.innerHTML = '<span class="case-caption"><span class="globe-title"></span><span class="globe-tag"></span></span><span class="case-picture"><img alt=""></span>';
-    card.picture = card.querySelector('.case-picture');
-    card.querySelector('.globe-title').textContent = screen.name;
-    const kind = card.querySelector('.globe-tag');
-    kind.textContent = kind.dataset.kind = screen.kind;
-    card.addEventListener('click', () => { location.href = screen.url; });
+    card.innerHTML = '<img alt="">';
+    card.addEventListener('click', () => {
+      if (i === near) closeRow();
+      else list.scrollTo({ left: card.place * placeWidth(), behavior: still ? 'instant' : 'smooth' });
+    });
     return card;
   });
-  // The row goes round and round: it has hundreds of empty places, and the cards take the ones nearest to the middle of the screen
+  // The row goes round and round: it has hundreds of empty places, and the cards take the ones nearest to the middle of the frame
   const places = 40 * cards.length;
-  const list = sheet.querySelector('.case-list');
+  const list = cardRow.querySelector('.case-list');
   list.innerHTML = '<i class="case-place"></i>'.repeat(places);
-  const placeWidth = () => list.firstChild.getBoundingClientRect().width; // not a whole number, and it adds up over a hundred places
+  const placeWidth = () => list.firstChild.offsetWidth && parseFloat(getComputedStyle(list.firstChild).width); // not a whole number, and it adds up over a hundred places
   list.append(...cards);
   const film = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true });
-  const frame = document.querySelector('.globe-frame');
-  let near = -1;
+  const CARD = 0.72; // of the frame, the same as in the styles
+  let near = -1, zoom = null;
 
-  // The card in the middle is the biggest, and only it has a video
+  // The card in the middle is the biggest, and it is the current case
   function spread() {
+    if (!open) return;
     const middle = list.scrollLeft / placeWidth();
     let now = 0;
     cards.forEach((card, i) => {
@@ -306,65 +320,183 @@ function start() {
     if (now === near) return;
     near = now;
     film.remove();
-    const picture = pictureAt(cards[near].at);
-    if (!isVideo(picture) || still || paused) return;
-    film.src = picture.video?.src || videoOf(picture);
-    cards[near].picture.firstChild.after(film);
-    film.play().catch(() => {});
+    jump(cards[near].at);
   }
   list.addEventListener('scroll', spread, { passive: true });
 
-  function fly(from, change) {
-    if (!document.startViewTransition || still) return change();
-    document.documentElement.classList.add('flying');
-    from.style.viewTransitionName = 'case';
-    const flight = document.startViewTransition(() => {
-      from.style.viewTransitionName = '';
-      change().style.viewTransitionName = 'case';
-    });
-    flight.finished.finally(() => {
-      document.documentElement.classList.remove('flying');
-      [frame, ...cards.map(card => card.picture)].forEach(el => { el.style.viewTransitionName = ''; });
-    });
+  // Only the card in the middle has a video
+  function roll() {
+    const picture = pictureAt(to);
+    if (!open || paused || still || !isVideo(picture)) return film.pause();
+    if (film.parentNode !== cards[near]) {
+      const time = picture.video?.currentTime || 0;
+      film.src = picture.video?.src || videoOf(picture);
+      film.onloadedmetadata = () => { film.currentTime = time; };
+      cards[near].append(film);
+    }
+    film.play().catch(() => {});
   }
 
-  all.addEventListener('click', () => {
-    if (sheet.open) return;
+  function resizeRow(a, b) {
+    zoom?.cancel();
+    zoom = list.animate({ scale: [a, b] }, { duration: still ? 0 : 350, easing: 'cubic-bezier(0.3, 0, 0.1, 1)', fill: 'forwards' });
+    return zoom;
+  }
+
+  function openRow() {
+    from = to;
+    t = 1;
+    elapsed = 0;
+    render();
+    const now = pictureAt(to).tex && canvas.toDataURL('image/jpeg', 0.9); // the very frame of the video that is on the screen
     const here = mod(to, screens.length);
     cards.forEach((card, i) => {
       card.at = to + i - here;
-      card.picture.firstChild.src = stillOf(pictureAt(card.at));
+      card.firstChild.src = i === here && now || stillOf(pictureAt(card.at));
     });
-    fly(frame, () => {
-      openSheet(sheet);
-      near = -1;
-      list.scrollTo({ left: (places / 2 - places / 2 % cards.length + here) * placeWidth(), behavior: 'instant' });
-      spread();
-      play();
-      return cards[here].picture;
-    });
-  });
-
-  function choose(i) {
-    fly(cards[i].picture, () => {
-      if (cards[i].at !== to) go(cards[i].at - to);
-      t = 1;
-      from = to;
-      name();
-      caption.classList.remove('between');
-      if (pictureAt(to).tex) render();
-      sheet.close();
-      return frame;
-    });
-  }
-  sheet.addEventListener('close', () => {
-    film.pause();
+    cardRow.hidden = false;
+    block.classList.add('choosing');
+    open = true;
+    near = here;
+    film.remove();
+    list.scrollTo({ left: (places / 2 - places / 2 % cards.length + here) * placeWidth(), behavior: 'instant' });
+    spread();
+    resizeRow(1 / CARD, 1);
     play();
+  }
+
+  function closeRow(atOnce) {
+    if (!open) return;
+    pull = null;
+    stopRow();
+    list.scrollTo({ left: cards[near].place * placeWidth(), behavior: 'instant' });
+    spread();
+    // The big picture goes on from the same moment of the video
+    const picture = pictureAt(to);
+    if (film.parentNode === cards[near] && film.readyState > 1) {
+      upload(picture, film);
+      picture.moving = true;
+      if (picture.video) picture.video.currentTime = film.currentTime;
+    }
+    open = false;
+    elapsed = 0;
+    block.classList.remove('choosing');
+    play();
+    const hide = () => { cardRow.hidden = true; };
+    if (atOnce) hide();
+    else resizeRow(1, 1 / CARD).finished.then(hide, () => {});
+  }
+  small.addEventListener('change', () => closeRow(true));
+
+  // A swipe over the big picture or over the dots does what a tap on the dots does, and the row moves with the finger at once.
+  // When the finger is already on the row, the browser scrolls it
+  let pull = null, glide;
+
+  function stopRow() {
+    cancelAnimationFrame(glide);
+    list.style.scrollSnapType = '';
+  }
+
+  function pullRow(x) {
+    if (!pull) {
+      if (!open) openRow();
+      stopRow();
+      list.style.scrollSnapType = 'none';
+      pull = { x, start: list.scrollLeft, place: Math.round(list.scrollLeft / placeWidth()), trail: [] };
+    }
+    list.scrollLeft = pull.start + pull.x - x;
+    pull.trail = [...pull.trail.filter(([, time]) => performance.now() - time < 100), [x, performance.now()]];
+  }
+
+  // The row stops at a card: the nearest one, and after a quick swipe at least the next one
+  function dropRow() {
+    if (!pull) return;
+    const { place, trail } = pull;
+    pull = null;
+    const [x, time] = trail[0], [lastX, lastTime] = trail.at(-1);
+    const fresh = performance.now() - lastTime < 80; // the finger didn't stop before it went up
+    const speed = fresh && lastTime > time ? (x - lastX) / (lastTime - time) : 0; // px in ms
+    const a = list.scrollLeft, wide = placeWidth();
+    let end = Math.round(a / wide + Math.max(-1, Math.min(1, speed * 150 / wide))); // a quick swipe adds one card at most
+    if (end === place && Math.abs(speed) > 0.3) end += Math.sign(speed);
+    const b = end * wide, begin = performance.now();
+    const move = now => {
+      const k = still ? 1 : Math.max(0, Math.min(1, (now - begin) / 350));
+      list.scrollLeft = a + (b - a) * (1 - (1 - k) ** 3);
+      if (k < 1) glide = requestAnimationFrame(move);
+      else stopRow();
+    };
+    glide = requestAnimationFrame(move);
+  }
+  list.addEventListener('pointerdown', stopRow);
+
+  // The row takes its touches itself, the frame under it would turn the page
+  ['pointerdown', 'click'].forEach(type => cardRow.addEventListener(type, e => e.stopPropagation()));
+
+  // Holding the dots brings a strip of all the cases, and the picture follows the finger
+  strip.append(...screens.map(() => Object.assign(new Image(), { alt: '', draggable: false })));
+  let touch = null, timer, slid = false;
+
+  function slide(x) {
+    const { left, width } = all.getBoundingClientRect();
+    const i = Math.max(0, Math.min(screens.length - 1, Math.floor((x - left) / width * screens.length)));
+    jump(to - mod(to, screens.length) + i);
+    [...strip.children].forEach((image, k) => image.classList.toggle('current', k === i));
+  }
+
+  function hold() {
+    clearTimeout(timer);
+    closeRow(true);
+    held = slid = true;
+    [...strip.children].forEach((image, i) => { image.src = stillOf(pictureAt(to - mod(to, screens.length) + i)); });
+    block.classList.add('sliding');
+    slide(touch.x);
+  }
+
+  function release() {
+    clearTimeout(timer);
+    touch = null;
+    dropRow();
+    if (!held) return;
+    held = false;
+    elapsed = 0;
+    block.classList.remove('sliding');
+  }
+
+  all.setAttribute('aria-valuemax', screens.length);
+  all.addEventListener('pointerdown', e => {
+    if (e.button || !e.isPrimary) return;
+    slid = false;
+    touch = { x: e.clientX, from: e.clientX };
+    all.setPointerCapture(e.pointerId);
+    timer = setTimeout(hold, 300);
   });
-  sheet.addEventListener('click', e => {
-    if (e.target !== sheet && !e.target.closest('.sheet-close')) return;
-    if (cards[near]?.at === to) choose(near); // the picture goes back the way it came
-    else sheet.close();
+  all.addEventListener('pointermove', e => {
+    if (!touch) return;
+    touch.x = e.clientX;
+    if (held) slide(touch.x);
+    else if (pull || Math.abs(touch.x - touch.from) > 8) {
+      clearTimeout(timer);
+      slid = true;
+      pullRow(touch.x);
+    }
+  });
+  all.addEventListener('pointerup', release);
+  all.addEventListener('pointercancel', release);
+  all.addEventListener('touchmove', e => held && e.cancelable && e.preventDefault(), { passive: false }); // the page stays where it is
+  all.addEventListener('contextmenu', e => e.preventDefault());
+  all.addEventListener('click', e => {
+    if (slid && e.detail) return;
+    if (open) closeRow();
+    else openRow();
+  });
+  all.addEventListener('keydown', e => {
+    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (e.key === 'Escape') closeRow();
+    if (!step) return;
+    e.preventDefault();
+    closeRow(true);
+    go(step);
   });
 
   // Stops everything: the time of the case, its video and the shapes behind it
@@ -392,7 +524,7 @@ function start() {
     // While one case replaces the other, the frame grows from the shape of the first into the shape of the second
     const first = frameOf(before), second = frameOf(after);
     const [w, h] = first.map((size, i) => size + (second[i] - size) * eased);
-    stage.style.clipPath = `inset(${(50 - h * 50).toFixed(3)}% ${(50 - w * 50).toFixed(3)}% round 6px)`;
+    stage.style.clipPath = `inset(${(50 - h * 50).toFixed(3)}% ${(50 - w * 50).toFixed(3)}% round 8px)`;
     // The name stands halfway between the top of the block and the top of the picture
     caption.style.setProperty('--picture-top', `${stage.offsetTop + stage.clientHeight * (1 - h) / 2}px`);
     if (!b) return;
@@ -428,7 +560,7 @@ function start() {
 
     const here = pictureAt(to), after = pictureAt(to + 1);
     const waiting = !here.tex && !here.failed;
-    loading.hidden = !waiting;
+    loading.hidden = !waiting || open;
 
     if (t < 1 && !waiting) {
       t = Math.min(1, t + dt / (plain ? SLIDE : TURN));
@@ -439,7 +571,7 @@ function start() {
         if (gone.video && gone !== here && (small.matches || caseAt(from).pictures.length === 1)) gone.video.currentTime = 0;
         play();
       }
-    } else if (!paused && !sheet.open && !waiting && !focused()) {
+    } else if (!paused && !open && !held && !waiting && !focused()) {
       elapsed += dt;
       if (elapsed > HOLD && (after.tex || after.failed)) go(1);
     }
@@ -451,7 +583,7 @@ function start() {
 
     const current = mod(to, screens.length);
     dots.forEach((dot, i) => dot.toggleAttribute('aria-current', i === current));
-    dots[current].style.setProperty('--full', Math.min(1, elapsed / HOLD)); // the stick is full when it is time for the next case
+    dots[current].style.setProperty('--full', open || held ? 1 : Math.min(1, elapsed / HOLD)); // the stick is full when it is time for the next case
 
     [here, t < 1 && pictureAt(from)].forEach(picture => {
       if (!picture?.fresh) return;
@@ -470,12 +602,17 @@ function start() {
     if (!press) return;
     const x = e.clientX - press[0], y = e.clientY - press[1];
     moved = Math.abs(x) > Math.abs(y) ? x : y;
+    if (small.matches && (pull || Math.abs(x) > 8 && moved === x)) pullRow(e.clientX);
   });
   addEventListener('pointerup', () => {
-    if (press && Math.abs(moved) > 24) go((moved > 0) === !small.matches ? 1 : -1); // the new case follows the hand
+    if (press && small.matches) dropRow();
+    else if (press && Math.abs(moved) > 24) go(moved > 0 ? 1 : -1); // the new case follows the hand
     press = null;
   });
-  addEventListener('pointercancel', () => { press = null; });
+  addEventListener('pointercancel', () => {
+    if (press) dropRow();
+    press = null;
+  });
   stage.addEventListener('click', () => {
     if (Math.abs(moved) < 7) location.href = caseAt(to).url;
   });

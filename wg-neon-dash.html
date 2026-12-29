@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
   <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
-  <link rel="stylesheet" href="styles.css?v=67023a08">
+  <link rel="stylesheet" href="styles.css?v=0817b14e">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,7 +33,7 @@
 
       <div class="project-images" id="project-images">
         <section class="summary" aria-label="Summary">
-          <p>Neon Dash is a race with 30 tanks. Players ram each other, jump over gaps and fire impulse shells on the way to the finish. There is nothing to earn or lose in battle. The event <a href="https://worldoftanks.eu/en/news/general-news/arcade-neon-dash-october-2026/" target="_blank">ran in October 2026</a> and was our second full relaunch on the Fun Event Platform (FEP), after <a href="wg-equalize.html">Equalize!</a></p>
+          <p>Neon Dash is a race with 30 tanks. Players ram each other, jump over gaps and fire impulse shells on the way to the finish. There is nothing to earn or lose in battle. The event <a href="https://worldoftanks.eu/en/news/general-news/arcade-neon-dash-october-2026/" target="_blank">ran in October 2026</a> and was our second full relaunch on the Fun Event Platform (FEP), after <a href="wg-equalize.html">Equalize!</a>.</p>
           <p>I prepared the copy and asset pack images, commissioned art edits, and checked the final result in-game. <a href="https://www.linkedin.com/in/anton-shagin-79215716a/" target="_blank">Anton Shagin</a> and I assembled the Figma screens used to build QA test cases. I also worked on a battle interface for the first time, including the new Return to Checkpoint ability. This project also proved that our Figma system for FEP events worked, saving us time for quality-of-life improvements.</p>
         </section>
 
@@ -75,6 +75,10 @@
 
         <p>We made the return easier to find by turning it into a visible ability with its own button: Return to Checkpoint.</p>
 
+        <p>The scope list only said that players needed a clearer way to return. It didn’t say what that should be. I suggested making it an ability, like the others in the race panel, and worked out its states, its timer and how it should look.</p>
+
+        <p>We considered two other ideas. The first was to return stuck players automatically, but the engine can’t tell whether a tank is stuck, and because of the way the game’s physics work, teaching it to would have taken too much work. The second was a hint. The game already showed a message at the start of the battle saying which key to press, and players ignored it. For one playtest, we made it appear more often. It turned out to be annoying, and the game had no reliable way to know when to show or hide it. So we left the decision to the player and made the return an ability of the mode.</p>
+
         <figure class="figure-small">
           <video aria-label="The ability panel during a race: four buttons with the keys 1, 2, 3 and J. The player presses J, the button turns green and counts down" class="project-image" src="video/neon-dash-panel.mp4" poster="video/neon-dash-panel.jpg" width="560" height="210" muted loop playsinline controls preload="none"></video>
           <figcaption>The race panel shows impulse shells, dash, shield and the new Return to Checkpoint button on J. From a video by <a href="https://www.youtube.com/watch?v=_m97O2Iy7Q4" target="_blank">Emu_</a>.</figcaption>
@@ -87,7 +91,7 @@
           <figcaption>The timer counts down to the return.</figcaption>
         </figure>
 
-        <p>The return takes seven seconds. That delay is part of the ability’s game balance.</p>
+        <p>The delay is part of the ability’s game balance.</p>
 
         <p>The battle interface was new territory for me. Before working on the button, we had to understand how the existing panel worked: the types of abilities, their states, how key prompts appeared and which images were used in battle. Then we designed the new button’s states and visuals.</p>
 
@@ -96,6 +100,8 @@
         <p>Battle UI also comes with tight performance constraints. The panel uses PNG images loaded once, so the button had to work within a simple, layered visual system and restrained animation.</p>
 
         <p>We didn’t have a dedicated artist for the icon, so we used a simple white symbol beside the painted icons. In tests, players noticed and used the button.</p>
+
+        <p>The event was planned as a simple relaunch, so no art was booked for a new icon. We finished the main work quickly, and that freed up time for the ability, but artists have to be booked in advance, so we made the icon ourselves. We exported it with a custom Figma plugin we had written, which compresses images so that the engine shows them without artifacts. An icon painted in the same style as the others would have been better, but this one was enough to test the idea. It worked, so we plan to have a painted icon for the next launch.</p>
 
         <p>The ability also got its own slide, with new art and copy, in the help screen that opens with F1.</p>
 
@@ -116,9 +122,11 @@
 
         <p>We designed the ability to help players recover when they got stuck. This speedrunner used it to optimize a run instead—not what we had in mind, but a good example of how a player can make a feature their own.</p>
 
+        <p>Finding loopholes is what speedrunning is about, so we don’t see this as a flaw. The ability still does its job: it helps players who get stuck and doesn’t get in anyone else’s way. Speedrunners got a new trick on top of that.</p>
+
         <h2>Built from ready parts</h2>
 
-        <p>We made <a href="wg-jade-emperor.html">Jade Emperor’s Challenge</a> by hand. For <a href="wg-equalize.html">Equalize!</a>, we built a Figma design system for events on the Fun Event Platform. In Neon Dash, we reused that system to assemble the screens outside battle.</p>
+        <p>We made <a href="wg-jade-emperor.html">Jade Emperor’s Challenge</a> by hand. For Equalize!, we built a Figma design system for events on the Fun Event Platform. In Neon Dash, we reused that system to assemble the screens outside battle.</p>
 
         <p>The system covered the design work, not the platform itself, which had been developed before us. It brought together the Figma components, asset packs and text workflow. We kept the same folder structure and naming for the new images, copied the strings document and exported the updated text to both the game and Figma. The screens used components from the FEP UI Kit, with scripts to swap in the new images and copy.</p>
 
@@ -146,7 +154,7 @@
   </div>
 
   <script src="menu.js?v=e97e3e0d"></script>
-  <script src="zoom.js?v=f376048c"></script>
+  <script src="zoom.js?v=4610f53f"></script>
   <script src="video.js?v=1b9779d7"></script>
   <script src="numbers.js?v=315f45f8"></script>
   <script src="unlock.js?v=2a0f52c8"></script>

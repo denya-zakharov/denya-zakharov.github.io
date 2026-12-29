@@ -67,7 +67,7 @@
     if (!isVideo) {
       image.src = picture.currentSrc || picture.src;
       // The grid of small pictures loads small copies
-      const large = image.src.replace('/preview/640x640/', '/preview/1600x1600/');
+      const large = image.src.replace(/images\/letters\/(?!large\/)/, 'images/letters/large/');
       if (large !== image.src) Object.assign(new Image(), { src: large, onload() { image.src = large; } });
     }
 

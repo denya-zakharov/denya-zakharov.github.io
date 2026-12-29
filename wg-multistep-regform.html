@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
   <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
-  <link rel="stylesheet" href="styles.css?v=67023a08">
+  <link rel="stylesheet" href="styles.css?v=0817b14e">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -78,15 +78,15 @@
         <p>There were two main requirements: keep the fields and their backend logic mostly the same, and turn the form into a step-by-step process instead of showing everything on a single screen. Other multiplayer games were moving in the same direction, and we believed it would make registration easier and more inviting for new players.</p>
 
         <figure>
-          <img class="project-image" src="https://ucarecdn.com/8ab79a1e-3b1f-4b67-836a-f755b888b27b/-/format/auto/-/quality/smart/" width="3840" height="2160" alt="The old single-screen registration form next to the first screens of the new one" loading="lazy">
+          <img class="project-image" src="images/registration-before-after.webp" width="3840" height="2160" alt="The old single-screen registration form next to the first screens of the new one" loading="lazy">
           <figcaption>Before: everything on one screen (left). After: one step at a time (right).</figcaption>
         </figure>
 
         <p>Both forms are still live, so you can open them and click through. Press "Play Now on PC" to get to the form:</p>
 
         <ul class="project-list">
-          <li class="project-list-item">The new one, step by step: <a href="https://join.worldoftanks.eu/1722259982/en_eu/" target="_blank">Europe</a>, <a href="https://join.worldoftanks.com/1722259982/" target="_blank">North America</a> and <a href="https://join.worldoftanks.asia/1722259982/" target="_blank">Asia</a>.</li>
-          <li class="project-list-item">The old one, on a single screen: <a href="https://join.worldoftanks.eu/1701683315/en_eu/" target="_blank">Europe</a>.</li>
+          <li class="project-list-item"><b>The new one, step by step:</b> <a href="https://join.worldoftanks.eu/1722259982/en_eu/" target="_blank">Europe</a>, <a href="https://join.worldoftanks.com/1722259982/" target="_blank">North America</a> and <a href="https://join.worldoftanks.asia/1722259982/" target="_blank">Asia</a>.</li>
+          <li class="project-list-item"><b>The old one, on a single screen:</b> <a href="https://join.worldoftanks.eu/1701683315/en_eu/" target="_blank">Europe</a>.</li>
         </ul>
 
         <h2>The email flow</h2>
@@ -96,7 +96,7 @@
         <p>The idea was pretty straightforward: break the form into steps and keep them to a minimum, while still collecting all the necessary data.</p>
 
         <figure>
-          <img class="project-image" src="https://ucarecdn.com/7bec7173-c4d3-4d53-90bc-4883b59fb1b1/-/format/auto/-/quality/smart/" width="3840" height="2332" alt="Two flow diagrams of registration, from the landing page to downloading the game" loading="lazy">
+          <img class="project-image" src="images/registration-flows.webp" width="3840" height="2332" alt="Two flow diagrams of registration, from the landing page to downloading the game" loading="lazy">
           <figcaption>The email flow before (top) and after (bottom): one long form became four short steps.</figcaption>
         </figure>
 
@@ -105,7 +105,7 @@
         <p>The components are based on the existing World of Tanks styles. We took a classic approach to the fields: the label always stays at the top, so you can always see what is required from you.</p>
 
         <figure>
-          <img class="project-image" src="https://ucarecdn.com/2f73171f-a7fa-4705-a9a4-8be1e1e2e8e2/-/format/auto/-/quality/smart/" width="3840" height="2064" alt="Component sheet of the registration form" loading="lazy">
+          <img class="project-image" src="images/registration-components.webp" width="3840" height="2064" alt="Component sheet of the registration form" loading="lazy">
           <figcaption>Form components: fields in every state, buttons, progress bar, hints and the dog tags.</figcaption>
         </figure>
 
@@ -114,7 +114,7 @@
         <p>A lot of time and effort went into covering all the possible flows. They depend on the player's location and age, and on the validation issues that can come up on both the front end and the back end. And since the form is now split into steps, it was crucial to let people go back and change what they had already entered.</p>
 
         <figure>
-          <img class="project-image" src="https://ucarecdn.com/2302a7ab-a27c-490a-aaf4-3bb16c39404a/-/format/auto/-/quality/smart/" width="3840" height="5870" alt="Six rows of registration screens, each ending with an Account Created screen with dog tags" loading="lazy">
+          <img class="project-image" src="images/registration-screens.webp" width="3840" height="5870" alt="Six rows of registration screens, each ending with an Account Created screen with dog tags" loading="lazy">
           <figcaption>Six scenarios: from the default one to captcha, a taken nickname and countries with laws for minors.</figcaption>
         </figure>
 
@@ -127,7 +127,7 @@
         <p>Every step is validated on both the front end and the back end, so the form can show right away whether everything is going well. Something can go wrong at any stage, and this is where the components and field states we had prepared earlier came in handy.</p>
 
         <figure>
-          <img class="project-image" src="https://ucarecdn.com/7f7645ba-ddee-4680-b017-859c87213220/-/format/auto/-/quality/smart/" width="3840" height="2946" alt="Eight registration screens with highlighted errors and system messages" loading="lazy">
+          <img class="project-image" src="images/registration-errors.webp" width="3840" height="2946" alt="Eight registration screens with highlighted errors and system messages" loading="lazy">
           <figcaption>Errors at each step, plus captcha and switching to your region.</figcaption>
         </figure>
 
@@ -141,7 +141,7 @@
   </div>
 
   <script src="menu.js?v=e97e3e0d"></script>
-  <script src="zoom.js?v=f376048c"></script>
+  <script src="zoom.js?v=4610f53f"></script>
   <script src="video.js?v=1b9779d7"></script>
   <script src="numbers.js?v=315f45f8"></script>
   <script src="unlock.js?v=2a0f52c8"></script>

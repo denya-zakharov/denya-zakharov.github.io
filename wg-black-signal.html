@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
   <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
-  <link rel="stylesheet" href="styles.css?v=67023a08">
+  <link rel="stylesheet" href="styles.css?v=0817b14e">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,10 +33,12 @@
 
       <div class="project-images" id="project-images">
         <section class="summary" aria-label="Summary">
-          <p>Black Signal was a new World of Tanks mode that <a href="https://worldoftanks.eu/en/news/general-news/black-signal-november-2026/" target="_blank">ran in November 2026</a>. I designed everything players see in battle, from the score panel to the respawn screen. The central challenge was making the state of four antennas legible across five interface surfaces without overwhelming players. Splitting the information gave each surface a clear job, but also made some states harder to understand. This case study looks at that trade-off, what worked, and what I’d do differently.</p>
-          <p>Two teams of seven fight over four antennas. Each antenna earns points for the team that holds it, and the first team to reach 2,500 points wins. Respawns are unlimited: when a player is destroyed, they return to battle in another Tier X tank from their garage.</p>
-          <p>I joined the project midway through concept development, after <a href="https://www.linkedin.com/in/evgenyprymak/" target="_blank">Evgeny Prymak</a> had established the concept and the UI’s core direction. I led pre-production for the in-battle experience: designing its interface, presenting it for final approval, and bringing it into the game. <a href="https://www.linkedin.com/in/anton-shagin-79215716a/" target="_blank">Anton Shagin</a> designed the out-of-battle screens.</p>
+          <p>Black Signal was a new World of Tanks mode that <a href="https://worldoftanks.eu/en/news/general-news/black-signal-november-2026/" target="_blank">ran in November 2026</a>. I designed the in-battle interface, from the score panel to the respawn screen.</p>
+          <p>The main challenge was making the state of four antennas legible across four interface surfaces without overwhelming players. Splitting the information gave each surface a clear job, but also made some states harder to understand. This case study looks at that trade-off, what worked, and what I’d do differently.</p>
+          <p>The mode in a nutshell: two teams of seven fight over four antennas. Each antenna earns points for the team that holds it, and the first team to reach 2,500 points wins. Respawns are unlimited: when destroyed, players return to battle in another Tier X tank from their garage.</p>
         </section>
+
+        <p>I joined the project midway through concept development, after <a href="https://www.linkedin.com/in/evgenyprymak/" target="_blank">Evgeny Prymak</a> had established the concept and the UI’s core direction. I led pre-production for the in-battle experience: designing its interface, presenting it for final approval, and bringing it into the game. <a href="https://www.linkedin.com/in/anton-shagin-79215716a/" target="_blank">Anton Shagin</a> designed the out-of-battle meta screens.</p>
 
         <h2>Results</h2>
 
@@ -44,9 +46,7 @@
 
         <p>Players liked the fast-paced battles, simple rules, the ability to switch tanks, and the choice of where to respawn. The interface’s job was to make the rules clear without interrupting the battle. Players found the objective clear and the battles easy to follow; I believe the interface helped.</p>
 
-        <p>Some of that clarity came from our internal playtests. Playtesters wanted to see how points were being added and which team was pulling ahead, so we added the upcoming points—+10 or +20—next to the score.</p>
-
-        <p>Content creators had mixed opinions about the mode. Orzanel titled their video <a href="https://www.youtube.com/watch?v=-FJp6JPJu_E" target="_blank">“What Onslaught Should Be.”</a> Onslaught is World of Tanks’ competitive seven-on-seven mode, so that was high praise. QuickyBaby asked <a href="https://www.youtube.com/watch?v=XwlhYlS82oo" target="_blank">whether Black Signal was the future of the game</a>, but quickly got bored with it. The reactions were mixed, but the mode clearly sparked discussion.</p>
+        <p>Content creators had mixed opinions about the mode. Orzanel titled their video <a href="https://www.youtube.com/watch?v=-FJp6JPJu_E" target="_blank">“What Onslaught Should Be.”</a> Onslaught is World of Tanks’ competitive seven-on-seven mode, so that was high praise. QuickyBaby asked <a href="https://www.youtube.com/watch?v=XwlhYlS82oo" target="_blank">whether Black Signal was the future of the game</a>, but quickly got bored with it. The contrast showed that the mode sparked discussion in the community but definitely needed more polish.</p>
 
         <figure data-lock="players">
           <div class="numbers">
@@ -61,7 +61,7 @@
               </div>
             </dl>
           </div>
-          <figcaption>During the event, November 2026.</figcaption>
+          <figcaption>Participation during the event, November 2026.</figcaption>
         </figure>
 
         <p class="secret" data-lock="results" data-about="what players thought of the event" data-length="330">[Hidden: what players thought of the event]</p>
@@ -73,49 +73,53 @@
 
         <h3>What could have gone better</h3>
 
-        <p>After launch, we saw what didn’t work. I put together this list based on what players wrote on Reddit and other public channels:</p>
+        <p>After launch, I collected UX-related issues players raised on Reddit and other public channels:</p>
 
         <ul class="issues">
-          <li>Although the states weren’t identical, the visual difference between an antenna being captured by the enemy and becoming neutral was negligible.</li>
-          <li>It wasn’t clear which actions earned blue personal points in battle.</li>
-          <li>The mission timer showed one time in the tooltip and another in the lobby (a bug).</li>
-          <li>The tank list on the respawn screen showed only one row, making it hard to choose a tank in time if you had too many tanks in your garage.</li>
-          <li>Players couldn’t mark an antenna for their team by aiming at it, as they could with bases.</li>
-          <li>A small icon next to an enemy vehicle marker was the only sign that the tank was protected by a shield after respawning, so enemies wasted shells on it.</li>
+          <li>An antenna being captured by the enemy looked almost the same as one becoming neutral.</li>
+          <li>It wasn’t clear which actions earned personal points.</li>
+          <li>The mission timer showed one time in the tooltip and another in the lobby. This was a bug.</li>
+          <li>The tank list on the respawn screen showed only one row, making it hard to choose a tank in time if you had many tanks in your garage.</li>
+          <li>Players couldn’t mark an antenna for their team by aiming at it. They could only communicate via the minimap.</li>
+          <li>A small icon next to an enemy tank’s marker was the only sign that it was protected by a respawn shield, so enemies wasted shells on it.</li>
           <li>There was no color-blind mode support.</li>
-          <li>Zone borders were hard to see on some maps, and the minimap could show a player at the edge as outside the zone even when they were inside it.</li>
-          <li>An enemy at the edge of the zone stopped the entire capture. That’s how the mode works, but the map UI and its unclear zone boundaries made it look like a mistake.</li>
+          <li>Zone borders were hard to see on some maps. The minimap could also show a player at the edge as outside the zone even when they were inside it.</li>
+          <li>An enemy at the edge of a zone stopped the entire capture. That’s how the mode works, but unclear zone boundaries made it look like a mistake.</li>
         </ul>
+
+        <p>Some of these came from the limits of time and scope: the single row of tanks, the small shield icon, no way to mark an antenna by aiming at it, and personal points shown without a reason. We had to choose the cheaper option for the first release and move the rest to the backlog. The notes below explain each choice.</p>
 
         <h2>A brand-new mode</h2>
 
-        <p><a href="wg-equalize.html">Equalize!</a> and <a href="wg-neon-dash.html">Neon Dash</a> were relaunches of existing modes, so they didn’t generate much feedback or discussion; the changes were less dramatic. Black Signal was a major new event with gameplay built from scratch, so there was a lot to explore: depth, mistakes, wins, and losses.</p>
+        <p><a href="wg-equalize.html">Equalize!</a> and <a href="wg-neon-dash.html">Neon Dash</a> relaunched existing modes, so their changes were less dramatic. Black Signal was a major new event with gameplay built from scratch, which gave us more to explore: new systems, mistakes, wins, and trade-offs.</p>
 
-        <p>Every new event has its own battle mechanics, so it usually needs a bespoke in-battle interface. Black Signal was no exception. The core scope included:</p>
+        <p>Every event has its own battle mechanics, so it usually needs its own in-battle interface. For Black Signal, that meant adding:</p>
 
         <ul class="issues">
           <li>a score panel</li>
           <li>zone markers</li>
           <li>an updated minimap</li>
-          <li>a way to show personal points earned</li>
+          <li>a way to show personal points</li>
           <li>a unique respawn screen</li>
           <li>and more</li>
         </ul>
 
         <figure>
           <img class="project-image" src="images/black-signal-overview.webp" width="2200" height="1300" alt="Battle screen with labels: score panel, bases panel, capturing indicator, 3D marker, personal score points, healing notification, antennas on the minimap" loading="lazy">
-          <figcaption>The design of the battle screen with everything we added for the mode.</figcaption>
+          <figcaption>The battle screen with everything we added for the mode.</figcaption>
         </figure>
 
-        <p>The World of Tanks in-battle interface is built on older technology than the out-of-battle screens, and that was our main constraint. New elements had to fit alongside the old ones, so Black Signal’s in-battle interface looked more classic than its out-of-battle screens. Performance also limited what we could do.</p>
+        <p>The World of Tanks in-battle interface runs on older technology than the out-of-battle screens, and that was our main constraint. New elements had to work alongside it, so Black Signal’s in-battle interface looked more classic than its out-of-battle screens. Performance also limited what we could do.</p>
+
+        <p>The approved design had to be adapted to these limits. I went through every case again and rebuilt the minimap and the antenna markers from scratch.</p>
 
         <p class="secret" data-lock="tech" data-about="what the battle interface is made of" data-length="330">[Hidden: what the battle interface is made of]</p>
 
         <h2>Outside the battle</h2>
 
-        <p>Anton put a lot of work into these screens. He drew on much of what we had made for Equalize! on the Fun Event Platform, the part of the game built for temporary modes. Black Signal didn’t use that platform, so it was a useful exercise in building a custom event without relying on its frameworks.</p>
+        <p>Anton drew on much of what we had made for Equalize! on the Fun Event Platform, the part of the game built for temporary modes. Black Signal didn’t use that platform, but the framework we had already established for other events helped us avoid getting bogged down in edge cases and surprises, since most of the critical screens were already covered.</p>
 
-        <p>The event also has its own currency outside battle: Data Packets. The idea came directly from <a href="wg-jade-emperor.html">Jade Emperor’s Challenge</a>, where a similar meta-currency, Jades, proved more engaging than plain points. Black Signal was the second event to use this approach, and event currencies have since become one of our regular tools. We’ve established this direction for lore-rich meta events.</p>
+        <p>The event also had its own currency outside battle: Data Packets. The idea came directly from <a href="wg-jade-emperor.html">Jade Emperor’s Challenge</a>, where the currency was called Jades. We used this approach for the second time in Black Signal, and event currencies have since become one of our regular tools for lore-rich meta events.</p>
 
         <figure>
           <img class="project-image" src="images/black-signal-welcome.webp" width="1920" height="1080" alt="Welcome screen of Black Signal: tanks in the mountains next to a huge antenna, and three short texts about the event" loading="lazy">
@@ -132,23 +136,27 @@
 
         <h2>Four antennas</h2>
 
-        <p>The whole mode is about the antennas, so players always need to know who holds each one and what’s happening there. I remember us deciding to split the information across different parts of the interface, giving each one a distinct job:</p>
+        <p>The whole mode is about the antennas, so players always need to know who holds each one and what’s happening there. We split that information across different parts of the interface, giving each one a distinct job:</p>
 
         <ul class="issues">
           <li><b>The panel under the score</b> shows which antennas are earning points and for which team.</li>
           <li><b>The minimap</b> shows the situation on the battlefield and helps players plan where to go next.</li>
           <li><b>The player lists</b> at the sides show what’s happening at the antennas, player by player.</li>
-          <li><b>The marker over the antenna</b> moves with the view and tells players the most about its state.</li>
+          <li><b>The marker over each antenna</b> follows it on screen and tells players about its state.</li>
           <li><b>The capture indicator</b> appears in the center of the screen when a player is in the zone.</li>
         </ul>
 
-        <p>That was the logic behind the approach. It has both benefits and drawbacks: each part stays simple because it answers one question. But the same circular marker with a letter means something slightly different in each place, and the interface doesn’t explain those differences. Players have to learn what each version of the circle does and doesn’t show. I might expect to see the progress of capturing Point A, remember seeing it at the top of the screen, or mistake the team’s overall progress for capture progress. Then I realize that this element only shows that something is happening at that point—not exactly what—because the designers didn’t want to overwhelm me with extra information.</p>
+        <p>That was the original list of interface areas. Later, the player lists at the sides didn’t make it into the production scope, so we cut them and ended up with four areas.</p>
+
+        <p>Splitting the antenna information across different parts of the screen had both benefits and drawbacks. Each part stayed simple because it answered one question. But the same circular marker with a letter meant slightly different things in different places, and the interface didn’t explain those differences clearly enough.</p>
+
+        <p>Players had to learn what each version showed—and what it left out. They might look for capture progress in the score panel or mistake the team’s overall progress for capture progress. In fact, the marker only showed that something was happening at an antenna, not exactly what. We wanted to avoid overwhelming players, but left too much for them to infer.</p>
 
         <p>Most of the trade-offs below come from this choice.</p>
 
-        <p>An antenna can be neutral, ours, or the enemy’s. A neutral antenna gives points to nobody, even when it is partly captured. An enemy antenna has to be made neutral first and only then captured. So the antennas differ in how much they matter and how hard they are to take, and the interface doesn’t make this clear enough.</p>
+        <p>An antenna can be neutral, ours, or the enemy’s. A neutral antenna gives points to nobody, even when it is partly captured. An enemy antenna has to be made neutral first and only then captured. The antennas differ in how much they matter and how hard they are to take, and the interface doesn’t make that clear enough either. To be fair, there is a visual difference in those states, but it should have been a lot clearer.</p>
 
-        <p>Captures and contested zones create a lot of states, and each one is represented in all five places.</p>
+        <p>Captures and contested zones create many states, and most of them appear in several parts of the interface at once.</p>
 
         <figure>
           <img class="project-image" src="images/black-signal-states.webp" width="1970" height="1144" alt="A table with the states of an antenna: neutral, ours and the enemy's, for the panel, the capturing indicator, the marker, the minimap and the player lists" loading="lazy">
@@ -157,7 +165,9 @@
 
         <h3>The marker</h3>
 
-        <p>When players enter the zone, the marker moves to the center of the screen and shows capture progress. It needs to catch the eye when something changes while remaining easy to read in the middle of a battle.</p>
+        <p>When a player enters the zone, the marker moves to the center of the screen and shows capture progress. It needs to catch the eye when something changes while remaining easy to read in the middle of a battle.</p>
+
+        <p>In the original concept, the capture indicator in the center was a separate element that duplicated the marker. I suggested using the marker itself, and worked out the rules for when it moves, disappears and comes back, including when the antenna is off-screen.</p>
 
         <figure>
           <video aria-label="Score panel at the top of the screen: the marker of antenna C fills with green, and the team starts to get points" class="project-image" src="video/black-signal-antenna.mp4" poster="video/black-signal-antenna.jpg" width="800" height="204" muted loop playsinline controls preload="none"></video>
@@ -172,7 +182,7 @@
 
         <p>On the minimap, players see all four antennas alongside everything else happening on the battlefield. The game already gives them two ways to communicate with the team: left-clicking marks the antenna they’re heading to, while right-clicking asks teammates to go there. Each signal has its own animation and frame, so the antenna’s small circle had to leave room for all of them.</p>
 
-        <figure class="figure-small" style="max-width: 410px">
+        <figure class="figure-small" style="max-width: 408px">
           <video aria-label="Minimap: antennas change their state, an ally marks a place next to antenna D" class="project-image" src="video/black-signal-minimap.mp4" poster="video/black-signal-minimap.jpg" width="820" height="820" muted loop playsinline controls preload="none"></video>
           <figcaption>An ally marks a place next to antenna D, while the team is losing B. From a video by <a href="https://www.youtube.com/watch?v=kePUhX6PDiI" target="_blank">Emu_</a>.</figcaption>
         </figure>
@@ -181,18 +191,24 @@
 
         <p>The game also has a radial menu for telling the team where you are going. A version of it for this mode didn’t make it into the scope.</p>
 
+        <p>The same happened to marking an antenna by aiming at it. Players expect it, because that’s how they point things out in the 3D world in the rest of the game, and we had designs for it. There wasn’t enough time to build it, and only clicks on the minimap made it into the must-have scope.</p>
+
         <h2>Points</h2>
 
-        <p>The first team to reach 2,500 points wins. The more antennas a team holds, the faster its score grows.</p>
+        <p>The more antennas a team holds, the faster its score grows.</p>
 
         <figure>
           <video aria-label="Score panel at the end of a battle: the team gets the last 50 points, reaches 2,500 and wins" class="project-image" src="video/black-signal-victory.mp4" poster="video/black-signal-victory.jpg" width="1600" height="534" muted loop playsinline controls preload="none"></video>
-          <figcaption>The final 50 points come in, and the team wins 2,500 to 2,420. From a video by <a href="https://www.youtube.com/watch?v=kePUhX6PDiI" target="_blank">Emu_</a>.</figcaption>
+          <figcaption>The last 50 points come in, and the team wins 2,500 to 2,420. From a video by <a href="https://www.youtube.com/watch?v=kePUhX6PDiI" target="_blank">Emu_</a>.</figcaption>
         </figure>
 
-        <p>The upcoming-point numbers were one of the last changes we made, after the playtests. The funny thing is that the arrows at the top, which show how quickly each team is winning, now convey the same information. It was a balancing act, and we didn’t quite get it right.</p>
+        <p>During playtests, players wanted to see how points were being added and which team was pulling ahead. We added upcoming-point numbers, like +10 or +20, late in development. The funny part is that the arrows at the top, which show how quickly each team is winning, already conveyed the same information. It was a balancing act, and we didn’t quite get it right.</p>
 
-        <p>Players also earn personal points for capturing or contesting an antenna, damaging enemies, and other actions in the event. These points are blue, so they don’t get mixed up with the green damage and healing notifications. Capturing an antenna also repairs the tank, so both notifications appear at once.</p>
+        <p>The request that decided it came from stakeholders after a playtest, and it had a higher priority than the rest of the feedback. They also suggested their own solutions, but reworking the whole interface was too expensive at that stage. I looked for the cheapest change that would answer the request, and we agreed to always show the upcoming points in the score bar: hold three antennas, and you see +30. That unblocked production, at the cost of two elements that say almost the same thing.</p>
+
+        <p>Players also earn personal points for capturing or contesting an antenna, damaging enemies, and other actions in the event. These points are blue, so they don’t get mixed up with the green damage and healing notifications. Capturing an antenna also repairs the tank, so both notifications appear together.</p>
+
+        <p>We wanted healing to have its own visual effect on the tank, in keeping with the mode’s realistic setting, but the effects team didn’t have time for it. So we used the game’s standard notifications. They can show that a player got points, but not what for. The event’s info page explained how to earn them, which was the cheaper way. Showing it in battle stayed in the backlog.</p>
 
         <figure class="figure-small">
           <video aria-label="Blue notification with personal points grows during the capture, then a green one about healing appears" class="project-image" src="video/black-signal-points.mp4" poster="video/black-signal-points.jpg" width="1000" height="380" muted loop playsinline controls preload="none"></video>
@@ -207,11 +223,17 @@
 
         <p>But in battle, everything around the player is already communicating something, so the interface has to work at a glance. Players learn what each sign means and where to look; after a while, they can read it without thinking.</p>
 
+        <p>This debate was already open when I took over the design. The concept kept the interface abstract, so that it wouldn’t do the math for the player. Stakeholders wanted numbers that show what happens next if the battle goes on the same way. The upcoming points were the compromise: they answered the request and left the rest of the concept as it was.</p>
+
         <h2>Back to the battle</h2>
 
         <p>After the tank is destroyed, the player has 20 seconds to choose where to respawn and which tank to use. A full-screen interface opens, showing a map of the antennas and respawn points, a filtered list of tanks, and each tank’s equipment.</p>
 
-        <p>After respawning, a shield protects the tank for ten seconds, with a timer displayed above it. The timer proved too small: enemies didn’t notice it and wasted their shells.</p>
+        <p>We had designs for two rows of tanks, a pattern the game already uses, but only one row fit into the MVP. The second needed development time we didn’t have. The mode was only for Tier X tanks, and we assumed that most players don’t own many of them. Those who do could use the filters and search by name.</p>
+
+        <p>After respawning, a shield protects the tank for ten seconds, with a timer displayed above it. You were able to tell your own shield state pretty well, but the enemy icon proved to be too small to notice right away: enemies didn’t notice it and wasted their shells shooting a tank they couldn’t pen.</p>
+
+        <p>We wanted to show the shield with an effect on the tank itself. A glowing bubble wouldn’t fit the realistic setting, and we had ideas for an effect that would, but the effects team didn’t have time to make it. The icon was what we could do with the tools the game already had.</p>
 
         <figure>
           <video aria-label="Respawn screen: the player chooses a tank, the countdown ends, and the tank is back in battle with a shield" class="project-image" src="video/black-signal-respawn.mp4" poster="video/black-signal-respawn.jpg" width="1600" height="900" muted loop playsinline controls preload="none"></video>
@@ -225,27 +247,29 @@
           <figcaption>Both teams on Tab.</figcaption>
         </figure>
 
-        <h2>What I would do differently</h2>
+        <h2>What I’d do differently</h2>
 
-        <p><b>Test concepts earlier.</b> Playable prototypes take time to build, so we couldn’t test the interface live as early as we’d have liked. At the time, we also didn’t have an AI prototyping workflow for UI; I’ll return to that in a later case study.</p>
+        <p><b>Test concepts earlier.</b> Playable prototypes take time to build, so we couldn’t test the interface live as early as we’d have liked. Back then, we also didn’t have an AI prototyping workflow for UI; I’ll return to that in a later case study.</p>
 
         <p><b>Make the antenna states easier to tell apart.</b> An antenna being captured by the enemy should look clearly different from one becoming neutral. A contested zone should tell players to stay. I would also make it clearer which antennas matter most right now and which are harder to take.</p>
 
-        <p><b>Make each circle explain itself.</b> The same circular marker with a letter means something slightly different in each of the five places, so its design should show what it does and doesn’t tell you.</p>
+        <p><b>Make all base circles use the same set of states.</b> A circular marker with a letter should mean the same thing wherever it appears on screen. Some instances may need a simplified visual treatment, but the more consistent the states are, the easier they are for players to learn as a rule. Ideally, players should be able to check a base’s status in several places on screen, with each view presented in its own context.</p>
 
-        <p><b>Show the zones as they are.</b> I would make the borders easier to see on every map and match the minimap to the actual zones. Then players at the edge would know whether they’re inside, and why a capture has stopped.</p>
+        <p><b>Show the zones as they are.</b> Make the borders easier to see on every map and match the minimap to the actual zones. Then players at the edge would know whether they’re inside, and why a capture has stopped.</p>
 
-        <p><b>Make the shield hard to miss.</b> Enemies should see that a tank is protected before they waste shells on it.</p>
+        <p><b>Make the enemy shield hard to miss.</b> Enemies should see that a tank is protected before they waste shells on it.</p>
 
-        <p><b>Show each thing about points once.</b> The arrows and the upcoming-point numbers say the same thing, so I would keep only one of them. I would also make it clear which actions earn the blue personal points.</p>
+        <p><b>Show each thing about points once.</b> The arrows and the upcoming-point numbers say the same thing, so I would keep only one of them. I would also make it clear which actions earn personal points.</p>
 
-        <p><b>Make choosing a tank and talking to the team quicker.</b> The respawn screen needs more than one row of tanks. Players should be able to mark an antenna by aiming at it, and the radial menu should have a version for this mode.</p>
+        <p><b>Make it easier to choose a tank and to communicate with the team the way players already know.</b> The respawn screen needs more than one row of tanks. Players should be able to mark an antenna by aiming at it, and the radial menu should have a version for this mode.</p>
 
-        <p><b>Choose different colors.</b> Green and red are classic for tanks, and here the classics won. I would have chosen a different pair and added a color-blind mode.</p>
+        <p><b>Choose different colors.</b> Green and red are classic for tanks, and here the classics won.</p>
+
+        <p><b>Add color-blind mode support as a must-have item in the scope.</b></p>
 
         <h2>Lessons learned</h2>
 
-        <p><b>Try to show, not explain.</b> We tried to explain everything at once, and the explanations piled up and started to contradict each other. An interface doesn’t have to answer every question directly. Sometimes the player needs a number, like the points coming next. Often, an animation is enough to show what’s happening, and an interface can even keep a few secrets.</p>
+        <p><b>Try to show, not explain.</b> We tried to explain everything at once, and the explanations piled up and started to contradict each other. An interface doesn’t have to answer every question directly. Sometimes players need exact information, like the points coming next. Often, an animation is enough to show what’s happening, and an interface can even keep a few secrets.</p>
 
         <p><b>Give every surface one job, but don’t split related information so widely that players have to reconcile it themselves.</b> Repeating an element isn’t automatically redundant: each instance should answer a distinct question. If two elements communicate the same thing, as the arrows and upcoming-point numbers did, consolidate them.</p>
 
@@ -255,7 +279,7 @@
   </div>
 
   <script src="menu.js?v=e97e3e0d"></script>
-  <script src="zoom.js?v=f376048c"></script>
+  <script src="zoom.js?v=4610f53f"></script>
   <script src="video.js?v=1b9779d7"></script>
   <script src="numbers.js?v=315f45f8"></script>
   <script src="unlock.js?v=2a0f52c8"></script>

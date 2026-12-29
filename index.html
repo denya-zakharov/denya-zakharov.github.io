@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
   <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
-  <link rel="stylesheet" href="styles.css?v=67023a08">
+  <link rel="stylesheet" href="styles.css?v=0817b14e">
   <link rel="preload" as="image" href="images/globe/stills/black-signal-respawn.webp" media="(min-width: 1101px)">
   <link rel="preload" as="image" href="images/globe/small/black-signal-respawn.webp" media="(max-width: 1100px)">
   <!-- On a phone the first video starts to load before anything else; globe.js takes it from here -->
@@ -61,7 +61,11 @@
       <div class="image-section">
         <div class="globe-shapes" aria-hidden="true"></div>
         <div class="globe-frame">
-          <div class="globe" aria-hidden="true"><canvas></canvas></div>
+          <div class="globe" aria-hidden="true">
+            <canvas></canvas>
+            <div class="case-row" hidden><div class="case-list"></div></div>
+          </div>
+          <div class="globe-strip" aria-hidden="true"></div>
           <div class="loading" aria-hidden="true" hidden>Loading</div>
           <div class="globe-caption">
             <a class="globe-title"></a>
@@ -71,7 +75,7 @@
         <div class="globe-nav" role="group" aria-label="Cases">
           <button class="globe-step" aria-label="Previous"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 16l-7 8 7 8"/></svg></button>
           <div class="globe-dots"></div>
-          <button class="globe-all" aria-label="All cases" aria-haspopup="dialog"></button>
+          <button class="globe-all" role="slider" aria-label="Cases" aria-valuemin="1"></button>
           <button class="globe-step" aria-label="Next"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 16l7 8-7 8"/></svg></button>
         </div>
         <button class="globe-pause" aria-label="Pause">
@@ -93,6 +97,6 @@
     });
   </script>
   <script src="menu.js?v=e97e3e0d"></script>
-  <script src="globe.js?v=4cd9e18c"></script>
+  <script src="globe.js?v=b63088e0"></script>
 </body>
 </html>

@@ -188,10 +188,10 @@ main:focus {
   top: 8px;
   left: 8px;
   z-index: 1000;
-  padding: 12px 16px;
-  font: 600 16px/22px var(--sans);
+  padding: 8px 16px;
+  font: 600 16px/24px var(--sans);
   background: var(--panel);
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 .skip-link:not(:focus) {
@@ -254,7 +254,7 @@ main:focus {
 /* Menu */
 .aaa {
   flex: none;
-  width: 300px;
+  width: 304px;
   overflow-y: auto;
 }
 
@@ -278,7 +278,7 @@ main:focus {
 
 .home-button,
 .collapsible {
-  font: 600 16px/22px var(--sans);
+  font: 600 16px/24px var(--sans);
   color: var(--ink);
   background: none;
   border: 0;
@@ -290,7 +290,7 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 11px 16px;
+  padding: 8px 16px;
   text-align: left;
   text-decoration: none;
 }
@@ -322,7 +322,7 @@ main:focus {
 .collapsible-wrapper {
   margin-bottom: 8px;
   background: var(--panel);
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
 }
 
@@ -355,9 +355,9 @@ main:focus {
 
 .nested a {
   display: block;
-  padding: 6px 16px;
-  font-size: 15px;
-  line-height: 20px;
+  padding: 4px 16px;
+  font-size: 16px;
+  line-height: 24px;
   text-decoration: none;
 }
 
@@ -368,7 +368,7 @@ main:focus {
 .nested a:has(.external) {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
 }
 
 .external {
@@ -416,7 +416,7 @@ main:focus {
 }
 
 .chapters a {
-  font: 14px/20px var(--sans);
+  font: 16px/24px var(--sans);
   color: var(--dim);
   text-decoration: none;
   transition: color 0.2s;
@@ -466,13 +466,13 @@ main:focus {
   .reading .chapters a {
     position: relative;
     flex: var(--size, 1) 1 0;
-    min-height: 12px;
+    min-height: 8px;
   }
 
   .reading .chapters a::before {
     content: '';
     position: absolute;
-    inset: 0 12px 0 auto;
+    inset: 0 8px 0 auto;
     width: 4px;
     border-radius: 2px;
     background: linear-gradient(var(--ink) 0 0) 0 0 / 100% calc(var(--read, 0) * 100%) no-repeat color-mix(in srgb, var(--dim) 35%, transparent);
@@ -495,12 +495,12 @@ main:focus {
   .reading-tip {
     position: absolute;
     top: 0;
-    right: 36px;
-    padding: 8px 14px;
-    font: 600 14px/20px var(--sans);
+    right: 32px;
+    padding: 4px 16px;
+    font: 600 16px/24px var(--sans);
     white-space: nowrap;
     background: var(--raised);
-    border-radius: 18px;
+    border-radius: 16px;
     box-shadow: 0 2px 12px rgb(0 0 0 / 0.2);
     pointer-events: none;
     transition: opacity 0.15s;
@@ -586,8 +586,8 @@ main:focus {
 
 .theme-toggle svg {
   grid-area: 1 / 1;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -642,12 +642,12 @@ main:focus {
   flex: 1;
   display: flex;
   flex-direction: column;
-  max-width: 540px;
+  max-width: 544px;
   padding: 24px 48px 24px 24px;
 }
 
 .text-section p {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .who {
@@ -657,13 +657,13 @@ main:focus {
 }
 
 .who h1 {
-  font: 400 28px/1.2 var(--serif);
+  font: 400 32px/1.2 var(--serif);
   color: var(--ink);
 }
 
 .avatar {
   position: relative;
-  width: 150px;
+  width: 144px;
   margin-bottom: 24px;
 }
 
@@ -703,7 +703,7 @@ main:focus {
 }
 
 .avatar img {
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: grab;
   touch-action: pan-y;
   -webkit-user-select: none;
@@ -789,7 +789,7 @@ main:focus {
   min-width: 0;
   margin: 24px 24px 24px 0;
   background: var(--panel);
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 /* The picture and the name of the case; on a small screen it is only as big as the picture */
@@ -801,9 +801,9 @@ main:focus {
 /* The room for the picture between the name and the buttons. The script cuts it to the proportions of each picture */
 .globe {
   position: absolute;
-  inset: 62px 24px;
+  inset: 64px 24px;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
   touch-action: pan-y;
   -webkit-user-select: none;
@@ -830,7 +830,7 @@ main:focus {
 /* The name and the tag next to it: above the picture, and on a small screen in its corner */
 .globe-caption {
   position: absolute;
-  top: calc(var(--picture-top, 62px) / 2);
+  top: calc(var(--picture-top, 64px) / 2);
   left: 0;
   right: 0;
   display: flex;
@@ -843,7 +843,7 @@ main:focus {
 
 .globe-title,
 .globe-tag {
-  border-radius: 18px;
+  border-radius: 24px;
   white-space: nowrap;
   transition: opacity 0.25s;
 }
@@ -854,7 +854,7 @@ main:focus {
 
 .globe-title {
   position: relative;
-  padding: 6px 12px;
+  padding: 4px 16px;
   text-decoration: none;
   pointer-events: auto;
 }
@@ -863,7 +863,7 @@ main:focus {
 .globe-tag {
   --tag: #4d7cff;
   position: relative;
-  padding: 6px 12px;
+  padding: 4px 16px;
 }
 
 .globe-tag[data-kind='HUD'] {
@@ -876,15 +876,15 @@ main:focus {
 
 .globe-pause {
   position: absolute;
-  left: 10px;
-  bottom: 10px;
+  left: 8px;
+  bottom: 8px;
   cursor: pointer;
 }
 
 .globe-pause,
 .globe-step {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border-radius: 8px;
 }
@@ -915,18 +915,20 @@ main:focus {
   animation-play-state: paused;
 }
 
-.globe-all {
+.globe-all,
+.globe-strip,
+.case-row {
   display: none;
 }
 
 /* Back, a dot for every case, forward */
 .globe-nav {
   position: absolute;
-  inset: auto 10px 10px auto;
+  inset: auto 8px 8px auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 13px;
+  gap: 16px;
   pointer-events: none;
 }
 
@@ -944,7 +946,7 @@ main:focus {
 }
 
 .globe-dots button {
-  padding: 12px 3px;
+  padding: 16px 4px;
   background: none;
   border: 0;
   border-radius: 8px;
@@ -1033,12 +1035,12 @@ main:focus {
   transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 16px 8px 10px;
-  font: 600 14px/20px var(--sans);
+  gap: 8px;
+  padding: 4px 16px 4px 8px;
+  font: 600 16px/24px var(--sans);
   color: var(--ink);
   background: var(--raised);
-  border-radius: 18px;
+  border-radius: 16px;
   white-space: nowrap;
   pointer-events: none;
   animation: appear 0.3s 0.4s backwards;
@@ -1093,11 +1095,11 @@ main:focus {
 }
 
 .case-head {
-  padding: 32px 0 36px;
+  padding: 32px 0 32px;
 }
 
 .case-head h1 {
-  font-size: clamp(34px, 4vw, 50px);
+  font-size: clamp(32px, 4vw, 48px);
   font-weight: 400;
   line-height: 1.12;
   letter-spacing: -0.015em;
@@ -1105,17 +1107,17 @@ main:focus {
 }
 
 .case-head .year {
-  margin-bottom: 10px;
-  font: 15px/1.4 var(--sans);
+  margin-bottom: 8px;
+  font: 16px/1.5 var(--sans);
   color: var(--dim);
 }
 
 .project-list {
-  padding-left: 22px;
+  padding-left: 24px;
 }
 
 .project-list-item + .project-list-item {
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 figure {
@@ -1128,8 +1130,8 @@ figure {
 
 figcaption {
   max-width: 680px;
-  margin: 12px auto 0;
-  font: 600 13px/1.4 var(--sans);
+  margin: 16px auto 0;
+  font: 600 16px/1.5 var(--sans);
   letter-spacing: 0.02em;
   text-align: center;
   text-wrap: balance;
@@ -1226,7 +1228,7 @@ figcaption {
 
 .numbers dt {
   max-width: 240px;
-  font: 600 14px/1.4 var(--sans);
+  font: 600 16px/1.5 var(--sans);
   color: var(--dim);
 }
 
@@ -1234,7 +1236,7 @@ figcaption {
   max-width: 680px;
   margin: 0 auto;
   padding: 24px;
-  font: 15px/1.5 var(--sans);
+  font: 16px/1.5 var(--sans);
   background: var(--panel);
   border-radius: 4px;
 }
@@ -1242,13 +1244,13 @@ figcaption {
 .unlock-row {
   display: flex;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .unlock input,
 .unlock button {
-  height: 44px;
-  padding: 0 14px;
+  height: 48px;
+  padding: 0 16px;
   font: inherit;
   color: var(--ink);
   background: var(--bg);
@@ -1327,9 +1329,9 @@ figcaption {
 /* The main points of the case, right under its title. The text inside keeps to the column of the page */
 .summary {
   max-width: 744px;
-  padding: 28px 32px;
+  padding: 24px 32px;
   background: var(--panel);
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 .summary p + p {
@@ -1342,20 +1344,24 @@ figcaption {
 }
 
 .project-wrapper h2 {
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
-/* Halves of the Results chapter: what went great, what could have been better */
+/* Chapters are in the serif of the text. Everything below them that names a part of it is in the sans of the captions:
+   subheadings, and the bold first words of a paragraph or a list item */
 .project-wrapper h3 {
   max-width: 680px;
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1.25;
+  font: 600 1em/1.4 var(--sans);
   text-wrap: balance;
+}
+
+/* The sans has taller small letters, so it is set a little smaller to match the text around it */
+.project-wrapper :is(p, li) > b:first-child {
+  font: 600 0.92em/1 var(--sans);
 }
 
 .more {
@@ -1365,7 +1371,7 @@ figcaption {
 .more > .collapsible {
   margin: 0 auto;
   background: var(--panel);
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 @media (hover: hover) {
@@ -1393,7 +1399,7 @@ figcaption {
 
 .data-table table {
   width: 100%;
-  min-width: 620px;
+  min-width: 624px;
   border-collapse: collapse;
   font: 16px/1.4 var(--sans);
   font-variant-numeric: tabular-nums;
@@ -1401,7 +1407,7 @@ figcaption {
 
 .data-table th,
 .data-table td {
-  padding: 12px 20px 12px 0;
+  padding: 16px 24px 16px 0;
   border-bottom: 1px solid var(--hover);
   text-align: left;
   vertical-align: top;
@@ -1412,7 +1418,7 @@ figcaption {
 }
 
 .data-table thead th {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--dim);
   vertical-align: bottom;
 }
@@ -1426,7 +1432,7 @@ figcaption {
 
 .tools-table td:nth-child(2),
 .tools-table td:nth-child(3) {
-  width: 110px;
+  width: 112px;
 }
 
 .tools-table td:last-child {
@@ -1438,20 +1444,20 @@ figcaption {
 }
 
 .changes-table table {
-  min-width: 940px;
+  min-width: 944px;
 }
 
 .swatch {
   display: inline-block;
-  width: 12px;
-  height: 12px;
-  margin: 0 6px 0 1px;
+  width: 16px;
+  height: 16px;
+  margin: 0 8px 0 1px;
   border-radius: 50%;
   box-shadow: 0 0 0 1px var(--dim);
 }
 
 .changes-table .swatch:not(:first-child) {
-  margin-left: 10px;
+  margin-left: 8px;
 }
 
 .issues {
@@ -1470,7 +1476,7 @@ figcaption {
 /* A quiet line at the very bottom of every page */
 .copyright {
   max-width: 680px;
-  font: 13px/1.5 var(--sans);
+  font: 16px/1.5 var(--sans);
   color: var(--dim);
 }
 
@@ -1502,7 +1508,7 @@ figcaption {
 @media (min-width: 1101px) {
   .content-wrapper:has(> .text-section) {
     display: grid;
-    grid-template: 1fr auto / clamp(328px, 28vw, 540px) minmax(0, 1fr);
+    grid-template: 1fr auto / clamp(360px, 32vw, 544px) minmax(0, 1fr);
   }
 
   .content-wrapper > .image-section {
@@ -1522,7 +1528,7 @@ figcaption {
 @media (min-width: 1101px) and (max-height: 1100px) {
   .contact ul {
     display: flex;
-    gap: 20px;
+    gap: 16px;
   }
 }
 
@@ -1536,24 +1542,24 @@ figcaption {
 .case-nav {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 16px;
   max-width: 680px;
   margin: 80px auto 0;
 }
 
 .case-nav a {
   position: relative;
-  padding: 20px 20px 20px 56px;
-  font: 600 16px/22px var(--sans);
+  padding: 24px 24px 24px 56px;
+  font: 600 16px/24px var(--sans);
   text-decoration: none;
   text-wrap: balance;
   background: var(--panel);
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 .case-nav .newer {
   grid-column: 2;
-  padding: 20px 56px 20px 20px;
+  padding: 24px 56px 24px 24px;
   text-align: right;
 }
 
@@ -1566,10 +1572,10 @@ figcaption {
 .case-nav svg {
   position: absolute;
   top: 50%;
-  left: 20px;
-  width: 20px;
-  height: 20px;
-  margin-top: -10px;
+  left: 24px;
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
@@ -1579,7 +1585,7 @@ figcaption {
 }
 
 .case-nav .newer svg {
-  right: 20px;
+  right: 24px;
   left: auto;
 }
 
@@ -1595,7 +1601,7 @@ figcaption {
 
 .case-nav span {
   display: block;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
   color: var(--dim);
 }
@@ -1612,18 +1618,18 @@ figcaption {
   }
 
   .case-nav svg {
-    top: 17px;
-    left: 14px;
+    top: 16px;
+    left: 16px;
     margin: 0;
   }
 
   .case-nav .newer svg {
-    right: 14px;
+    right: 16px;
   }
 
   .case-nav span {
     margin-bottom: 4px;
-    padding: 0 24px;
+    padding: 0 32px;
   }
 }
 
@@ -1641,7 +1647,7 @@ figcaption {
   -webkit-backdrop-filter: blur(19px);
   backdrop-filter: blur(19px);
   color: #fff;
-  font: 14px/1.4 var(--sans);
+  font: 16px/24px var(--sans);
 }
 
 :root[data-theme='light'] :is(.globe-tag, .globe-title, .globe-pause, .globe-step) {
@@ -1711,7 +1717,7 @@ figcaption {
   padding: 0;
   border: 0;
   background: none;
-  font: 600 14px/1.4 var(--sans);
+  font: 600 16px/1.5 var(--sans);
 }
 
 .player::backdrop {
@@ -1803,14 +1809,14 @@ html:has(.zoom[open]) {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .video-marks a {
-  padding: 12px 14px;
-  border-radius: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
   background: var(--panel);
-  font: 600 14px/1.4 var(--sans);
+  font: 600 16px/1.5 var(--sans);
   text-decoration: none;
 }
 
@@ -1818,7 +1824,7 @@ html:has(.zoom[open]) {
   content: '';
   display: inline-block;
   width: 8px;
-  height: 10px;
+  height: 8px;
   margin-right: 8px;
   background: currentColor;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
@@ -1853,7 +1859,7 @@ html:has(.zoom[open]) {
 .page-grid a,
 .shot-link {
   display: block;
-  font: 600 14px/1.4 var(--sans);
+  font: 600 16px/1.5 var(--sans);
   text-decoration: none;
 }
 
@@ -1863,7 +1869,7 @@ html:has(.zoom[open]) {
 .shot-link::after {
   content: '\2197\FE0E';
   display: inline-block;
-  margin-left: 6px;
+  margin-left: 8px;
   color: var(--dim);
   transition: transform 0.2s, color 0.2s;
 }
@@ -1874,7 +1880,7 @@ html:has(.zoom[open]) {
   display: block;
   width: 100%;
   height: auto;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   border-radius: 4px;
   transition: transform 0.3s cubic-bezier(0.3, 0, 0.1, 1);
 }
@@ -1914,7 +1920,7 @@ html:has(.zoom[open]) {
 @media (max-width: 600px) {
   .shot-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .page-grid {
@@ -1926,7 +1932,7 @@ html:has(.zoom[open]) {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   grid-auto-flow: dense;
-  gap: 12px;
+  gap: 16px;
   max-width: 1080px;
   margin: 56px auto 0;
 }
@@ -1953,7 +1959,7 @@ html:has(.zoom[open]) {
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
 }
 
@@ -1968,20 +1974,20 @@ html:has(.zoom[open]) {
 /* Laptops: the name stands next to the photo and the text is smaller, so the column fits the window */
 @media (min-width: 1101px) and (max-width: 1800px) {
   .text-section {
-    padding: 24px 32px 20px 24px;
+    padding: 24px 32px 24px 24px;
     font-size: 16px;
-    line-height: 1.45;
+    line-height: 1.5;
   }
 
   .text-section p {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
 
   .who {
     display: grid;
     grid-template: 1fr auto auto 1fr / auto 1fr;
-    column-gap: 36px;
-    margin-bottom: 28px;
+    column-gap: 32px;
+    margin-bottom: 24px;
   }
 
   .who h1 {
@@ -2004,28 +2010,28 @@ html:has(.zoom[open]) {
   }
 
   .globe {
-    inset: 62px 16px;
+    inset: 64px 16px;
   }
 
   .text-section ~ .copyright {
     padding: 0 32px 24px 24px;
-    font-size: 12px;
+    font-size: 16px;
   }
 }
 
 @media (min-width: 1101px) and (max-width: 1300px) {
   .who {
-    column-gap: 30px;
+    column-gap: 32px;
   }
 
   .who h1 {
-    font-size: 20px;
+    font-size: 24px;
   }
 }
 
-@media (min-width: 1440px) and (max-width: 1800px) and (min-height: 860px) {
+@media (min-width: 1440px) and (max-width: 1800px) and (min-height: 1000px) {
   .text-section {
-    font-size: 18px;
+    font-size: 20px;
     line-height: 1.5;
   }
 
@@ -2091,6 +2097,7 @@ html:has(.zoom[open]) {
     top: auto;
     left: 16px;
     margin: 0;
+    border-radius: 50%; /* a circle, like the theme switch in the menu */
   }
 
   .reading-tip {
@@ -2102,7 +2109,7 @@ html:has(.zoom[open]) {
     position: fixed;
     inset: 0 0 auto;
     z-index: 999;
-    height: 3px;
+    height: 4px;
     background: var(--ink);
     transform-origin: 0 0;
     scale: 0 1;
@@ -2114,7 +2121,7 @@ html:has(.zoom[open]) {
     max-width: min(320px, 100vw - 152px);
     padding: 0 16px;
     border-radius: 24px;
-    font: 600 15px/20px var(--sans);
+    font: 600 16px/24px var(--sans);
     transform: translateX(-50%);
   }
 
@@ -2230,7 +2237,7 @@ html:has(.zoom[open]) {
   }
 
   .site-sheet .menu-inside {
-    width: min(300px, 100% - 48px);
+    width: min(304px, 100% - 48px);
     min-height: 0;
     margin: auto;
     padding: 16px 4px 0;
@@ -2256,9 +2263,9 @@ html:has(.zoom[open]) {
     z-index: 1; /* the moving shapes stay above the list, or Safari redraws its arrows without their color */
     display: block;
     margin-bottom: 24px;
-    padding: 14px 16px;
+    padding: 16px;
     overflow: hidden;
-    font: 14px/20px var(--sans);
+    font: 16px/24px var(--sans);
     color: var(--dim);
     text-decoration: none;
     background: var(--panel);
@@ -2277,7 +2284,7 @@ html:has(.zoom[open]) {
 
   .menu-home b {
     display: block;
-    font: 400 20px/26px var(--serif);
+    font: 400 24px/32px var(--serif);
     color: var(--ink);
   }
 
@@ -2297,7 +2304,7 @@ html:has(.zoom[open]) {
 
   /* A tapped link lights up and stays lit for a moment while the next page opens */
   .sheet :is(.nested a, .chapters a, .menu-home) {
-    border-radius: 6px;
+    border-radius: 8px;
     transition: background-color 0.3s;
   }
 
@@ -2306,13 +2313,9 @@ html:has(.zoom[open]) {
     transition-duration: 0s;
   }
 
-  .case-card:active {
-    filter: brightness(0.85);
-  }
-
-  /* The chapters and the cases are lists that slide up from the bottom edge inside a dialog
+  /* The chapters are a list that slides up from the bottom edge inside a dialog
      as big as the screen, so the cross can stand at the top */
-  :is(.chapter-sheet, .case-sheet) {
+  .chapter-sheet {
     height: 100%;
     justify-content: flex-end;
     padding-top: 80px; /* the cross */
@@ -2322,7 +2325,6 @@ html:has(.zoom[open]) {
     transition: opacity 0.35s, display 0.35s allow-discrete, overlay 0.35s allow-discrete;
   }
 
-  .case-list,
   .chapter-panel {
     background: var(--panel);
     border-radius: 24px 24px 0 0;
@@ -2343,39 +2345,37 @@ html:has(.zoom[open]) {
     overflow-y: auto;
   }
 
-  .case-sheet[open] .case-list,
   .chapter-sheet[open] .chapter-panel {
     transform: none;
   }
 
-  :is(.chapter-sheet, .case-sheet)::backdrop {
+  .chapter-sheet::backdrop {
     background: rgb(0 0 0 / 0.5);
     opacity: 0;
     transition: opacity 0.35s, display 0.35s allow-discrete, overlay 0.35s allow-discrete;
   }
 
-  :is(.chapter-sheet, .case-sheet)[open]::backdrop {
+  .chapter-sheet[open]::backdrop {
     opacity: 1;
   }
 
   @starting-style {
-    :is(.chapter-sheet, .case-sheet)[open] {
+    .chapter-sheet[open] {
       transform: none;
     }
 
-    .case-sheet[open] .case-list,
     .chapter-sheet[open] .chapter-panel {
       transform: translateY(100%);
     }
 
-    :is(.chapter-sheet, .case-sheet)[open]::backdrop {
+    .chapter-sheet[open]::backdrop {
       opacity: 0;
     }
   }
 
   .chapter-sheet .chapters a {
     display: block;
-    padding: clamp(8px, (100svh - 460px) / 32, 10px) 16px;
+    padding: clamp(4px, (100svh - 460px) / 32, 8px) 16px;
     font-size: 16px;
   }
 
@@ -2398,7 +2398,7 @@ html:has(.zoom[open]) {
   /* No panel: the name, the picture and the buttons stand one under another.
      A phone on its side is low, so there the block is narrower */
   .image-section {
-    --name: 59px; /* the line with the name and 24px under it */
+    --name: 64px; /* the line with the name and 24px under it */
     width: 100%;
     max-width: calc(80vh * 5 / 4);
     margin: 0 auto;
@@ -2425,7 +2425,7 @@ html:has(.zoom[open]) {
     bottom: auto;
     left: 0;
     right: 0;
-    gap: 6px;
+    gap: 8px;
     translate: none;
   }
 
@@ -2434,7 +2434,7 @@ html:has(.zoom[open]) {
     inset: auto;
     height: 48px;
     margin: 8px 0 0 56px; /* Pause stands to the left, 8px away too */
-    padding: 0 14px;
+    padding: 0 16px;
     background: var(--panel);
     border-radius: 8px;
   }
@@ -2456,13 +2456,13 @@ html:has(.zoom[open]) {
   }
 
   .globe-dots button {
-    width: 13px;
-    padding: 20px 2.5px;
+    width: 16px;
+    padding: 16px 4px;
     transition: width 0.45s cubic-bezier(0.3, 0, 0.1, 1);
   }
 
   .globe-dots [aria-current] {
-    width: 41px;
+    width: 40px;
   }
 
   .globe-dots button::before {
@@ -2473,7 +2473,7 @@ html:has(.zoom[open]) {
     width: auto;
   }
 
-  /* All the dots are one button, it opens the cards */
+  /* All the dots are one button: a tap turns the pictures into a row, holding it brings the strip */
   .globe-all {
     position: absolute;
     inset: 0;
@@ -2481,8 +2481,13 @@ html:has(.zoom[open]) {
     background: none;
     border: 0;
     border-radius: inherit;
+    touch-action: pan-y;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
   }
 
+  .choosing .globe-all,
   .globe-all:active {
     background: color-mix(in srgb, var(--ink) 12%, transparent);
   }
@@ -2496,14 +2501,27 @@ html:has(.zoom[open]) {
     --glass: var(--panel);
   }
 
+  /* The row lies over the big picture inside its frame, and the card in the middle starts as big as the frame */
+  .case-row {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    background: var(--panel);
+  }
+
+  .case-row[hidden] {
+    display: none;
+  }
+
   .case-list {
-    --card: min(76vw, 440px, (100vh - 188px) * 5 / 4); /* a phone on its side is low */
+    --card: 72%; /* the script knows it too */
     position: relative;
     display: flex;
-    flex: none;
-    padding: 28px calc(50% - var(--card) / 2);
-    overflow-x: auto;
-    overscroll-behavior: contain;
+    height: 100%;
+    padding: 0 14%;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
@@ -2515,33 +2533,23 @@ html:has(.zoom[open]) {
   /* The row stops at the places, the cards only lie over them */
   .case-place {
     flex: none;
-    width: var(--card);
-    height: calc(var(--card) * 4 / 5 + 52px); /* and the name */
+    width: 100%; /* between the paddings, so as wide as a card */
     scroll-snap-align: center;
   }
 
   .case-card {
     position: absolute;
-    top: 28px;
-    left: calc(50% - var(--card) / 2 + var(--place, 0) * var(--card));
+    top: 14%;
+    left: calc(14% + var(--place, 0) * var(--card));
     width: var(--card);
-    padding: 0;
-    background: none;
-    border: 0;
+    height: var(--card);
+    overflow: hidden;
+    border-radius: 8px;
     scale: calc(1 - 0.12 * var(--away, 0));
     opacity: calc(1 - 0.45 * var(--away, 0));
-    cursor: pointer;
   }
 
-  .case-picture {
-    position: relative;
-    display: block;
-    aspect-ratio: 5 / 4;
-    overflow: hidden;
-    border-radius: 6px;
-  }
-
-  .case-picture :is(video, img) {
+  .case-card :is(video, img) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -2550,41 +2558,47 @@ html:has(.zoom[open]) {
     pointer-events: none;
   }
 
-  /* The same name and tag as on the page */
-  .case-caption {
+  /* All the cases at the bottom of the picture while the finger is on the dots; the chosen one is wider */
+  .image-section .globe-strip {
+    position: absolute;
+    inset: auto 0 0;
     display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 6px;
-    height: 52px;
+    gap: 4px;
+    padding: 40px 8px 8px;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.8) 40px);
+    border-radius: 0 0 8px 8px;
+    opacity: 0;
+    transition: opacity 0.2s;
     pointer-events: none;
   }
 
-  /* A long name stays within its narrow card */
-  .case-caption > * {
-    flex: none;
-    padding: 3px 9px;
-    font-size: 13px;
+  .sliding .globe-strip {
+    opacity: 1;
   }
 
-  .case-caption .globe-title {
-    flex: 0 1 auto;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .globe-strip img {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 4px;
+    filter: brightness(0.6);
+    transition: flex-grow 0.2s, filter 0.2s;
   }
 
-  /* The picture has moved into its card */
-  body:has(.case-sheet[open]) .globe-frame {
-    visibility: hidden;
+  .globe-strip .current {
+    flex-grow: 3;
+    outline: 2px solid #fff;
+    filter: none;
   }
 
   .project-wrapper {
-    padding: 0 20px 112px;
+    padding: 0 24px 112px;
     overflow: visible;
   }
 
   .case-head {
-    padding: 40px 0 28px;
+    padding: 40px 0 24px;
   }
 }
 
@@ -2597,22 +2611,22 @@ html:has(.zoom[open]) {
   }
 
   .chapter-sheet .chapters a {
-    padding-block: 5px;
+    padding-block: 4px;
   }
 }
 
 @media (max-width: 600px) {
   body {
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .summary {
-    padding: 20px;
+    padding: 24px;
   }
 
   .project-images {
     --media-gap: 40px;
-    --section-gap: 60px;
+    --section-gap: 64px;
   }
 
   .project-images-grid {
@@ -2671,8 +2685,8 @@ html:has(.zoom[open]) {
   z-index: 1;
   translate: -50% -50%;
   max-width: 90%;
-  padding: 6px 12px;
-  font: 600 14px/1.4 var(--sans);
+  padding: 4px 16px;
+  font: 600 16px/1.5 var(--sans);
   text-align: center;
   background: var(--panel);
   border-radius: 4px;
@@ -2682,7 +2696,7 @@ html:has(.zoom[open]) {
 .secret-media {
   display: block;
   width: 100%;
-  min-height: 150px;
+  min-height: 152px;
   color: var(--ink);
   background: var(--panel);
   border-radius: 4px;
@@ -2692,7 +2706,7 @@ html:has(.zoom[open]) {
 
 .shot-grid .secret-media,
 .shot-link .secret-media {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .secret-media::before {
@@ -2712,7 +2726,7 @@ html:has(.zoom[open]) {
   border: 0;
   background: none;
   opacity: 0;
-  transform: translateY(12px) scale(0.97);
+  transform: translateY(8px) scale(0.97);
   /* Leaves faster than it comes */
   transition: opacity 0.18s ease-in, transform 0.18s ease-in, display 0.18s allow-discrete, overlay 0.18s allow-discrete;
 }
@@ -2739,7 +2753,7 @@ html:has(.zoom[open]) {
 @starting-style {
   .secret-dialog[open] {
     opacity: 0;
-    transform: translateY(12px) scale(0.97);
+    transform: translateY(8px) scale(0.97);
   }
 
   .secret-dialog[open]::backdrop {
@@ -2753,20 +2767,20 @@ html:has(.zoom[open]) {
   padding: 40px 40px 8px; /* the line for the answer adds the rest below */
   color: var(--ink);
   background: var(--raised);
-  border-radius: 12px;
-  font: 14px/1.4 var(--sans);
+  border-radius: 16px;
+  font: 16px/1.5 var(--sans);
   box-shadow: 0 24px 64px rgb(0 0 0 / 0.4);
 }
 
 .secret-card b {
   display: block;
-  font: 400 28px/1.25 var(--serif);
+  font: 400 32px/1.25 var(--serif);
   text-wrap: balance;
 }
 
 .secret-card .unlock {
   max-width: none;
-  margin: 12px 0 0;
+  margin: 16px 0 0;
   padding: 0;
   font: 16px/1.5 var(--sans);
   background: none;
@@ -2785,7 +2799,7 @@ html:has(.zoom[open]) {
 }
 
 .secret-card :is(input, .unlock button) {
-  height: 52px;
+  height: 48px;
   border-radius: 8px;
   transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
 }
@@ -2827,7 +2841,7 @@ html:has(.zoom[open]) {
   display: block;
   min-height: 24px;
   margin-top: 8px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 24px;
 }
 
@@ -2853,7 +2867,7 @@ html:has(.zoom[open]) {
 
 @media (max-width: 480px) {
   .secret-card {
-    padding: 28px 20px 0;
+    padding: 24px 24px 0;
   }
 
   .secret-card b {
@@ -2875,51 +2889,13 @@ html:has(.zoom[open]) {
 
 @media (max-width: 600px) {
   .image-section {
-    --name: 52px; /* smaller letters */
+    --name: 56px; /* less room under the name */
   }
 
   .globe-title,
   .globe-tag {
-    padding: 3px 9px;
-    font-size: 13px;
+    padding: 4px 8px;
+    font-size: 16px;
   }
 }
 
-/* The chosen case flies between its card and the page, and the cards slide in and out under it */
-.flying :is(.case-sheet, .case-list) {
-  transition: none;
-}
-
-.flying .case-list {
-  view-transition-name: cases;
-}
-
-::view-transition-group(case) {
-  z-index: 1;
-  animation-duration: 0.45s;
-  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
-}
-
-::view-transition-image-pair(case) {
-  overflow: hidden;
-  border-radius: 6px;
-}
-
-::view-transition-old(case),
-::view-transition-new(case) {
-  width: 100%;
-  height: 100%;
-  animation-duration: 0.15s;
-}
-
-::view-transition-new(cases):only-child {
-  animation: cases-in 0.4s cubic-bezier(0.2, 0, 0, 1);
-}
-
-::view-transition-old(cases):only-child {
-  animation: cases-in 0.4s cubic-bezier(0.4, 0, 0.7, 1) reverse both;
-}
-
-@keyframes cases-in {
-  from { translate: 0 100%; }
-}
