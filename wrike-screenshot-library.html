@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wrike Screenshot Library</title>
+  <meta name="description" content="How I rebuilt Wrike’s product screenshots from components, so our team could make and animate them faster.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Zakharov, UX Design Lead">
+  <meta property="og:title" content="Wrike Screenshot Library">
+  <meta property="og:description" content="How I rebuilt Wrike’s product screenshots from components, so our team could make and animate them faster.">
+  <meta property="og:url" content="https://denya-zakharov.github.io/wrike-screenshot-library.html">
+  <meta property="og:image" content="https://denya-zakharov.github.io/images/social/wrike-screenshot-library.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.ico.svg" type="image/x-icon">
+  <script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')</script>
+  <link rel="stylesheet" href="styles.css?v=dd103658">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="container">
+    <div class="aaa" id="menu-placeholder"></div> <!-- Placeholder for the menu -->
+    <button class="menu-tab-button">
+      <img class="icon" src="images/icons/menu.svg" alt="Menu Icon" />
+    </button>
+    <main class="project-wrapper" id="main" tabindex="-1">
+      <header class="case-head">
+        <p class="year">2023</p>
+        <h1>Wrike Screenshot Library</h1>
+      </header>
+
+      <div class="project-images" id="project-images">
+
+        <section class="summary" aria-label="Summary">
+          <p>Product screenshots were one of the main things our web design team at Wrike worked with. We needed them for the website and for campaigns, and we used to put every one together by hand in Figma.</p>
+          <p>When auto layout had just appeared in Figma, I started building the screenshots from components instead. I kept adding to the library the whole time I worked at Wrike, and showed my colleagues how to build screenshots this way.</p>
+          <p>After that, it was easier to animate screenshots and quicker to prepare images for campaigns.</p>
+        </section>
+
+        <h2>Results</h2>
+
+        <p>Our team could quickly prepare images for campaigns, because new screenshots were put together from ready-made parts. It also became much easier to animate screenshots.</p>
+
+        <p>Screenshots mattered for the website too. When my colleagues tested it with users, the screenshots on the first screen helped people understand what Wrike was.</p>
+
+        <figure>
+          <img class="project-image" src="images/wrike-sl-library.webp" width="2160" height="2144" alt="Twelve screenshots of Wrike: boards, a Gantt chart, a calendar, a chart, workload, proofing, templates, a request form, an inbox, reports and statuses" loading="lazy">
+          <figcaption>Twelve screenshots from the library.</figcaption>
+        </figure>
+
+        <h2>How it was before</h2>
+
+        <p>There was a library before, but it was awkward to use, and we put the screenshots together by hand.</p>
+
+        <h2>Built from components</h2>
+
+        <p>Many screenshots are made of the same parts: a header with tabs, table rows, colored statuses, avatars and buttons. I turned these parts into components and put them together with auto layout. When a text gets longer or a table needs one more row, the rest moves by itself.</p>
+
+        <figure>
+          <img class="project-image" src="images/wrike-sl-tables.webp" width="2160" height="1636" alt="Four table screenshots with the same header, tabs, rows, avatars and statuses" loading="lazy">
+          <figcaption>Four tables made of the same parts.</figcaption>
+        </figure>
+
+        <h2>One feature at a time</h2>
+
+        <p>A screenshot for a campaign has to explain one feature at a small size. That’s why it shows only the part of the interface that matters, and the details lie on top as separate cards.</p>
+
+        <figure>
+          <img class="project-image" src="images/wrike-sl-layers.webp" width="2160" height="1636" alt="Four screenshots where a card with details lies over a part of the interface: search for a project, project progress, status settings and time tracking" loading="lazy">
+          <figcaption>Cross-tagging, project risks, approval statuses and time tracking.</figcaption>
+        </figure>
+
+        <h2>A lot of handwork</h2>
+
+        <p>There was no shortcut: the components and the screenshots had to be built by hand first. It was a huge amount of manual work, and I kept doing it all my time at Wrike. After that, the team could start a new screenshot from ready-made parts.</p>
+
+        <figure>
+          <img class="project-image" src="images/wrike-sl-all.webp" width="3052" height="1572" alt="All 150 screenshots of the library in small size, ten rows of fifteen" loading="lazy">
+          <figcaption>All 150 screenshots in the library.</figcaption>
+        </figure>
+      </div>
+    </main>
+  </div>
+
+  <script src="menu.js?v=44978a3f"></script>
+  <script src="zoom.js?v=4610f53f"></script>
+</body>
+</html>

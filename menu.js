@@ -1,11 +1,11 @@
 const projects = {
   2026: [
-    ['Black Signal', 'wg-black-signal.html'],
-    ['Neon Dash', 'wg-neon-dash.html']
+    ['WoT Black Signal', 'wg-black-signal.html'],
+    ['WoT Neon Dash', 'wg-neon-dash.html']
   ],
   2025: [
-    ['Equalize!', 'wg-equalize.html'],
-    ["Jade Emperor's Challenge", 'wg-jade-emperor.html'],
+    ['WoT Equalize!', 'wg-equalize.html'],
+    ["WoT Jade Emperor's Challenge", 'wg-jade-emperor.html'],
     ['WoT Rich Articles', 'wg-wysiwyg.html'],
   ],
   2024: [
@@ -13,7 +13,11 @@ const projects = {
     ['WoT Registration Flow', 'wg-multistep-regform.html'],
     ['WoT Cookie Banner', 'wg-cookie-banner.html'],
   ],
-  2023: [['Wrike Blog', 'wrike-blog.html']],
+  2023: [
+    ['Wrike Blog', 'wrike-blog.html'],
+    ['Wrike Marketing Campaigns', 'wrike-marketing-campaigns.html'],
+    ['Wrike Screenshot Library', 'wrike-screenshot-library.html'],
+  ],
   Earlier: [
     ['36 Days of Type', '36-days-of-type.html'],
     ['Wrike Design System', 'https://www.behance.net/gallery/106911383/Wrike-Web-Design-System'],
@@ -139,11 +143,17 @@ const setTheme = theme => {
   toggles.forEach(toggle => toggle.setAttribute('aria-checked', theme === 'dark'));
 };
 setTheme(root.dataset.theme);
+let fading;
 toggles.forEach(toggle => toggle.addEventListener('click', () => {
   root.classList.add('theme-fade');
   setTheme(localStorage.theme = root.dataset.theme === 'dark' ? 'light' : 'dark');
-  setTimeout(() => root.classList.remove('theme-fade'), 400);
+  clearTimeout(fading);
+  fading = setTimeout(() => root.classList.remove('theme-fade'), 1000); // if the end of the fade never comes
 }));
+
+root.addEventListener('transitionend', e => {
+  if (e.target === root && e.propertyName === '--bg') root.classList.remove('theme-fade');
+});
 
 document.addEventListener('click', e => {
   const button = e.target.closest('.collapsible');
@@ -371,13 +381,12 @@ const homePage = document.querySelector('.content-wrapper');
 if (homePage) fades(homePage, document.scrollingElement);
 
 // Every visit gets a random shape in the browser tab; the black icon from the page stays if this fails.
-// Left, top and size of the picture, then the turn; the handle is redrawn thicker, or it vanishes at 16px
+// Left, top and size of the picture, then the turn. The blue line with a square is left out, it is too thin for a tab
 const tabIcons = [
   [-28, -28, 56, 0, shapes[0]],
   [-27, -27, 54, 34, shapes[1]],
   [-31, -31, 62, -45, shapes[2]],
   [-18, -18, 36, 15, shapes[3]],
-  [-31, -31, 62, -42, '<path d="M-26 0H26" stroke="#4d7cff" stroke-width="6"/><rect x="-9" y="-9" width="18" height="18" fill="#4d7cff"/><circle cx="-24" r="8" fill="#4d7cff"/><circle cx="24" r="8" fill="#4d7cff"/>'],
 ];
 const [iconX, iconY, iconSize, iconTurn, iconShape] = tabIcons[Math.floor(Math.random() * tabIcons.length)];
 const tabIcon = document.querySelector('link[rel="icon"]');

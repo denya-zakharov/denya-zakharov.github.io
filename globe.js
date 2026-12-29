@@ -4,14 +4,16 @@
 // On a small screen all of them fill the same 5:4 frame
 // A round goes through all the cases, and the next round shows other pictures of them
 const screens = [
-  ['Black Signal', 'wg-black-signal.html', 'HUD', ['black-signal-respawn.mp4']],
-  ['Equalize!', 'wg-equalize.html', 'UI', ['event-missions.mp4', 'event-progression.mp4']],
-  ['Neon Dash', 'wg-neon-dash.html', 'HUD', ['neon-race.mp4']],
+  ['WoT Black Signal', 'wg-black-signal.html', 'HUD', ['black-signal-respawn.mp4']],
+  ['WoT Equalize!', 'wg-equalize.html', 'UI', ['event-missions.mp4', 'event-progression.mp4']],
+  ['WoT Neon Dash', 'wg-neon-dash.html', 'HUD', ['neon-race.mp4']],
   ['Wrike Blog', 'wrike-blog.html', 'Web', ['blog-main.webp', 'blog-covers.webp', 'blog-article.webp']],
-  ["Jade Emperor's Challenge", 'wg-jade-emperor.html', 'UI', ['jade-cards.mp4', 'jade-progression.mp4']],
+  ["WoT Jade Emperor's Challenge", 'wg-jade-emperor.html', 'UI', ['jade-cards.mp4', 'jade-progression.mp4']],
   ['WoT Registration Flow', 'wg-multistep-regform.html', 'Web', ['regform-steps.mp4', 'regform-screens.webp']],
   ['WoT Homepage Redesign', 'wg-home-page_redesign.html', 'Web', ['home-scroll.mp4', 'home-holiday-ops.mp4', 'home-responsive.mp4', 'home-cards.mp4', 'home-menu.mp4']],
+  ['Wrike Marketing Campaigns', 'wrike-marketing-campaigns.html', 'Web', ['campaign-gantt.mp4', 'landing-cubes.webp', 'banner-infographic.webp']],
   ['WoT Cookie Banner', 'wg-cookie-banner.html', 'Web', ['cookie-settings.mp4', 'cookie-screens.webp']],
+  ['Wrike Screenshot Library', 'wrike-screenshot-library.html', 'Web', ['wrike-screenshots.webp']],
   ['WoT Rich Articles', 'wg-wysiwyg.html', 'Web', ['articles-last-stand.mp4', 'articles-tank-stats.mp4']],
 ].map(([name, url, kind, files]) => ({ name, url, kind, pictures: files.map(file => ({ file })) }));
 
